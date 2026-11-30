@@ -192,12 +192,15 @@ def render_matchup(p,t,away,home,cutoff):
         k=STATS[metric]; baseline=played.groupby('player_id')[k].mean()
         def position_summary(team, ids=None):
             q=played[played.opponent==team].copy()
-            if ids is not None: q=q[q.game_id.isin(ids)]
+            cohort=set(t.loc[t.team==team,'game_id']) if ids is None else set(ids)
+            q=q[q.game_id.isin(cohort)]
             q['diff']=q[k]-q.player_id.map(baseline)
             result={}
             for pos in ['PG','SG','SF','PF','C']:
                 z=q[q.position==pos].groupby('game_id')[[k,'diff']].sum()
-                result[pos]=(len(z),z[k].mean(),z['diff'].mean())
+                # Never interpret an unrecorded position as zero production.
+                complete=ids is None or (bool(cohort) and set(z.index)==cohort)
+                result[pos]=(len(z),z[k].mean() if complete else float('nan'),z['diff'].mean() if complete else float('nan'))
             return result
         def signed_colour(v):
             return 'color: #FF7897; font-weight: 600' if pd.notna(v) and v>0 else 'color: #61D6AA; font-weight: 600' if pd.notna(v) and v<0 else ''
@@ -207,6 +210,13 @@ def render_matchup(p,t,away,home,cutoff):
             formats = {c: '{:.1f}' for c in ['With', 'Without', 'Allowed'] if c in frame.columns}
             formats.update({c: '{:+.1f}' for c in signed})
             styled=styled.format(formats,na_rep='—')
+            # Streamlit may ignore Styler missing-value formatting for numeric cells.
+            for c in formats:
+                frame[c]=frame[c].map(lambda v: formats[c].format(v) if pd.notna(v) else '—')
+            styled=frame.style.set_properties(**{'background-color':'#14233B','color':'#F8FAFC'})
+            def display_colour(v):
+                return signed_colour(float(v)) if v!='—' else ''
+            styled=styled.map(display_colour,subset=signed) if hasattr(styled,'map') else styled.applymap(display_colour,subset=signed)
             st.dataframe(styled,hide_index=True,use_container_width=True)
         for team in teams:
             st.markdown(f'**{team}**')
@@ -216,14 +226,15 @@ def render_matchup(p,t,away,home,cutoff):
                 without_player=position_summary(team,absent_ids)
                 for pos,(nw,w,vw) in with_player.items():
                     no,wo,vo=without_player[pos]
-                    rows.append({'Pos':pos,'Games W / WO':f'{nw} / {no}' + (' *' if 0 < min(nw,no) < 3 else ''),
-                                 'With':w if nw>0 else None,'Without':wo if no>0 else None,
-                                 'Impact':wo-w if min(nw,no)>0 else None,
-                                 'VS Normal (with)':vw if nw>0 else None,
-                                 'VS Normal (without)':vo if no>0 else None})
+                    rows.append({'Pos':pos,'Games W / WO':f'{len(present_ids)} / {len(absent_ids)}',
+                                 'With':w,'Without':wo,
+                                 'Impact':wo-w,
+                                 'VS Normal (with)':vw,
+                                 'VS Normal (without)':vo})
                 render_position(pd.DataFrame(rows),['Impact','VS Normal (with)','VS Normal (without)'])
-                if any('*' in row['Games W / WO'] for row in rows):
-                    st.warning('* Small positional sample (1–2 games). Averages use recorded positions only.')
+                incomplete=[f'{pos}: {with_player[pos][0]}/{len(present_ids)} with, {without_player[pos][0]}/{len(absent_ids)} without' for pos in with_player if with_player[pos][0]!=len(present_ids) or without_player[pos][0]!=len(absent_ids)]
+                if incomplete:
+                    st.warning('Incomplete positional records: '+ '; '.join(incomplete)+'. Affected averages are unavailable.')
             else:
                 for pos,(n,allowed,normal) in position_summary(team).items():
                     rows.append({'Pos':pos,'Games':n,'Allowed':allowed,'VS Normal':normal})
