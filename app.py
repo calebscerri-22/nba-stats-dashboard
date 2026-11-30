@@ -201,7 +201,7 @@ def render_matchup(p,t,away,home,cutoff):
             return 'color: #FF7897; font-weight: 600' if pd.notna(v) and v>0 else 'color: #61D6AA; font-weight: 600' if pd.notna(v) and v<0 else ''
         def render_position(frame, signed):
             styled=frame.round(2).style.set_properties(**{'background-color':'#14233B','color':'#F8FAFC'})
-            styled=styled.applymap(signed_colour,subset=signed)
+            styled = styled.map(signed_colour, subset=signed)
             styled=styled.format({c:'{:+.2f}' for c in signed},na_rep='—')
             st.dataframe(styled,hide_index=True,use_container_width=True)
         for team in teams:
