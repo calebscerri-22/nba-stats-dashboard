@@ -100,20 +100,139 @@ def nba_only(frame):
     opp_ids = frame['opponent_id'].astype(str).str.strip().str.replace(r'\.0$', '', regex=True)
     return frame.loc[ids.isin(NBA_TEAM_IDS) & opp_ids.isin(NBA_TEAM_IDS)].copy()
 
+STATS = {'Points':'pts','Rebounds':'reb','Assists':'ast','3-pointers':'threem','Steals':'stl','Blocks':'blk','Turnovers':'tov'}
+SHORT = {'pts':'PTS','reb':'REB','ast':'AST','threem':'3PM','stl':'STL','blk':'BLK','tov':'TOV'}
+EAST = {'1','2','4','5','8','11','14','15','17','18','19','20','27','28','30'}
+
+def standings_table(t):
+    r=t.copy(); r['win']=r.points>r.opp_points; r['loss']=r.points<r.opp_points
+    r['margin']=r.points-r.opp_points
+    q=r.groupby(['team_id','team'],as_index=False).agg(W=('win','sum'),L=('loss','sum'),Margin=('margin','mean'))
+    q['Win %']=q.W/(q.W+q.L)*100
+    q['Conference']=q.team_id.astype(str).map(lambda x:'East' if x in EAST else 'West')
+    q=q.sort_values(['Conference','Win %','Margin'],ascending=[True,False,False]); q['Rank']=q.groupby('Conference').cumcount()+1
+    return q
+
+def compact(frame):
+    st.dataframe(frame, hide_index=True, use_container_width=True)
+
+def injury_panel(teams, t):
+    if st.button('Refresh injuries', key='new_injury_refresh'):
+        st.session_state.pop('new_injury_data',None)
+    if 'new_injury_data' not in st.session_state:
+        try: st.session_state['new_injury_data']=nba_injury_reports()
+        except Exception as e: st.warning(f'Injury feed unavailable: {e}'); return
+    reports,_,_=st.session_state['new_injury_data']
+    for col, team in zip(st.columns(min(2,len(teams))) if len(teams)<=2 else [st.container() for _ in teams],teams):
+        with col:
+            st.markdown(f'**{team}**')
+            ids=t.loc[t.team==team,'team_id']
+            rows=reports.get(str(ids.iloc[0]),[]) if len(ids) else []
+            if rows: compact(pd.DataFrame(rows)[['Player','Status','Injury / notes']])
+            else: st.write('No reported entries')
+
+def render_matchup(p,t,away,home,cutoff):
+    teams=[away,home]; played=p[p['min']>0].copy()
+    view=st.selectbox('Section',['Overview','Team Stats','Player Stats'],label_visibility='collapsed',key='new_matchup_view')
+    totals=played.groupby(['game_id','team','opponent'],as_index=False)[list(STATS.values())+['fga','fta','min']].sum()
+    totals['pace']=(totals.fga+.44*totals.fta+totals.tov)*240/totals['min'].where(totals['min'].between(200,350))
+    ranks=standings_table(t).set_index('team')
+    if view=='Overview':
+        rows=[]
+        for team in teams:
+            g=t[t.team==team]; r=ranks.loc[team]
+            rows.append({'Team':team,'PTS':g.points.mean(),'OPP PTS':g.opp_points.mean(),'Standings':f"{r.Conference} #{r.Rank}",'Pace*':totals.loc[totals.team==team,'pace'].mean(),'W–L':f'{r.W}–{r.L}'})
+        compact(pd.DataFrame(rows).round(1))
+        with st.expander('Metric definitions'):
+            st.write('Pace is a possessions proxy without offensive rebounds. Standings use win percentage and point differential, not official tiebreakers.')
+        st.subheader('Injuries'); injury_panel(teams,t)
+        st.subheader('Last 5')
+        for team in teams:
+            st.markdown(f'**{team}**')
+            g=t[t.team==team].sort_values(['date','game_id'],ascending=False).drop_duplicates('game_id').head(6).copy()
+            dates=pd.to_datetime(g.date); g['Rest']=(dates-dates.shift(-1)).dt.days-1
+            g['Score']=g.points.astype(int).astype(str)+'–'+g.opp_points.astype(int).astype(str)
+            g['Result']=g.apply(lambda r:'W' if r.points>r.opp_points else 'L',axis=1)
+            compact(g.rename(columns={'date':'Date','opponent':'Opponent'})[['Date','Opponent','Score','Result','Rest']].head(5))
+        return
+    metric=st.selectbox('Stat',list(STATS),key='new_team_stat') if view=='Team Stats' else None
+    if metric:
+        k=STATS[metric]; off=totals.groupby('team')[k].mean(); allowed=totals.groupby('opponent')[k].mean()
+        if k=='pts': off=t.groupby('team').points.mean(); allowed=t.groupby('team').opp_points.mean()
+        q=pd.DataFrame({'Stat':off,'Off Rank':off.rank(ascending=False,method='min'),'Opp Stat':allowed,'Def Rank':allowed.rank(method='min')})
+        compact(q.reindex(teams).rename_axis('Team').reset_index().round(1))
+    # Historical absence cohorts: only games during the selected player's observed team tenure.
+    roster=played.sort_values(['date','game_id']).drop_duplicates('player_id',keep='last')
+    roster=roster[roster.team.isin(teams)]
+    choices={str(r.player_id):f'{r.player} — {r.team}' for r in roster.itertuples()}
+    missing=st.selectbox('Player Missing',[None]+list(choices),format_func=lambda x: 'No player selected' if x is None else choices[x],key='missing_'+view)
+    absent_ids=None; affected=None; present_ids=None
+    if missing is not None:
+        player=roster[roster.player_id.astype(str)==missing].iloc[0]; affected=player.team
+        hist=played[(played.player_id.astype(str)==missing)&(played.team==affected)]
+        g=t[(t.team==affected)&(t.date>=hist.date.min())&t.game_id.isin(set(totals.loc[totals.team==affected,'game_id']))].drop_duplicates('game_id')
+        present_ids=set(hist.game_id)&set(g.game_id); absent_ids=set(g.game_id)-present_ids
+        st.markdown(f'**{player.player} — historical with / without**')
+        if len(absent_ids)<3 or len(present_ids)<3:
+            st.warning(f'Limited sample: {len(present_ids)} with, {len(absent_ids)} without. At least 3 each required for comparisons.')
+            absent_ids=None
+        else:
+            with st.expander('Sample details'):
+                st.write(f'{len(present_ids)} games with, {len(absent_ids)} without. Absence inferred from no recorded minutes, not verified injury. Observational comparison; opponent and lineup differences may explain changes.')
+    if view=='Team Stats':
+        if absent_ids is not None:
+            k=STATS[metric]; rows=[]
+            for label,ids in [('With',present_ids),('Without',absent_ids)]:
+                g=t[(t.team==affected)&t.game_id.isin(ids)]; own=totals[(totals.team==affected)&totals.game_id.isin(ids)]; opp=totals[(totals.opponent==affected)&totals.game_id.isin(ids)]
+                rows.append({'Sample':label,'Games':len(g),'Stat':own[k].mean(),'Opp Stat':opp[k].mean(),'Win %':100*(g.points>g.opp_points).mean()})
+            compact(pd.DataFrame(rows).round(1))
+        st.subheader('Defence Against Position' + (f' — {affected} without selected player' if absent_ids is not None else ''))
+        k=STATS[metric]; baseline=played.groupby('player_id')[k].mean(); rows=[]
+        for team in teams:
+            q=played[played.opponent==team].copy()
+            if absent_ids is not None and team==affected: q=q[q.game_id.isin(absent_ids)]
+            q['diff']=q[k]-q.player_id.map(baseline)
+            for pos in ['PG','SG','SF','PF','C']:
+                z=q[q.position==pos].groupby('game_id')[[k,'diff']].sum()
+                rows.append({'Team':team,'Pos':pos,'Games':len(z),'Allowed':z[k].mean(),'Vs normal':z['diff'].mean()})
+        compact(pd.DataFrame(rows).round(2)); return
+    rows=[]
+    for r in roster.itertuples():
+        if missing is not None and str(r.player_id)==missing: continue
+        h=played[(played.player_id==r.player_id)&(played.team==r.team)]
+        if len(h)<3: continue
+        row={'Team':r.team,'Player':r.player,'Pos':r.position,'Games':len(h)}
+        for k in list(STATS.values())[:-1]:
+            base=h[k].mean(); value=f'{base:.1f}'
+            if absent_ids is not None and r.team==affected:
+                w=h[h.game_id.isin(present_ids)][k]; wo=h[h.game_id.isin(absent_ids)][k]
+                if len(w)>=3 and len(wo)>=3:
+                    delta=wo.mean()-w.mean(); value=f'{wo.mean():.1f} {"↑" if delta>0 else "↓" if delta<0 else "="} {w.mean():.1f}'
+                else: value='—'
+            row[SHORT[k]]=value
+        rows.append(row)
+    if absent_ids is not None:
+        st.write('Without → comparison with player present')
+    if rows:
+        frame=pd.DataFrame(rows); team=st.selectbox('Team',['Both']+teams,key='new_player_team')
+        if team!='Both': frame=frame[frame.Team==team]
+        def colour(v): return 'color: #159447' if '↑' in str(v) else 'color: #d43c3c' if '↓' in str(v) else ''
+        st.dataframe(frame.style.applymap(colour,subset=[SHORT[k] for k in list(STATS.values())[:-1]]),hide_index=True,use_container_width=True)
+    else: st.info('Not enough player history.')
+
 # Main navigation and controls are across the top; settings live in a popover.
 # Render navigation before the data loading logic so matchup callbacks remain valid.
-nav_items = ['Today’s games', 'Game matchup', 'Statistics', 'Team rankings', 'Projections', 'Multi Analyser']
+nav_items = ['Today’s games', 'Game matchup', 'Statistics', 'Team rankings', 'Projections', 'Multi Analyser', 'Standings', 'Injuries']
 if st.session_state.get('page') not in nav_items:
     st.session_state['page'] = nav_items[0]
 
-st.markdown('<div class="sixers-topbrand">🏀 NBA ANALYTICS <span>RED • BLUE • WHITE</span></div>', unsafe_allow_html=True)
-nav_col, update_col, settings_col = st.columns([6, 1.6, 1.15], vertical_alignment='bottom')
-with nav_col:
-    st.radio('Navigation', nav_items, key='page', horizontal=True, label_visibility='collapsed')
+update_col, title_col, settings_col = st.columns([1, 6, 1])
 with update_col:
-    go = st.button('↻ Update latest games', type='primary', use_container_width=True)
+    go = st.button('⬇', help='Update latest games', use_container_width=True)
+with title_col:
+    st.markdown('<h2 style="text-align:center;border:0;margin:0">Stats Dashboard</h2>', unsafe_allow_html=True)
 with settings_col:
-    with st.popover('⚙ Settings', use_container_width=True):
+    with st.popover('⚙', use_container_width=True):
         st.markdown('### Data settings')
         sydney_now = dt.datetime.now(ZoneInfo('Australia/Sydney')).date()
         current_end_year = sydney_now.year + 1 if sydney_now.month >= 10 else sydney_now.year
@@ -128,7 +247,15 @@ with settings_col:
         full = st.button('Full season refresh', use_container_width=True)
         st.caption('Saved data opens automatically. Update latest games checks recent/new dates; full refresh re-downloads everything.')
 
-page_banner('NBA Analytics', 'Game-by-game insights • ESPN data • Philadelphia-inspired design')
+def set_page(value):
+    st.session_state['page'] = value
+nav = st.columns(3)
+for col, name in zip(nav, ['Today’s games', 'Standings', 'Injuries']):
+    col.button(name, on_click=set_page, args=(name,), use_container_width=True, type='primary' if st.session_state['page']==name else 'secondary')
+with st.popover('More tools'):
+    for name in ['Statistics', 'Team rankings', 'Projections', 'Multi Analyser']:
+        st.button(name, on_click=set_page, args=(name,), key='more_'+name)
+
 
 # On first launch or when changing seasons, read the SQLite cache without network.
 if st.session_state.get('loaded_key') != season_key:
@@ -165,7 +292,7 @@ def navigate_to(page, clear_game=False):
     st.session_state['page'] = page
 
 if st.session_state['page'] == 'Today’s games':
-    page_banner('Game Day', 'NBA schedule • Australia/Sydney time')
+    st.subheader('Games')
     sydney_today = dt.datetime.now(ZoneInfo('Australia/Sydney')).date()
     selected_day = st.radio('Show games for', ['Today', 'Tomorrow'], horizontal=True,
                             key='schedule_day_choice')
@@ -207,11 +334,8 @@ if st.session_state['page'] == 'Game matchup':
         st.stop()
     selected_game=next((g for g in st.session_state.get('today_games',[]) if g['ESPN game ID']==st.session_state.get('selected_game_id')),None)
     if selected_game:
-        st.divider()
-        page_banner(f"{selected_game['Away']} vs {selected_game['Home']}", 'Head-to-head matchup intelligence')
-        st.caption(f"{selected_game['Sydney time']} Sydney time · {selected_game['Status']} · ESPN game {selected_game['ESPN game ID']}")
-        st.button('← Close game analysis', on_click=navigate_to,
-                  args=('Today’s games', True))
+        st.button('← Games', on_click=navigate_to, args=('Today’s games', True))
+        st.subheader(f"{selected_game['Away']} vs {selected_game['Home']}")
         if 'data' not in st.session_state:
             st.info('Click **Update latest games** at the top to download this season. Afterwards it loads automatically from SQLite.')
             st.stop()
@@ -229,375 +353,13 @@ if st.session_state['page'] == 'Game matchup':
         if gp.empty or gt.empty or not all(team in set(gt.team) for team in game_teams):
             st.warning('The loaded season does not have enough historical data for both teams. Refresh the current season from Settings at the top.')
             st.stop()
-        # Conference positions estimated from completed NBA-only games.
-        # Official NBA standings may differ due to head-to-head tiebreakers.
-        east_ids = {'1','2','4','5','8','11','14','15','17','18','19','20','27','28','30'}
-        records = gt.copy()
-        records['team_id'] = records['team_id'].astype(str).str.strip()
-        records['win'] = records['points'] > records['opp_points']
-        records['loss'] = records['points'] < records['opp_points']
-        records['margin'] = records['points'] - records['opp_points']
-        standings = records.groupby('team_id', as_index=False).agg(
-            Wins=('win','sum'), Losses=('loss','sum'), Margin=('margin','mean'))
-        standings['Played'] = standings['Wins'] + standings['Losses']
-        standings['Win pct'] = standings['Wins'] / standings['Played'].replace(0, float('nan'))
-        standings['Conference'] = standings['team_id'].map(
-            lambda team_id: 'Eastern' if team_id in east_ids else 'Western')
-        standings = standings.sort_values(
-            ['Conference','Win pct','Wins','Margin'], ascending=[True,False,False,False])
-        standings['Conference place'] = standings.groupby('Conference').cumcount() + 1
-        standings_by_id = standings.set_index('team_id')
-
-        st.markdown('#### Explore this matchup')
-        matchup_view = st.selectbox(
-            'Analysis section',
-            ['Overview', 'Team Stats', 'Player Stats'],
-            key='matchup_view',
-            label_visibility='collapsed',
-        )
-        st.caption('Overview: team overview, injuries and recent form · Team Stats: rankings and position stats · Player Stats: player projections')
-        summary_cols = st.columns(2)
-        for summary_col, summary_team in zip(summary_cols, game_teams):
-            team_rows = gt.loc[gt['team'].eq(summary_team)]
-            team_id = str(team_rows.iloc[0]['team_id']).strip()
-            standing = standings_by_id.loc[team_id] if team_id in standings_by_id.index else None
-            with summary_col:
-                st.markdown(f'**{summary_team}**')
-                if standing is not None:
-                    st.metric('Record (W–L)', f"{int(standing['Wins'])}–{int(standing['Losses'])}")
-                    st.caption(f"{standing['Conference']} conference · #{int(standing['Conference place'])} estimated")
-                else:
-                    st.caption('Record unavailable')
-        if matchup_view == 'Overview':
-            st.subheader('Team matchup overview')
-            overview=[]
-            for team,opp in [(away,home),(home,away)]:
-                own=gt[gt.team==team].sort_values('date',ascending=False)
-                defend=gt[gt.team==opp].sort_values('date',ascending=False)
-                team_id = str(own.iloc[0]['team_id']).strip()
-                standing = standings_by_id.loc[team_id] if team_id in standings_by_id.index else None
-                overview.append({'Team':team,
-                                 'W–L': f"{int(standing['Wins'])}–{int(standing['Losses'])}" if standing is not None else '—',
-                                 'Conference': standing['Conference'] if standing is not None else '—',
-                                 'Conf. place*': f"#{int(standing['Conference place'])}" if standing is not None else '—',
-                                 'Win %': round(standing['Win pct']*100,1) if standing is not None else None,
-                                 'Games':len(own),'Points scored / game':round(own.points.mean(),1),
-                                 'Points allowed / game':round(own.opp_points.mean(),1),
-                                 'Opponent allows / game':round(defend.opp_points.mean(),1),
-                                 'Estimated points*':round((.65*own.points.mean()+.35*own.head(10).points.mean()+.65*defend.opp_points.mean()+.35*defend.head(10).opp_points.mean())/2,1) if len(own)>=3 and len(defend)>=3 else None})
-            st.dataframe(pd.DataFrame(overview),hide_index=True,use_container_width=True)
-            st.caption('*Experimental estimate based on season and recent scoring plus opponent points allowed. Not a validated forecast.')
-            st.caption('*Conference positions are estimated from the completed NBA games in your local database; official NBA tiebreakers may differ.')
-
-        if matchup_view == 'Overview':
-            st.subheader('Injury report')
-            st.caption('Current league-wide ESPN injury listings, not a confirmed game-day inactive list. '
-                       'Out means reported out; Questionable and Doubtful remain uncertain.')
-            if st.button('Refresh injury report', key='refresh_matchup_injuries'):
-                st.session_state.pop('matchup_injury_report', None)
-            if 'matchup_injury_report' not in st.session_state:
-                try:
-                    reports, updated_at, diagnostics = nba_injury_reports()
-                    st.session_state['matchup_injury_report'] = {
-                        'reports': reports, 'updated_at': updated_at, 'error': None, 'diagnostics': diagnostics}
-                except Exception as exc:
-                    st.session_state['matchup_injury_report'] = {
-                        'reports': {}, 'updated_at': '', 'error': str(exc)}
-            injury_data = st.session_state['matchup_injury_report']
-            if injury_data['error']:
-                st.warning('Unable to retrieve ESPN league-wide injuries: ' + injury_data['error'])
-            else:
-                if injury_data['updated_at']:
-                    st.caption('ESPN feed updated: ' + injury_data['updated_at'] + ' (UTC)')
-                diag = injury_data.get('diagnostics', {})
-                with st.expander('Injury feed diagnostics'):
-                    st.write(f"ESPN team groups: {diag.get('groups', 0)} · "
-                             f"Injury entries: {diag.get('entries', 0)} · "
-                             f"Parsed players: {diag.get('matched', 0)}")
-                    st.write('ESPN team IDs in feed:', ', '.join(diag.get('team_ids', [])))
-                    if diag.get('unmatched_groups'):
-                        st.write('Unmatched team groups:', diag['unmatched_groups'])
-                injury_cols = st.columns(2)
-                for column, team in zip(injury_cols, game_teams):
-                    with column:
-                        st.markdown(f'**{team}**')
-                        own_rows = gt.loc[gt['team'].eq(team)]
-                        if own_rows.empty:
-                            st.warning('Cannot identify this team in the saved season.')
-                            continue
-                        team_id = str(own_rows.iloc[0]['team_id']).strip()
-                        rows = injury_data['reports'].get(team_id, [])
-                        if rows:
-                            status_order = {'out': 0, 'doubtful': 1, 'questionable': 2, 'day-to-day': 3}
-                            rows = sorted(rows, key=lambda r: status_order.get(r['Status'].lower(), 4))
-                            st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
-                        else:
-                            st.warning('No injuries matched to this team in ESPN’s current feed. This does NOT mean everyone is available. '
-                                    'This does not confirm everyone is available.')
-            st.caption('ESPN injury listings may differ from the official game-day injury report. '
-                       'Injuries are not yet factored into player projections.')
-
-        if matchup_view == 'Overview':
-            st.subheader('Last 5 games & back-to-back schedule')
-            st.caption('Results are shown from each team’s perspective. Consecutive calendar dates indicate a back-to-back.')
-            matchup_date = dt.date.fromisoformat(selected_game.get('Sydney date', dt.datetime.now(ZoneInfo('Australia/Sydney')).date().isoformat()))
-            for team in game_teams:
-                history = gt.loc[gt['team'].eq(team)].copy()
-                history['game_date'] = pd.to_datetime(history['date'], errors='coerce').dt.date
-                history = history.loc[history['game_date'].notna() & (history['game_date'] < matchup_date)]
-                history = history.sort_values(['game_date','game_id'], ascending=False).drop_duplicates('game_id')
-                recent = history.head(5)
-                st.markdown(f'**{team}**')
-                if recent.empty:
-                    st.info('No earlier completed NBA games in the saved season.')
-                    continue
-                latest_date = recent.iloc[0]['game_date']
-                days_between = (matchup_date - latest_date).days
-                st.caption(
-                    f'Last game: {latest_date:%d %b %Y} · '
-                    + ('Back-to-back today (0 rest days)' if days_between == 1 else
-                       f'{max(days_between - 1, 0)} full rest day(s) before this matchup')
-                )
-                recent_rows = []
-                recent_chronological = history.head(6)
-                dates = list(recent_chronological['game_date'])
-                for index, (_, game) in enumerate(recent.iterrows()):
-                    day = game['game_date']
-                    prior_day = dates[index+1] if index+1 < len(dates) else None
-                    b2b = (day - prior_day).days == 1 if prior_day else False
-                    recent_rows.append({
-                        'Date': day.strftime('%d %b %Y'),
-                        'Opponent': ('vs ' if bool(game['home']) else '@ ') + str(game['opponent']),
-                        'Score': f"{int(game['points'])}–{int(game['opp_points'])}",
-                        'Result': 'W' if game['points'] > game['opp_points'] else 'L' if game['points'] < game['opp_points'] else 'T',
-                        'Rest days before': max((day-prior_day).days-1, 0) if prior_day else '—',
-                        'Back-to-back': 'Yes' if b2b else 'No' if prior_day else '—',
-                    })
-                st.dataframe(pd.DataFrame(recent_rows), hide_index=True, use_container_width=True)
-            st.caption('All displayed game dates and rest-day gaps use Australia/Sydney time (AEDT/AEST automatically). Rest days use calendar dates, not travel or hours between tipoffs.')
-
-        if matchup_view == 'Team Stats':
-            st.subheader('Team rankings across all statistics')
-            st.caption('Each statistic shows the team’s average per game and league rank on offence and defence. Offensive rank #1 = most produced; defensive rank #1 = least allowed.')
-            matchup_metrics = {
-                'Points': 'pts', 'Rebounds': 'reb', 'Assists': 'ast',
-                '3-pointers made': 'threem', '3-pointers attempted': 'threea',
-                'Steals': 'stl', 'Blocks': 'blk', 'Turnovers': 'tov',
-                'Field goals made': 'fgm', 'Field goals attempted': 'fga',
-                'Free throws made': 'ftm', 'Free throws attempted': 'fta',
-                'Pace (estimated)': 'pace_proxy',
-            }
-            selected_metric = st.selectbox('Choose team ranking statistic', list(matchup_metrics), key='matchup_team_metric')
-            stat_col = matchup_metrics[selected_metric]
-            ranking_gt = nba_only(gt)
-            ranking_gp = nba_only(gp)
-            # ESPN team IDs are stable; display names can vary and must not be used
-            # as the grouping key for league-wide rankings.
-            # ESPN's 30 NBA franchise IDs are 1–30. Exclude exhibition opponents
-            # such as London Lions, even if they appear in the saved season games.
-            nba_team_ids = {str(i) for i in range(1, 31)}
-            valid_team_ids = set(ranking_gt['team_id'].dropna().astype(str).str.strip()) & nba_team_ids
-            # Match the matchup teams using the ESPN IDs from their team-game rows.
-            team_ids_by_name = (ranking_gt.dropna(subset=['team_id', 'team'])
-                                .drop_duplicates('team')
-                                .set_index('team')['team_id'].astype(str).to_dict())
-            if stat_col == 'pace_proxy':
-                # The current ESPN player cache has no reliable offensive-rebound split.
-                # Thus this is a possessions-per-48 proxy, NOT official NBA pace.
-                player_games = ranking_gp.copy()
-                for field in ['fga', 'fta', 'tov', 'min']:
-                    player_games[field] = pd.to_numeric(player_games[field], errors='coerce')
-                player_games['team_id'] = player_games['team_id'].astype(str)
-                player_games['opponent_id'] = player_games['opponent_id'].astype(str)
-                totals = player_games.groupby(['game_id', 'team_id', 'opponent_id'], as_index=False)[['fga', 'fta', 'tov', 'min']].sum(min_count=1)
-                totals['possessions_proxy'] = totals['fga'] + 0.44 * totals['fta'] + totals['tov']
-                # Five player-minutes equal one elapsed game minute. Use the actual
-                # duration when valid to account for overtime and incomplete boxes.
-                totals['game_minutes'] = totals['min'] / 5
-                totals['pace_proxy'] = (totals['possessions_proxy'] * 48 / totals['game_minutes']).where(
-                    totals['game_minutes'].between(40, 60) & totals['possessions_proxy'].notna())
-                produced = totals.groupby('team_id')['pace_proxy'].mean()
-                # Pace is shared by both teams; a defensive 'allowed' pace ranking
-                # would be misleading, so do not invent one.
-                conceded = pd.Series(dtype=float)
-            elif stat_col == 'pts':
-                # Points come from team scores, not player box-score sums.
-                team_stats = ranking_gt.copy()
-                team_stats['team_id'] = team_stats['team_id'].astype(str)
-                produced = team_stats.groupby('team_id')['points'].mean()
-                conceded = team_stats.groupby('team_id')['opp_points'].mean()
-            else:
-                player_games = ranking_gp.copy()
-                player_games['team_id'] = player_games['team_id'].astype(str)
-                player_games['opponent_id'] = player_games['opponent_id'].astype(str)
-                # One row per team per game, regardless of roster name variations.
-                game_totals = (player_games.groupby(['game_id', 'team_id', 'opponent_id'], as_index=False)
-                               [stat_col].sum())
-                produced = game_totals.groupby('team_id')[stat_col].mean()
-                # Opponent conceded stats are keyed by the *defending* ESPN team ID.
-                conceded = game_totals.groupby('opponent_id')[stat_col].mean()
-            league_metric = pd.DataFrame({'Produced': produced, 'Allowed': conceded})
-            league_metric.index = league_metric.index.astype(str).str.strip()
-            league_metric = league_metric.loc[league_metric.index.isin(valid_team_ids)]
-            # Exclude incomplete entries from ranks rather than assigning fabricated zeros.
-            league_metric['Offence rank'] = league_metric['Produced'].rank(ascending=False, method='min')
-            league_metric['Defence rank'] = league_metric['Allowed'].rank(ascending=True, method='min')
-            league_metric['Allowed rank (most = 1)'] = league_metric['Allowed'].rank(ascending=False, method='min')
-            metric_rows = []
-            for team_name in game_teams:
-                team_id = team_ids_by_name.get(team_name)
-                if team_id not in league_metric.index:
-                    continue
-                r = league_metric.loc[team_id]
-                metric_rows.append({
-                    'Team': team_name,
-                    f'{selected_metric} / game': round(r['Produced'], 1) if pd.notna(r['Produced']) else None,
-                    'Offence rank': int(r['Offence rank']) if pd.notna(r['Offence rank']) else None,
-                    f'{selected_metric} allowed / game': round(r['Allowed'], 1) if pd.notna(r['Allowed']) else None,
-                    'Defence rank': int(r['Defence rank']) if pd.notna(r['Defence rank']) else None,
-                    'Allowed rank (most = 1)': int(r['Allowed rank (most = 1)']) if pd.notna(r['Allowed rank (most = 1)']) else None,
-                })
-            if stat_col == 'pace_proxy':
-                pace_rows = []
-                for team_name in game_teams:
-                    team_id = team_ids_by_name.get(team_name)
-                    if team_id not in league_metric.index:
-                        continue
-                    r = league_metric.loc[team_id]
-                    pace_rows.append({'Team': team_name,
-                                      'Estimated pace / 48 min': round(r['Produced'], 1) if pd.notna(r['Produced']) else None,
-                                      'League pace rank': int(r['Offence rank']) if pd.notna(r['Offence rank']) else None})
-                st.dataframe(pd.DataFrame(pace_rows), hide_index=True, use_container_width=True)
-                values = [r['Estimated pace / 48 min'] for r in pace_rows if r['Estimated pace / 48 min'] is not None]
-                if len(values) == 2:
-                    st.metric('Simple matchup pace proxy', f'{sum(values) / 2:.1f}')
-                st.caption('Estimated pace proxy = (FGA + 0.44 × FTA + TOV) × 48 / elapsed game minutes. '
-                           'Offensive rebounds are unavailable in the cached box scores, so this OVERSTATES possessions '
-                           'and is NOT official NBA pace. Missing or incomplete player minutes can also affect accuracy. '
-                           'Ranking #1 indicates the highest estimated pace.')
-            else:
-                st.dataframe(pd.DataFrame(metric_rows), hide_index=True, use_container_width=True)
-            if len(league_metric) < 30:
-                st.warning(f'Rankings currently include {len(league_metric)} NBA teams with data (out of 30).')
-            st.caption('Non-point metrics use available ESPN player box scores. Missing player data can affect averages.')
-        if matchup_view == 'Team Stats':
-            st.subheader('Defence against each position')
-            pos_stats={'pts':'PTS','reb':'REB','ast':'AST','threem':'3PM','stl':'STL','blk':'BLK'}
-            positions=['PG','SG','SF','PF','C']
-            allowed_rows=[]
-            for defending in [away,home]:
-                q=gp[(gp.opponent==defending)&(gp['min']>0)&(gp.position.isin(positions))]
-                for position in positions:
-                    subset=q[q.position==position]
-                    row={'Defending team':defending,'Position':position,'Games':subset.game_id.nunique()}
-                    for stat,label in pos_stats.items():
-                        row[f'{label} allowed / game']=round(subset.groupby('game_id')[stat].sum().mean(),1) if not subset.empty else None
-                    allowed_rows.append(row)
-            # Compare each opponent player's game production with that same player's
-            # season average, summed by position and game (as on the Statistics page).
-            baseline = gp[gp['min'] > 0].groupby('player_id')[list(pos_stats)].mean()
-            for defending in [away, home]:
-                opponents = gp[(gp.opponent == defending) & (gp['min'] > 0) & gp.position.isin(positions)].copy()
-                for stat, label in pos_stats.items():
-                    opponents[f'diff_{stat}'] = opponents[stat] - opponents.player_id.map(baseline[stat])
-                for position in positions:
-                    part = opponents[opponents.position == position]
-                    row = next(r for r in allowed_rows if r['Defending team'] == defending and r['Position'] == position)
-                    for stat, label in pos_stats.items():
-                        row[f'{label} vs normal'] = (round(part.groupby('game_id')[f'diff_{stat}'].sum().mean(), 2)
-                                                       if not part.empty else None)
-            # Keep each allowed average immediately beside its comparison to normal.
-            position_metric = st.selectbox('Position statistic', list(pos_stats.values()), key='matchup_position_metric')
-            position_team = st.selectbox('Defending team', ['Both teams', away, home], key='matchup_position_team')
-            position_columns = ['Defending team', 'Position', 'Games',
-                                f'{position_metric} allowed / game', f'{position_metric} vs normal']
-            # Responsive, content-sized table: compact columns on desktop and
-            # readable label/value cards on narrow phone screens.
-            from html import escape as html_escape
-            position_table = pd.DataFrame(allowed_rows)[position_columns]
-            if position_team != 'Both teams':
-                position_table = position_table[position_table['Defending team'] == position_team]
-            def display_cell(value, signed=False):
-                if pd.isna(value):
-                    return '—'
-                if signed:
-                    return f'{value:+.2f}'
-                return str(value)
-            headers = ''.join(f'<th scope="col">{html_escape(str(col))}</th>' for col in position_table.columns)
-            body_rows = []
-            for _, record in position_table.iterrows():
-                cells = []
-                for col in position_table.columns:
-                    signed = col.endswith('vs normal')
-                    value = display_cell(record[col], signed=signed)
-                    css = ' class="positive"' if signed and pd.notna(record[col]) and record[col] > 0 else (' class="negative"' if signed and pd.notna(record[col]) and record[col] < 0 else '')
-                    cells.append(f'<td data-label="{html_escape(str(col), quote=True)}"{css}>{html_escape(value)}</td>')
-                body_rows.append('<tr>' + ''.join(cells) + '</tr>')
-            table_html = '''
-    <style>
-    .matchup-pos-scroll {max-width:100%;width:100%;overflow-x:auto;border:1px solid #2B4261;border-radius:8px;}
-    .matchup-pos {border-collapse:collapse;table-layout:auto;width:100%;min-width:0;font:clamp(12px,1.1vw,14px) sans-serif;}
-    .matchup-pos th,.matchup-pos td {padding:9px 10px;border-bottom:1px solid #2B4261;background:#14233B;color:#F8FAFC;}
-    .matchup-pos th {background:#1C3656;font-weight:600;white-space:normal;overflow-wrap:normal;line-height:1.25;text-align:right;}
-    .matchup-pos td {white-space:nowrap;text-align:right;}
-    .matchup-pos th:first-child,.matchup-pos td:first-child {text-align:left;}
-    .matchup-pos th:nth-child(2),.matchup-pos td:nth-child(2) {text-align:left;}
-    .matchup-pos tr:nth-child(even) td {background:#182B47;}
-    .matchup-pos .positive {color:#FF7897;font-weight:600;}
-    .matchup-pos .negative {color:#61D6AA;font-weight:600;}
-    @media(max-width:700px) {
-      .matchup-pos-scroll {border:0;overflow:visible;}
-      .matchup-pos,.matchup-pos tbody,.matchup-pos tr,.matchup-pos td {display:block;width:100%;}
-      .matchup-pos thead {display:none;}
-      .matchup-pos tr {border:1px solid #2B4261;border-radius:10px;overflow:hidden;margin-bottom:10px;background:#14233B;}
-      .matchup-pos td {display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;padding:9px 12px;white-space:normal;text-align:right !important;}
-      .matchup-pos td::before {content:attr(data-label);color:#B7C9DF;font-weight:600;text-align:left;flex:1 1 auto;}
-      .matchup-pos td:first-child {font-weight:700;}
-      .matchup-pos td:last-child {border-bottom:0;}
-    }
-    </style>
-    <div class="matchup-pos-scroll"><table class="matchup-pos"><thead><tr>''' + headers + '''</tr></thead><tbody>''' + ''.join(body_rows) + '''</tbody></table></div>
-    '''
-            st.markdown(table_html, unsafe_allow_html=True)
-
-            st.caption('Allowed = combined opponent production at that position per game. Vs normal = difference from those same players’ season averages; positive means more allowed than normal, negative means less. Positions come from the depth chart, not actual defensive assignments.')
-        if matchup_view == 'Player Stats':
-            st.subheader('Player matchup projections')
-            window=st.selectbox('Recent games used for projections',[5,10,20],index=1,key='game_recent_window')
-            rows=[]
-            for team,opponent in [(away,home),(home,away)]:
-                candidates=gp[(gp.team==team)&(gp['min']>0)].sort_values('date',ascending=False)
-                # Limit to players appearing in the most recent team game to avoid including former teammates.
-                team_games=gt[gt.team==team].sort_values('date',ascending=False)
-                if team_games.empty:continue
-                latest_id=str(team_games.iloc[0].game_id)
-                active=candidates[candidates.game_id.astype(str)==latest_id].player_id.dropna().unique()
-                for pid in active:
-                    history=candidates[candidates.player_id==pid].sort_values(['date','game_id'],ascending=False)
-                    if len(history)<3:continue
-                    position=str(history.iloc[0].position)
-                    opponent_pos=gp[(gp.opponent==opponent)&(gp.position==position)&(gp['min']>0)]
-                    league_pos=gp[(gp.position==position)&(gp['min']>0)]
-                    h2h=history[history.opponent==opponent]
-                    row={'Team':team,'Player':history.iloc[0].player,'Pos':position,'Games':len(history)}
-                    for stat,label in {'pts':'PTS','reb':'REB','ast':'AST','threem':'3PM','stl':'STL','blk':'BLK'}.items():
-                        base=.65*history[stat].mean()+.35*history.head(window)[stat].mean()
-                        weight=min(.15,len(h2h)/(len(h2h)+15))
-                        base=(1-weight)*base+weight*(h2h[stat].mean() if len(h2h) else base)
-                        o=opponent_pos[stat].mean()
-                        l=league_pos[stat].mean()
-                        ratio=o/l if pd.notna(o) and pd.notna(l) and l>0 else 1
-                        effect=max(.75,min(1.25,1+len(opponent_pos)/(len(opponent_pos)+20)*(ratio-1)))
-                        row[label]=round(max(0,base*effect),1)
-                    rows.append(row)
-            if rows:
-                projections=pd.DataFrame(rows)
-                team_filter=st.segmented_control('Show players', ['Both',away,home],default='Both',key='game_team_filter')
-                if team_filter!='Both':projections=projections[projections.Team==team_filter]
-                st.dataframe(projections,hide_index=True,use_container_width=True)
-                st.caption('Uses the same historical projection formula as the main dashboard. Players shown are from each team’s most recent recorded box score, not confirmed starters or injury-adjusted lineups.')
-            else:
-                st.info('Not enough player game history for projections.')
+        cutoff = selected_game.get('Sydney date', str(dt.datetime.now(ZoneInfo('Australia/Sydney')).date()))
+        gp = gp[gp.date.astype(str).str[:10] < cutoff].copy()
+        gt = gt[gt.date.astype(str).str[:10] < cutoff].copy()
+        if gp.empty or not all(team in set(gt.team) for team in game_teams):
+            st.warning('Not enough games before this matchup.')
+            st.stop()
+        render_matchup(gp, gt, away, home, cutoff)
     if not selected_game:
         st.warning('The selected game is no longer in today’s schedule. Return to Today’s games and choose another matchup.')
     st.stop()
@@ -612,10 +374,8 @@ try:
 except (ValueError, OSError) as exc:
     st.error(f'Player positions CSV error: {exc}')
     st.stop()
-st.caption(f"Position database: {position_report['matched_players']}/{position_report['total_players']} season players matched by ESPN ID; {position_report['unmatched_players']} use ESPN fallback.")
 if position_report['conflicts']:
     st.warning(f"{position_report['conflicts']} conflicting player IDs in the position CSV were ignored.")
-st.caption(f'{loaded_type} {loaded_season-1}–{str(loaded_season)[-2:]} • {len(t)//2} NBA games parsed / {n} saved ESPN events scanned • {len(p)} player-game records')
 if errors: st.warning(f'{len(errors)} games had unavailable or incomplete player box scores and were excluded. Results may be incomplete.')
 if p.empty or t.empty:
     st.warning('No completed games with player stats found for this selection.')
@@ -635,6 +395,20 @@ def filters(frame,key):
     if choice=='Away':frame=frame[~frame.home]
     return frame
 
+
+if st.session_state['page'] == 'Standings':
+    st.subheader('Standings (estimated)')
+    q=standings_table(t)
+    for conf in ['East','West']:
+        st.markdown(f'**{conf}**')
+        compact(q[q.Conference==conf][['Rank','team','W','L','Win %']].rename(columns={'team':'Team'}).round(1))
+    st.stop()
+if st.session_state['page'] == 'Injuries':
+    st.subheader('Injuries')
+    teams=sorted(t.team.unique())
+    team=st.selectbox('Team',['All teams']+teams)
+    injury_panel(teams if team=='All teams' else [team],t)
+    st.stop()
 
 if st.session_state['page'] == 'Multi Analyser':
     import numpy as np
