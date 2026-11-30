@@ -15,7 +15,7 @@ st.markdown("""
 [data-testid="stHeader"] {background: rgba(11,20,38,.92);}
 [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] {display:none !important;}
 
-.block-container {padding-top: 1.65rem; padding-bottom: 3rem; max-width: 1550px;}
+.block-container {padding-top: 5rem; padding-bottom: 3rem; max-width: 1550px;}
 h1,h2,h3 {color:#FFFFFF !important; letter-spacing:-.025em;}
 h1 {font-weight:800 !important;}
 h2,h3 {border-left: 4px solid #ED174C; padding-left: .65rem;}
@@ -69,7 +69,7 @@ button[data-baseweb="tab"][aria-selected="true"] {color:white; border-bottom:3px
 .matchup-pos th {background:#1C3656 !important;}
 .matchup-pos .positive {color:#FF7897 !important;}
 .matchup-pos .negative {color:#61D6AA !important;}
-@media(max-width:700px){.block-container{padding:1rem .8rem}.sixers-hero{padding:18px}.sixers-game-name{font-size:.96rem}}
+@media(max-width:700px){.block-container{padding:5rem .8rem 3rem}.sixers-hero{padding:18px}.sixers-game-name{font-size:.96rem}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -186,16 +186,43 @@ def render_matchup(p,t,away,home,cutoff):
                 g=t[(t.team==affected)&t.game_id.isin(ids)]; own=totals[(totals.team==affected)&totals.game_id.isin(ids)]; opp=totals[(totals.opponent==affected)&totals.game_id.isin(ids)]
                 rows.append({'Sample':label,'Games':len(g),'Stat':own[k].mean(),'Opp Stat':opp[k].mean(),'Win %':100*(g.points>g.opp_points).mean()})
             compact(pd.DataFrame(rows).round(1))
-        st.subheader('Defence Against Position' + (f' — {affected} without selected player' if absent_ids is not None else ''))
-        k=STATS[metric]; baseline=played.groupby('player_id')[k].mean(); rows=[]
-        for team in teams:
+        st.subheader('Defence Against Position')
+        k=STATS[metric]; baseline=played.groupby('player_id')[k].mean()
+        def position_summary(team, ids=None):
             q=played[played.opponent==team].copy()
-            if absent_ids is not None and team==affected: q=q[q.game_id.isin(absent_ids)]
+            if ids is not None: q=q[q.game_id.isin(ids)]
             q['diff']=q[k]-q.player_id.map(baseline)
+            result={}
             for pos in ['PG','SG','SF','PF','C']:
                 z=q[q.position==pos].groupby('game_id')[[k,'diff']].sum()
-                rows.append({'Team':team,'Pos':pos,'Games':len(z),'Allowed':z[k].mean(),'Vs normal':z['diff'].mean()})
-        compact(pd.DataFrame(rows).round(2)); return
+                result[pos]=(len(z),z[k].mean(),z['diff'].mean())
+            return result
+        def signed_colour(v):
+            return 'color: #FF7897; font-weight: 600' if pd.notna(v) and v>0 else 'color: #61D6AA; font-weight: 600' if pd.notna(v) and v<0 else ''
+        def render_position(frame, signed):
+            styled=frame.round(2).style.set_properties(**{'background-color':'#14233B','color':'#F8FAFC'})
+            styled=styled.applymap(signed_colour,subset=signed)
+            styled=styled.format({c:'{:+.2f}' for c in signed},na_rep='—')
+            st.dataframe(styled,hide_index=True,use_container_width=True)
+        for team in teams:
+            st.markdown(f'**{team}**')
+            rows=[]
+            if absent_ids is not None and team==affected:
+                with_player=position_summary(team,present_ids)
+                without_player=position_summary(team,absent_ids)
+                for pos,(nw,w,vw) in with_player.items():
+                    no,wo,vo=without_player[pos]
+                    rows.append({'Pos':pos,'Games W / WO':f'{nw} / {no}',
+                                 'With':w if nw>=3 else None,'Without':wo if no>=3 else None,
+                                 'Impact':wo-w if min(nw,no)>=3 else None,
+                                 'VS Normal (with)':vw if nw>=3 else None,
+                                 'VS Normal (without)':vo if no>=3 else None})
+                render_position(pd.DataFrame(rows),['Impact','VS Normal (with)','VS Normal (without)'])
+            else:
+                for pos,(n,allowed,normal) in position_summary(team).items():
+                    rows.append({'Pos':pos,'Games':n,'Allowed':allowed,'VS Normal':normal})
+                render_position(pd.DataFrame(rows),['VS Normal'])
+        return
     rows=[]
     for r in roster.itertuples():
         if missing is not None and str(r.player_id)==missing: continue
