@@ -173,10 +173,12 @@ def render_matchup(p,t,away,home,cutoff):
         g=t[(t.team==affected)&(t.date>=hist.date.min())&t.game_id.isin(set(totals.loc[totals.team==affected,'game_id']))].drop_duplicates('game_id')
         present_ids=set(hist.game_id)&set(g.game_id); absent_ids=set(g.game_id)-present_ids
         st.markdown(f'**{player.player} — historical with / without**')
-        if len(absent_ids)<3 or len(present_ids)<3:
+        if min(len(absent_ids),len(present_ids)) < (1 if view=='Team Stats' else 3):
             st.warning(f'Limited sample: {len(present_ids)} with, {len(absent_ids)} without. At least 3 each required for comparisons.')
             absent_ids=None
         else:
+            if view=='Team Stats' and min(len(absent_ids),len(present_ids))<3:
+                st.warning('Small team sample: comparisons are based on only 1–2 games in one group.')
             with st.expander('Sample details'):
                 st.write(f'{len(present_ids)} games with, {len(absent_ids)} without. Absence inferred from no recorded minutes, not verified injury. Observational comparison; opponent and lineup differences may explain changes.')
     if view=='Team Stats':
@@ -200,9 +202,11 @@ def render_matchup(p,t,away,home,cutoff):
         def signed_colour(v):
             return 'color: #FF7897; font-weight: 600' if pd.notna(v) and v>0 else 'color: #61D6AA; font-weight: 600' if pd.notna(v) and v<0 else ''
         def render_position(frame, signed):
-            styled=frame.round(2).style.set_properties(**{'background-color':'#14233B','color':'#F8FAFC'})
-            styled = styled.map(signed_colour, subset=signed)
-            styled=styled.format({c:'{:+.2f}' for c in signed},na_rep='—')
+            styled=frame.style.set_properties(**{'background-color':'#14233B','color':'#F8FAFC'})
+            styled=styled.map(signed_colour,subset=signed) if hasattr(styled, "map") else styled.applymap(signed_colour,subset=signed)
+            formats = {c: '{:.1f}' for c in ['With', 'Without', 'Allowed'] if c in frame.columns}
+            formats.update({c: '{:+.1f}' for c in signed})
+            styled=styled.format(formats,na_rep='—')
             st.dataframe(styled,hide_index=True,use_container_width=True)
         for team in teams:
             st.markdown(f'**{team}**')
@@ -212,12 +216,14 @@ def render_matchup(p,t,away,home,cutoff):
                 without_player=position_summary(team,absent_ids)
                 for pos,(nw,w,vw) in with_player.items():
                     no,wo,vo=without_player[pos]
-                    rows.append({'Pos':pos,'Games W / WO':f'{nw} / {no}',
-                                 'With':w if nw>=3 else None,'Without':wo if no>=3 else None,
-                                 'Impact':wo-w if min(nw,no)>=3 else None,
-                                 'VS Normal (with)':vw if nw>=3 else None,
-                                 'VS Normal (without)':vo if no>=3 else None})
+                    rows.append({'Pos':pos,'Games W / WO':f'{nw} / {no}' + (' *' if 0 < min(nw,no) < 3 else ''),
+                                 'With':w if nw>0 else None,'Without':wo if no>0 else None,
+                                 'Impact':wo-w if min(nw,no)>0 else None,
+                                 'VS Normal (with)':vw if nw>0 else None,
+                                 'VS Normal (without)':vo if no>0 else None})
                 render_position(pd.DataFrame(rows),['Impact','VS Normal (with)','VS Normal (without)'])
+                if any('*' in row['Games W / WO'] for row in rows):
+                    st.warning('* Small positional sample (1–2 games). Averages use recorded positions only.')
             else:
                 for pos,(n,allowed,normal) in position_summary(team).items():
                     rows.append({'Pos':pos,'Games':n,'Allowed':allowed,'VS Normal':normal})
@@ -244,7 +250,10 @@ def render_matchup(p,t,away,home,cutoff):
         frame=pd.DataFrame(rows); team=st.selectbox('Team',['Both']+teams,key='new_player_team')
         if team!='Both': frame=frame[frame.Team==team]
         def colour(v): return 'color: #159447' if '↑' in str(v) else 'color: #d43c3c' if '↓' in str(v) else ''
-        st.dataframe(frame.style.applymap(colour,subset=[SHORT[k] for k in list(STATS.values())[:-1]]),hide_index=True,use_container_width=True)
+        player_style=frame.style
+        colour_columns=[SHORT[k] for k in list(STATS.values())[:-1]]
+        player_style=player_style.map(colour,subset=colour_columns) if hasattr(player_style, "map") else player_style.applymap(colour,subset=colour_columns)
+        st.dataframe(player_style,hide_index=True,use_container_width=True)
     else: st.info('Not enough player history.')
 
 # Main navigation and controls are across the top; settings live in a popover.
