@@ -1,0 +1,52 @@
+name: Update NBA CSVs
+on:
+  schedule:
+    - cron: '0 17 * * *'
+  workflow_dispatch:
+    inputs:
+      season:
+        description: Season end year (blank = current)
+        default: ''
+      kind:
+        description: '2 regular season, 3 playoffs'
+        default: '2'
+      full:
+        description: Re-download all games
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: nba-csv-main
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas requests
+      - name: Update snapshots
+        env:
+          SEASON: ${{ inputs.season }}
+          KIND: ${{ inputs.kind }}
+          FULL: ${{ inputs.full }}
+        run: |
+          season=${SEASON:-$(python -c 'import datetime as d; x=d.date.today(); print(x.year+(x.month>=10))')}
+          args=()
+          if [ "$FULL" = true ]; then args+=(--full); fi
+          python csv_store.py --season "$season" --kind "${KIND:-2}" "${args[@]}"
+      - name: Commit snapshots
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update NBA historical CSVs'
+            git pull --rebase origin main
+            git push origin main
+          fi

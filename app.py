@@ -1,7 +1,8 @@
 import streamlit as st
 import pandas as pd
 import datetime as dt
-from espn import fetch, parse_game, load, averages, sydney_games, cache_status, nba_only_records, nba_injury_reports
+from espn import fetch, parse_game, averages, sydney_games, nba_only_records, nba_injury_reports
+from csv_store import load, cache_status
 from positions import resolve_game_positions, apply_player_positions, CSV as POSITIONS_CSV
 from zoneinfo import ZoneInfo
 
@@ -363,9 +364,9 @@ with settings_col:
         season_key = (int(season), 2 if season_type == 'Regular season' else 3)
         status = cache_status(*season_key)
         st.caption(f"Saved: {status['boxscores_saved']}/{status['games_found']} game box scores · scanned through {status['scanned_through'] or 'never'}")
-        st.caption('SQLite file: nba_cache.sqlite (kept beside the dashboard).')
-        full = st.button('Full season refresh', use_container_width=True)
-        st.caption('Saved data opens automatically. Update latest games checks recent/new dates; full refresh re-downloads everything.')
+        st.caption('Historical CSV snapshots are stored in GitHub.')
+        full = st.button('Request full season refresh', use_container_width=True)
+        st.caption('Daily GitHub updates save new completed games. The update button requests an immediate workflow run.')
 
 def set_page(value):
     st.session_state['page'] = value
@@ -377,29 +378,29 @@ with st.popover('More tools'):
         st.button(name, on_click=set_page, args=(name,), key='more_'+name)
 
 
-# On first launch or when changing seasons, read the SQLite cache without network.
-if st.session_state.get('loaded_key') != season_key:
+# Read committed snapshots; workflow runs outside Streamlit.
+if st.session_state.get('loaded_key') != season_key or go or full:
     try:
-        cached=cache_status(*season_key)
-        if cached['games_found']:
-            p,t,n,errors=load(*season_key,mode='cached')
+        p,t,n,errors=load(*season_key)
+        if not p.empty and not t.empty:
             st.session_state['data']=(p,t,n,errors,season,season_type)
         else:
             st.session_state.pop('data',None)
         st.session_state['loaded_key']=season_key
     except Exception as exc:
-        st.warning(f'Could not open saved season data: {exc}')
+        st.warning(f'Could not open saved CSV data: {exc}')
 if go or full:
-    progress=st.progress(0)
     try:
-        p,t,n,errors=load(*season_key,progress=lambda x,msg:progress.progress(x,text=msg),mode='full' if full else 'update')
-        st.session_state['data']=(p,t,n,errors,season,season_type)
-        st.session_state['loaded_key']=season_key
-        st.success(f'Saved {n} completed games locally. Future launches use the saved database.')
-    except Exception as e:
-        st.error(f'ESPN update failed (saved games are preserved): {e}')
-    finally:
-        progress.empty()
+        import requests
+        token=st.secrets.get('GITHUB_UPDATE_TOKEN','')
+        if not token:
+            st.info('Run Update NBA CSVs from the GitHub Actions tab, or configure GITHUB_UPDATE_TOKEN for this button.')
+        else:
+            response=requests.post('https://api.github.com/repos/calebscerri-22/nba-stats-dashboard/actions/workflows/update-nba.yml/dispatches',headers={'Authorization':f'Bearer {token}','Accept':'application/vnd.github+json'},json={'ref':'main','inputs':{'season':str(season_key[0]),'kind':str(season_key[1]),'full':'true' if full else 'false'}},timeout=15)
+            response.raise_for_status()
+            st.success('Update requested. GitHub will save new CSVs; reopen the app after the workflow finishes and Streamlit redeploys.')
+    except Exception as exc:
+        st.error(f'Could not request update: {exc}')
 
 # Navigation changes must happen in callbacks, before Streamlit creates the radio widget.
 def clear_matchup_widgets():
@@ -464,7 +465,7 @@ if st.session_state['page'] == 'Game matchup':
         st.button('← Games', on_click=navigate_to, args=('Today’s games', True))
         st.subheader(f"{selected_game['Away']} vs {selected_game['Home']}")
         if 'data' not in st.session_state:
-            st.info('Click **Update latest games** at the top to download this season. Afterwards it loads automatically from SQLite.')
+            st.info('Click **Update latest games** at the top to download this season. Afterwards it loads automatically from CSV snapshots.')
             st.stop()
         gp,gt,gn,ge,gy,gtype=st.session_state['data']
         gp, gt = nba_only_records(gp), nba_only_records(gt)
