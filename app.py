@@ -205,7 +205,7 @@ def render_current_lineups(game_id, teams, season):
 
 def render_matchup(p,t,away,home,cutoff,game_id,season):
     teams=[away,home]; played=p[p['min']>0].copy()
-    view=st.selectbox('Section',['Overview','Team Stats','Player Stats'],label_visibility='collapsed',key='new_matchup_view')
+    view=st.selectbox('Section',['Overview','Team Stats','Player Stats'],label_visibility='collapsed',key=f'matchup_{game_id}_view')
     totals=played.groupby(['game_id','team','opponent'],as_index=False)[list(STATS.values())+['fga','fta','min']].sum()
     totals['pace']=(totals.fga+.44*totals.fta+totals.tov)*240/totals['min'].where(totals['min'].between(200,350))
     ranks=standings_table(t).set_index('team')
@@ -228,7 +228,7 @@ def render_matchup(p,t,away,home,cutoff,game_id,season):
             g['Result']=g.apply(lambda r:'W' if r.points>r.opp_points else 'L',axis=1)
             compact(g.rename(columns={'date':'Date','opponent':'Opponent'})[['Date','Opponent','Score','Result','Rest']].head(5))
         return
-    metric=st.selectbox('Stat',list(STATS),key='new_team_stat') if view=='Team Stats' else None
+    metric=st.selectbox('Stat',list(STATS),key=f'matchup_{game_id}_stat') if view=='Team Stats' else None
     if metric:
         k=STATS[metric]; off=totals.groupby('team')[k].mean(); allowed=totals.groupby('opponent')[k].mean()
         if k=='pts': off=t.groupby('team').points.mean(); allowed=t.groupby('team').opp_points.mean()
@@ -238,7 +238,7 @@ def render_matchup(p,t,away,home,cutoff,game_id,season):
     roster=played.sort_values(['date','game_id']).drop_duplicates('player_id',keep='last')
     roster=roster[roster.team.isin(teams)]
     choices={str(r.player_id):f'{r.player} — {r.team}' for r in roster.itertuples()}
-    missing=st.selectbox('Player Missing',[None]+list(choices),format_func=lambda x: 'No player selected' if x is None else choices[x],key='missing_'+view)
+    missing=st.selectbox('Player Missing',[None]+list(choices),format_func=lambda x: 'No player selected' if x is None else choices[x],key=f'matchup_{game_id}_missing_{view}')
     absent_ids=None; affected=None; present_ids=None
     if missing is not None:
         player=roster[roster.player_id.astype(str)==missing].iloc[0]; affected=player.team
@@ -331,7 +331,7 @@ def render_matchup(p,t,away,home,cutoff,game_id,season):
     if absent_ids is not None:
         st.write('Without → comparison with player present')
     if rows:
-        frame=pd.DataFrame(rows); team=st.selectbox('Team',['Both']+teams,key='new_player_team')
+        frame=pd.DataFrame(rows); team=st.selectbox('Team',['Both']+teams,key=f'matchup_{game_id}_team')
         if team!='Both': frame=frame[frame.Team==team]
         def colour(v): return 'color: #159447' if '↑' in str(v) else 'color: #d43c3c' if '↓' in str(v) else ''
         player_style=frame.style
@@ -402,12 +402,19 @@ if go or full:
         progress.empty()
 
 # Navigation changes must happen in callbacks, before Streamlit creates the radio widget.
+def clear_matchup_widgets():
+    for key in list(st.session_state.keys()):
+        if key.startswith('matchup_') and not key.startswith('matchup_card_') or key in ('new_matchup_view', 'new_team_stat', 'new_player_team', 'missing_Team Stats', 'missing_Player Stats'):
+            del st.session_state[key]
+
 def open_matchup(game_id):
+    clear_matchup_widgets()
     st.session_state['selected_game_id'] = game_id
     st.session_state['page'] = 'Game matchup'
 
 def navigate_to(page, clear_game=False):
     if clear_game:
+        clear_matchup_widgets()
         st.session_state.pop('selected_game_id', None)
     st.session_state['page'] = page
 
@@ -438,13 +445,13 @@ if st.session_state['page'] == 'Today’s games':
         st.caption('Select a matchup to open its dedicated analysis page.')
         for idx, game in enumerate(st.session_state['today_games']):
             # Make the entire matchup card clickable; no separate View matchup button.
-            st.button(
+            if st.button(
                 f"{game['Away']}  vs  {game['Home']}\n{game['Sydney time']} · {game['Status']}",
-                key=f"matchup_card_{idx}",
-                on_click=open_matchup,
-                args=(game['ESPN game ID'],),
+                key=f"matchup_card_{game['ESPN game ID']}",
                 use_container_width=True,
-            )
+            ):
+                open_matchup(game['ESPN game ID'])
+                st.rerun()
     st.stop()
 
 if st.session_state['page'] == 'Game matchup':
