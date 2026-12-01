@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import datetime as dt
 from espn import load, averages, sydney_games, cache_status, nba_only_records, nba_injury_reports
-from positions import apply_player_positions, CSV as POSITIONS_CSV
+from positions import resolve_game_positions, apply_player_positions, CSV as POSITIONS_CSV
 from zoneinfo import ZoneInfo
 
 st.set_page_config(page_title='NBA Analytics | Sixers Edition',page_icon='🏀',layout='wide', initial_sidebar_state='collapsed')
@@ -191,7 +191,7 @@ def render_matchup(p,t,away,home,cutoff):
         st.subheader('Defence Against Position')
         k=STATS[metric]; baseline=played.groupby('player_id')[k].mean()
         def position_summary(team, ids=None):
-            q=played[played.opponent==team].copy()
+            q=resolve_game_positions(played[played.opponent==team].copy())
             cohort=set(t.loc[t.team==team,'game_id']) if ids is None else set(ids)
             q=q[q.game_id.isin(cohort)]
             q['diff']=q[k]-q.player_id.map(baseline)
