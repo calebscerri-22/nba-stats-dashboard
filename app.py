@@ -4,6 +4,7 @@ import datetime as dt
 from espn import load, averages, sydney_games, cache_status, nba_only_records, nba_injury_reports
 from positions import resolve_game_positions, apply_player_positions, CSV as POSITIONS_CSV
 from zoneinfo import ZoneInfo
+import nba
 
 st.set_page_config(page_title='NBA Analytics | Sixers Edition',page_icon='🏀',layout='wide', initial_sidebar_state='collapsed')
 
@@ -145,6 +146,14 @@ def render_matchup(p,t,away,home,cutoff):
         compact(pd.DataFrame(rows).round(1))
         with st.expander('Metric definitions'):
             st.write('Pace is a possessions proxy without offensive rebounds. Standings use win percentage and point differential, not official tiebreakers.')
+        st.subheader('Starting Lineups')
+        st.caption('Most recent recorded starting lineup — not a confirmed lineup for the upcoming game.')
+        for team in teams:
+            st.markdown(f'**{team}**')
+            recent=t[t.team==team].sort_values(['date','game_id']).tail(1)
+            starters=played[(played.team==team)&played.game_id.isin(recent.game_id)&played.nba_starter] if 'nba_starter' in played else played.iloc[:0]
+            if starters.empty: st.info('NBA starting lineup not cached.')
+            else: compact(starters[['nba_start_position','player']].rename(columns={'nba_start_position':'Pos','player':'Player'}))
         st.subheader('Injuries'); injury_panel(teams,t)
         st.subheader('Last 5')
         for team in teams:
@@ -292,6 +301,7 @@ with settings_col:
         st.caption(f"Saved: {status['boxscores_saved']}/{status['games_found']} game box scores · scanned through {status['scanned_through'] or 'never'}")
         st.caption('SQLite file: nba_cache.sqlite (kept beside the dashboard).')
         full = st.button('Full season refresh', use_container_width=True)
+        nba_sync = st.button('Update NBA starting positions (100 games)', use_container_width=True)
         st.caption('Saved data opens automatically. Update latest games checks recent/new dates; full refresh re-downloads everything.')
 
 def set_page(value):
@@ -327,6 +337,16 @@ if go or full:
         st.error(f'ESPN update failed (saved games are preserved): {e}')
     finally:
         progress.empty()
+
+if nba_sync:
+    bar=st.progress(0)
+    try:
+        saved,missed=nba.sync(progress=lambda x,msg:bar.progress(x,text=msg))
+        st.success(f'NBA box scores saved: {saved}; unmatched or unavailable: {missed}')
+    except Exception as exc:
+        st.warning(f'NBA update unavailable: {exc}')
+    finally:
+        bar.empty()
 
 # Navigation changes must happen in callbacks, before Streamlit creates the radio widget.
 def open_matchup(game_id):
@@ -390,6 +410,7 @@ if st.session_state['page'] == 'Game matchup':
         gp, gt = nba_only_records(gp), nba_only_records(gt)
         try:
             gp,report=apply_player_positions(gp,gy)
+            gp=resolve_game_positions(nba.enrich(gp))
         except (ValueError,OSError) as exc:
             st.error(f'Position database error: {exc}')
             st.stop()
@@ -418,6 +439,7 @@ p,t,n,errors,loaded_season,loaded_type=st.session_state['data']
 p, t = nba_only_records(p), nba_only_records(t)
 try:
     p, position_report = apply_player_positions(p, loaded_season)
+    p=resolve_game_positions(nba.enrich(p))
 except (ValueError, OSError) as exc:
     st.error(f'Player positions CSV error: {exc}')
     st.stop()
