@@ -206,7 +206,7 @@ def parse_game(payload, gid):
                     pos = (a.get('position') or {}).get('abbreviation','') if isinstance(a.get('position'),dict) else ''
                 row={'game_id':gid,'date':date,'team_id':tid,'team':team.get('displayName',''),
                      'opponent_id':str(opp.get('team',{}).get('id')),'opponent':opp.get('team',{}).get('displayName',''),
-                     'player_id':str(athlete.get('id','')),'player':athlete.get('displayName',''), 'position':pos,
+                     'player_id':str(athlete.get('id','')),'player':athlete.get('displayName',''), 'position':pos, 'espn_position':pos, 'starter':a.get('starter') is True,
                      'home':byid.get(tid,{}).get('homeAway')=='home'}
                 for label,key in [('PTS','pts'),('REB','reb'),('AST','ast'),('STL','stl'),('BLK','blk'),('TO','tov'),('3PT','three'),('FG','fg'),('FT','ft'),('MIN','min')]:
                     v = raw.get(label,'0')

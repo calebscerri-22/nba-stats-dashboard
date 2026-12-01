@@ -47,36 +47,55 @@ def apply_player_positions(players, season):
 
 
 def resolve_game_positions(players):
-    """Estimated assignments: fill uncovered positions using listed backups only.
-    Never duplicate a player's box score or leave their primary position empty.
-    """
+    """Infer five starter slots jointly; never duplicate box-score records."""
+    from itertools import permutations
     frame = players.copy().reset_index(drop=True)
-    if 'nba_start_position' in frame:
-        confirmed=frame.nba_start_position.isin(POSITIONS)
-        frame.loc[confirmed,'position']=frame.loc[confirmed,'nba_start_position']
-        frame.loc[confirmed,'position_source']='NBA starting lineup'
-    if 'secondary_position' not in frame or frame.empty:
-        return frame
-    for _, group in frame.groupby(['game_id', 'team_id'], sort=False):
-        active = group[pd.to_numeric(group['min'], errors='coerce').fillna(0) > 0].copy()
-        active['min'] = pd.to_numeric(active['min'])
-        if 'secondary_depth_rank' not in active:
-            active['secondary_depth_rank'] = float('inf')
-        counts = active.position.value_counts().to_dict()
-        for target in ('PG','SG','SF','PF','C'):
-            if counts.get(target, 0):
-                continue
-            candidates = active.loc[active.secondary_position.eq(target)].sort_values(['min','secondary_depth_rank'], ascending=[False,True], kind='stable')
-            for i in candidates.index:
-                if frame.at[i, 'position_source']=='NBA starting lineup':
-                    continue
-                primary = frame.at[i, 'position']
-                if primary == target:
-                    continue
-                if primary in POSITIONS and counts.get(primary, 0) <= 1:
-                    continue
-                frame.at[i, 'position'] = target
-                counts[primary] = counts.get(primary, 0) - 1
-                counts[target] = 1
-                break
+    slots = ('PG','SG','SF','PF','C')
+    if frame.empty: return frame
+    if 'position_source' not in frame: frame['position_source']='ESPN'
+    frame['position_confidence']='mapped'
+    def cost(row, target):
+        primary = str(row.get('position','')).upper()
+        secondary = str(row.get('secondary_position','')).upper()
+        raw = str(row.get('espn_position','')).upper()
+        if target == primary: return 0
+        if target == secondary:
+            rank = row.get('secondary_depth_rank',float('inf'))
+            return 1 + (min(float(rank),10)*.02 if pd.notna(rank) and float(rank)!=float('inf') else .2)
+        if raw == target: return 2
+        if raw == 'G' and target in ('PG','SG') or raw == 'F' and target in ('SF','PF'): return 3
+        if primary in slots and abs(slots.index(primary)-slots.index(target))==1: return 5
+        return 12
+    for _, group in frame.groupby(['game_id','team_id'],sort=False):
+        active=group[pd.to_numeric(group['min'],errors='coerce').fillna(0)>0].copy()
+        active['min']=pd.to_numeric(active['min'])
+        starters=active[active['starter'].eq(True)] if 'starter' in active else active.iloc[:0]
+        locked=set()
+        if len(starters)==5 and starters.player_id.nunique()==5:
+            rows=list(starters.iterrows())
+            choices=sorted((sum(cost(row,pos) for (_,row),pos in zip(rows,perm)),perm) for perm in permutations(slots))
+            best, assignment=choices[0]
+            ambiguous=abs(choices[1][0]-best)<1e-9
+            for (i,row),pos in zip(rows,assignment):
+                c=cost(row,pos)
+                if c>=12: continue # unsupported assignment remains unresolved
+                frame.at[i,'position']=pos
+                frame.at[i,'position_source']='ESPN starter inference'
+                frame.at[i,'position_confidence']='low' if ambiguous or c>=5 else 'inferred'
+                locked.add(i)
+        counts=frame.loc[active.index,'position'].value_counts().to_dict()
+        for target in slots:
+            if counts.get(target,0): continue
+            candidates=[]
+            for i,row in active.iterrows():
+                if i in locked or str(row.get('secondary_position',''))!=target: continue
+                old=frame.at[i,'position']
+                if old in slots and counts.get(old,0)<=1: continue
+                candidates.append((-row['min'],row.get('secondary_depth_rank',float('inf')),i))
+            if candidates:
+                _,_,i=min(candidates); old=frame.at[i,'position']
+                frame.at[i,'position']=target
+                frame.at[i,'position_source']='Secondary position inference'
+                frame.at[i,'position_confidence']='inferred'
+                counts[old]=counts.get(old,0)-1; counts[target]=1; locked.add(i)
     return frame
