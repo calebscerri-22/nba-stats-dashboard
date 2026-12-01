@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 import datetime as dt
-from espn import load, averages, sydney_games, cache_status, nba_only_records, nba_injury_reports
+from espn import fetch, parse_game, load, averages, sydney_games, cache_status, nba_only_records, nba_injury_reports
 from positions import resolve_game_positions, apply_player_positions, CSV as POSITIONS_CSV
 from zoneinfo import ZoneInfo
 
@@ -146,7 +146,64 @@ def injury_panel(teams, t):
             if rows: compact(pd.DataFrame(rows)[['Player','Status','Injury / notes']])
             else: st.write('No reported entries')
 
-def render_matchup(p,t,away,home,cutoff):
+@st.cache_data(ttl=60, show_spinner=False)
+def matchup_lineup_payload(game_id):
+    return fetch('/summary', {'event': str(game_id)})
+
+
+def render_current_lineups(game_id, teams, season):
+    st.subheader('Starting Lineups')
+    if st.button('Refresh lineups', key='refresh_matchup_lineups'):
+        matchup_lineup_payload.clear()
+    try:
+        payload = matchup_lineup_payload(game_id)
+        header = payload.get('header') or {}
+        competition = (header.get('competitions') or [{}])[0]
+        if str(competition.get('id') or header.get('id') or '') != str(game_id):
+            raise ValueError('ESPN returned a different game')
+        state = (competition.get('status') or {}).get('type', {}).get('state')
+        if state not in ('in', 'post'):
+            st.info('Starting lineups are not verified for this upcoming game.')
+            return
+        rows, _ = parse_game(payload, str(game_id))
+        # Include explicitly marked starters even before they record minutes.
+        by_id = {(r['team_id'], r['player_id']): r for r in rows}
+        for group in (payload.get('boxscore') or {}).get('players', []):
+            team = group.get('team') or {}
+            for stat in group.get('statistics', []):
+                for entry in stat.get('athletes', []):
+                    if entry.get('starter') is not True: continue
+                    a = entry.get('athlete') or {}
+                    tid, pid = str(team.get('id','')), str(a.get('id',''))
+                    if not tid or not pid: continue
+                    pos = (a.get('position') or {}).get('abbreviation','')
+                    r = by_id.setdefault((tid,pid), {'game_id':str(game_id),'team_id':tid,'team':team.get('displayName',''),'player_id':pid,'player':a.get('displayName',''),'position':pos,'espn_position':pos,'min':0})
+                    r['starter'] = True
+        frame = pd.DataFrame(list(by_id.values()))
+        if frame.empty or 'starter' not in frame:
+            st.info('ESPN has not supplied starting lineups for this game.')
+            return
+        frame = frame[frame.starter.eq(True)].copy()
+        frame, _ = apply_player_positions(frame, season)
+        # The resolver requires positive minutes; use a temporary eligibility
+        # value for confirmed starters only. Never write this to historical data.
+        frame['min'] = pd.to_numeric(frame['min'], errors='coerce').fillna(0).clip(lower=0.001)
+        frame = resolve_game_positions(frame)
+        order = {'PG':0,'SG':1,'SF':2,'PF':3,'C':4}
+        st.caption('Actual ESPN starters · positions inferred')
+        for team in teams:
+            st.markdown(f'**{team}**')
+            starters = frame[frame.team.eq(team)].copy()
+            if len(starters) != 5 or starters.player_id.nunique() != 5:
+                st.info('Complete starting five unavailable for this game.')
+                continue
+            starters['sort'] = starters.position.map(order).fillna(5)
+            compact(starters.sort_values('sort')[['position','player']].rename(columns={'position':'Pos','player':'Player'}))
+    except Exception:
+        st.warning('Current-game starting lineups unavailable from ESPN. Refresh lineups to retry.')
+
+
+def render_matchup(p,t,away,home,cutoff,game_id,season):
     teams=[away,home]; played=p[p['min']>0].copy()
     view=st.selectbox('Section',['Overview','Team Stats','Player Stats'],label_visibility='collapsed',key='new_matchup_view')
     totals=played.groupby(['game_id','team','opponent'],as_index=False)[list(STATS.values())+['fga','fta','min']].sum()
@@ -160,14 +217,7 @@ def render_matchup(p,t,away,home,cutoff):
         compact(pd.DataFrame(rows).round(1))
         with st.expander('Metric definitions'):
             st.write('Pace is a possessions proxy without offensive rebounds. Standings use win percentage and point differential, not official tiebreakers.')
-        st.subheader('Starting Lineups')
-        st.caption('Most recent ESPN starting five; positions are inferred, not upcoming confirmed lineups.')
-        for team in teams:
-            st.markdown(f'**{team}**')
-            recent=t[t.team==team].sort_values(['date','game_id']).tail(1)
-            starters=played[(played.team==team)&played.game_id.isin(recent.game_id)&played.starter] if 'starter' in played else played.iloc[:0]
-            if starters.empty: st.info('ESPN starting lineup unavailable.')
-            else: compact(starters[['position','player']].rename(columns={'position':'Pos','player':'Player'}))
+        render_current_lineups(game_id, teams, season)
         st.subheader('Injuries'); injury_panel(teams,t)
         st.subheader('Last 5')
         for team in teams:
@@ -430,7 +480,7 @@ if st.session_state['page'] == 'Game matchup':
         if gp.empty or not all(team in set(gt.team) for team in game_teams):
             st.warning('Not enough games before this matchup.')
             st.stop()
-        render_matchup(gp, gt, away, home, cutoff)
+        render_matchup(gp, gt, away, home, cutoff, selected_game['ESPN game ID'], gy)
     if not selected_game:
         st.warning('The selected game is no longer in today’s schedule. Return to Today’s games and choose another matchup.')
     st.stop()
