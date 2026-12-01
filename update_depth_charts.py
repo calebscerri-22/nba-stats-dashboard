@@ -11,7 +11,11 @@ SLOTS = {'1':'PG','2':'SG','5':'SF','6':'PF','9':'C'}
 def parse(payload):
     rows = {}
     for chart in payload.get('items', []):
-        for slot in chart.get('positions', []):
+        positions = chart.get('positions', {})
+        slots = positions.values() if isinstance(positions, dict) else positions
+        for slot in slots:
+            if not isinstance(slot, dict):
+                continue
             pos = slot.get('position', {})
             ref = pos.get('$ref','')
             match = re.search(r'/positions/(\d+)',ref)
@@ -36,7 +40,7 @@ def main(season):
     label=f'{season-1}–{str(season)[-2:]}'
     found={}; failures=[]
     with requests.Session() as s:
-        for team in range(1,31):
+        for team in range(1, 31):
             try:
                 url=f'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/teams/{team}/depthcharts'
                 r=s.get(url,params={'lang':'en','region':'us'},timeout=20); r.raise_for_status()
@@ -45,7 +49,7 @@ def main(season):
                 for aid,ranks in data.items():
                     if aid in found: found[aid]=None # ambiguous team membership
                     else: found[aid]=ranks
-            except (requests.RequestException,ValueError,TypeError,KeyError) as exc:
+            except (requests.RequestException,ValueError,TypeError,KeyError,AttributeError) as exc:
                 failures.append(team); print(f'Team {team}: {exc}')
     updated=0
     for i,row in df[df.season.eq(label)].iterrows():
@@ -57,6 +61,9 @@ def main(season):
         df.loc[i,['secondary_position','secondary_depth_rank']]=[pos,str(rank)]
         updated+=1
     if updated:
+        backup=CSV.with_suffix('.csv.bak')
+        if not backup.exists():
+            backup.write_bytes(CSV.read_bytes())
         tmp=CSV.with_suffix('.tmp'); df.to_csv(tmp,index=False); tmp.replace(CSV)
     print(f'Updated {updated} players. Failed teams: {failures}. Other existing mappings preserved.')
 
