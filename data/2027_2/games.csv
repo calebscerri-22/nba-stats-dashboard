@@ -1,0 +1,304 @@
+game_id,date,home_team,away_team,home_score,away_score
+401909088,2026-10-21,Detroit Pistons,Boston Celtics,121.0,113.0
+401909089,2026-10-21,New York Knicks,Philadelphia 76ers,100.0,106.0
+401909090,2026-10-21,San Antonio Spurs,Oklahoma City Thunder,104.0,116.0
+401909834,2026-10-22,Orlando Magic,Atlanta Hawks,125.0,132.0
+401909835,2026-10-22,Washington Wizards,Milwaukee Bucks,128.0,116.0
+401909091,2026-10-22,Miami Heat,Minnesota Timberwolves,106.0,131.0
+401909836,2026-10-22,Brooklyn Nets,Charlotte Hornets,103.0,110.0
+401909837,2026-10-22,Toronto Raptors,Chicago Bulls,135.0,92.0
+401909838,2026-10-22,Memphis Grizzlies,Utah Jazz,123.0,103.0
+401909839,2026-10-22,New Orleans Pelicans,Indiana Pacers,120.0,123.0
+401909840,2026-10-22,Houston Rockets,Dallas Mavericks,128.0,110.0
+401909092,2026-10-22,Los Angeles Lakers,Golden State Warriors,127.0,105.0
+401909841,2026-10-22,Portland Trail Blazers,Phoenix Suns,124.0,83.0
+401909842,2026-10-22,LA Clippers,Sacramento Kings,121.0,96.0
+401909093,2026-10-23,Philadelphia 76ers,Cleveland Cavaliers,114.0,106.0
+401909094,2026-10-23,Oklahoma City Thunder,Denver Nuggets,96.0,84.0
+401909848,2026-10-24,Milwaukee Bucks,Chicago Bulls,125.0,132.0
+401909095,2026-10-24,Boston Celtics,New York Knicks,107.0,103.0
+401909843,2026-10-24,Charlotte Hornets,Atlanta Hawks,81.0,128.0
+401909844,2026-10-24,Indiana Pacers,Dallas Mavericks,105.0,121.0
+401909845,2026-10-24,Orlando Magic,Minnesota Timberwolves,93.0,115.0
+401909846,2026-10-24,Washington Wizards,Toronto Raptors,102.0,112.0
+401909847,2026-10-24,Miami Heat,Detroit Pistons,111.0,128.0
+401909096,2026-10-24,San Antonio Spurs,Houston Rockets,110.0,114.0
+401909849,2026-10-24,Utah Jazz,New Orleans Pelicans,120.0,119.0
+401909850,2026-10-24,Golden State Warriors,Memphis Grizzlies,108.0,111.0
+401909851,2026-10-24,Los Angeles Lakers,LA Clippers,125.0,117.0
+401909852,2026-10-24,Sacramento Kings,Portland Trail Blazers,120.0,128.0
+401909853,2026-10-25,Charlotte Hornets,Miami Heat,115.0,110.0
+401909854,2026-10-25,Cleveland Cavaliers,Brooklyn Nets,125.0,121.0
+401909855,2026-10-25,Philadelphia 76ers,Milwaukee Bucks,127.0,116.0
+401909857,2026-10-25,Chicago Bulls,Washington Wizards,120.0,124.0
+401909858,2026-10-25,Dallas Mavericks,San Antonio Spurs,106.0,122.0
+401909856,2026-10-25,Atlanta Hawks,Houston Rockets,114.0,121.0
+401909859,2026-10-25,Denver Nuggets,New Orleans Pelicans,141.0,135.0
+401909860,2026-10-25,Phoenix Suns,Golden State Warriors,131.0,122.0
+401909861,2026-10-26,Utah Jazz,Los Angeles Lakers,123.0,132.0
+401909862,2026-10-26,Brooklyn Nets,Indiana Pacers,109.0,136.0
+401909863,2026-10-26,New York Knicks,Orlando Magic,102.0,111.0
+401909864,2026-10-26,Minnesota Timberwolves,Toronto Raptors,117.0,94.0
+401909865,2026-10-26,Oklahoma City Thunder,LA Clippers,108.0,101.0
+401909866,2026-10-26,Philadelphia 76ers,Detroit Pistons,93.0,106.0
+401909867,2026-10-26,Sacramento Kings,Memphis Grizzlies,112.0,123.0
+401909868,2026-10-27,Charlotte Hornets,Washington Wizards,110.0,103.0
+401909869,2026-10-27,Cleveland Cavaliers,Minnesota Timberwolves,127.0,125.0
+401909870,2026-10-27,Boston Celtics,Chicago Bulls,134.0,99.0
+401909871,2026-10-27,Miami Heat,Dallas Mavericks,109.0,113.0
+401909872,2026-10-27,Milwaukee Bucks,Indiana Pacers,110.0,102.0
+401909873,2026-10-27,Oklahoma City Thunder,Phoenix Suns,125.0,114.0
+401909874,2026-10-27,Houston Rockets,Atlanta Hawks,120.0,110.0
+401909875,2026-10-27,Utah Jazz,Memphis Grizzlies,105.0,110.0
+401909876,2026-10-27,Denver Nuggets,Golden State Warriors,114.0,134.0
+401909877,2026-10-28,Boston Celtics,Brooklyn Nets,125.0,124.0
+401909878,2026-10-28,New York Knicks,Detroit Pistons,111.0,97.0
+401909879,2026-10-28,San Antonio Spurs,Sacramento Kings,130.0,103.0
+401909880,2026-10-28,Los Angeles Lakers,Portland Trail Blazers,129.0,136.0
+401909881,2026-10-29,Atlanta Hawks,Miami Heat,117.0,129.0
+401909882,2026-10-29,Cleveland Cavaliers,Washington Wizards,121.0,111.0
+401909883,2026-10-29,Detroit Pistons,Charlotte Hornets,97.0,89.0
+401909884,2026-10-29,Indiana Pacers,Philadelphia 76ers,109.0,114.0
+401909885,2026-10-29,Toronto Raptors,Orlando Magic,129.0,99.0
+401909886,2026-10-29,Chicago Bulls,New York Knicks,127.0,133.0
+401909887,2026-10-29,Milwaukee Bucks,Houston Rockets,100.0,132.0
+401909888,2026-10-29,Minnesota Timberwolves,Golden State Warriors,114.0,119.0
+401909889,2026-10-29,New Orleans Pelicans,Denver Nuggets,91.0,104.0
+401909890,2026-10-29,Utah Jazz,San Antonio Spurs,111.0,117.0
+401909891,2026-10-29,Dallas Mavericks,Oklahoma City Thunder,120.0,96.0
+401909892,2026-10-29,LA Clippers,Los Angeles Lakers,87.0,103.0
+401909893,2026-10-30,Atlanta Hawks,Cleveland Cavaliers,114.0,111.0
+401909894,2026-10-30,New Orleans Pelicans,Sacramento Kings,132.0,120.0
+401909895,2026-10-30,Portland Trail Blazers,Memphis Grizzlies,103.0,124.0
+401909277,2026-10-31,Washington Wizards,Charlotte Hornets,95.0,79.0
+401909278,2026-10-31,Boston Celtics,Chicago Bulls,125.0,111.0
+401909279,2026-10-31,Brooklyn Nets,Detroit Pistons,94.0,110.0
+401909280,2026-10-31,Philadelphia 76ers,New York Knicks,98.0,93.0
+401909281,2026-10-31,Toronto Raptors,Orlando Magic,114.0,121.0
+401909282,2026-10-31,Miami Heat,Indiana Pacers,145.0,125.0
+401909283,2026-10-31,Dallas Mavericks,Houston Rockets,116.0,111.0
+401909284,2026-10-31,Minnesota Timberwolves,LA Clippers,127.0,101.0
+401909285,2026-10-31,Golden State Warriors,Los Angeles Lakers,112.0,95.0
+401909286,2026-10-31,Phoenix Suns,Denver Nuggets,120.0,127.0
+401909896,2026-11-01,Utah Jazz,Portland Trail Blazers,90.0,112.0
+401909897,2026-11-01,Charlotte Hornets,Philadelphia 76ers,104.0,109.0
+401909898,2026-11-01,New Orleans Pelicans,Atlanta Hawks,121.0,99.0
+401909899,2026-11-01,Memphis Grizzlies,Sacramento Kings,136.0,105.0
+401909900,2026-11-01,Milwaukee Bucks,Cleveland Cavaliers,111.0,136.0
+401909901,2026-11-01,San Antonio Spurs,Minnesota Timberwolves,121.0,111.0
+401909902,2026-11-01,Houston Rockets,Oklahoma City Thunder,119.0,98.0
+401909903,2026-11-02,Orlando Magic,Boston Celtics,97.0,108.0
+401909904,2026-11-02,Indiana Pacers,Brooklyn Nets,90.0,98.0
+401909905,2026-11-02,Golden State Warriors,LA Clippers,124.0,112.0
+401909906,2026-11-02,Los Angeles Lakers,Toronto Raptors,131.0,125.0
+401909907,2026-11-03,Cleveland Cavaliers,Oklahoma City Thunder,112.0,117.0
+401909908,2026-11-03,Charlotte Hornets,Detroit Pistons,91.0,124.0
+401909909,2026-11-03,Indiana Pacers,Atlanta Hawks,104.0,108.0
+401909910,2026-11-03,New York Knicks,Brooklyn Nets,103.0,90.0
+401909911,2026-11-03,Orlando Magic,Washington Wizards,94.0,103.0
+401909912,2026-11-03,Philadelphia 76ers,Chicago Bulls,126.0,107.0
+401909913,2026-11-03,Dallas Mavericks,Sacramento Kings,100.0,115.0
+401909914,2026-11-03,Memphis Grizzlies,New Orleans Pelicans,134.0,135.0
+401909915,2026-11-03,Minnesota Timberwolves,Milwaukee Bucks,112.0,100.0
+401909916,2026-11-03,Houston Rockets,Boston Celtics,109.0,93.0
+401909917,2026-11-03,San Antonio Spurs,Utah Jazz,119.0,97.0
+401909918,2026-11-03,Denver Nuggets,Portland Trail Blazers,110.0,118.0
+401909919,2026-11-03,Golden State Warriors,Phoenix Suns,116.0,113.0
+401909920,2026-11-03,LA Clippers,Toronto Raptors,118.0,125.0
+401909921,2026-11-03,Los Angeles Lakers,Miami Heat,138.0,117.0
+401909922,2026-11-05,Detroit Pistons,Philadelphia 76ers,106.0,112.0
+401909923,2026-11-05,Washington Wizards,Atlanta Hawks,105.0,120.0
+401909924,2026-11-05,Boston Celtics,Milwaukee Bucks,109.0,102.0
+401909925,2026-11-05,Brooklyn Nets,Charlotte Hornets,114.0,104.0
+401909926,2026-11-05,New York Knicks,Chicago Bulls,135.0,105.0
+401909927,2026-11-05,Memphis Grizzlies,Indiana Pacers,103.0,107.0
+401909928,2026-11-05,New Orleans Pelicans,Utah Jazz,120.0,113.0
+401909929,2026-11-05,Oklahoma City Thunder,Cleveland Cavaliers,124.0,116.0
+401909930,2026-11-05,Houston Rockets,Minnesota Timberwolves,107.0,117.0
+401909931,2026-11-05,Denver Nuggets,Toronto Raptors,128.0,109.0
+401909932,2026-11-05,Phoenix Suns,Portland Trail Blazers,119.0,132.0
+401909933,2026-11-05,San Antonio Spurs,Dallas Mavericks,112.0,111.0
+401909934,2026-11-05,Sacramento Kings,Los Angeles Lakers,103.0,116.0
+401909935,2026-11-05,LA Clippers,Miami Heat,116.0,117.0
+401909936,2026-11-06,Phoenix Suns,Orlando Magic,117.0,104.0
+401909937,2026-11-06,Golden State Warriors,Miami Heat,120.0,100.0
+401909287,2026-11-07,Atlanta Hawks,Washington Wizards,139.0,132.0
+401909288,2026-11-07,Charlotte Hornets,Boston Celtics,80.0,119.0
+401909289,2026-11-07,Cleveland Cavaliers,Philadelphia 76ers,119.0,95.0
+401909290,2026-11-07,Dallas Mavericks,Utah Jazz,112.0,100.0
+401909291,2026-11-07,Memphis Grizzlies,Oklahoma City Thunder,97.0,128.0
+401909292,2026-11-07,Milwaukee Bucks,Toronto Raptors,107.0,121.0
+401909293,2026-11-07,New Orleans Pelicans,Minnesota Timberwolves,109.0,115.0
+401909294,2026-11-07,Los Angeles Lakers,Portland Trail Blazers,124.0,118.0
+401909295,2026-11-07,Sacramento Kings,San Antonio Spurs,109.0,124.0
+401909938,2026-11-08,Indiana Pacers,Denver Nuggets,102.0,114.0
+401909939,2026-11-08,Atlanta Hawks,Brooklyn Nets,124.0,121.0
+401909940,2026-11-08,Cleveland Cavaliers,New York Knicks,97.0,109.0
+401909941,2026-11-08,Oklahoma City Thunder,Washington Wizards,114.0,75.0
+401909942,2026-11-08,Golden State Warriors,Orlando Magic,126.0,119.0
+401909943,2026-11-08,Phoenix Suns,Houston Rockets,102.0,99.0
+401909944,2026-11-08,Portland Trail Blazers,San Antonio Spurs,103.0,125.0
+401909945,2026-11-09,Chicago Bulls,Philadelphia 76ers,121.0,127.0
+401909946,2026-11-09,Detroit Pistons,Los Angeles Lakers,116.0,121.0
+401909947,2026-11-09,Minnesota Timberwolves,Utah Jazz,115.0,100.0
+401909948,2026-11-09,Dallas Mavericks,Brooklyn Nets,130.0,93.0
+401909949,2026-11-09,Milwaukee Bucks,Boston Celtics,97.0,117.0
+401909950,2026-11-09,LA Clippers,New Orleans Pelicans,139.0,123.0
+401909951,2026-11-09,Sacramento Kings,Miami Heat,108.0,114.0
+401909952,2026-11-10,Atlanta Hawks,Los Angeles Lakers,114.0,124.0
+401909953,2026-11-10,Charlotte Hornets,Cleveland Cavaliers,124.0,112.0
+401909954,2026-11-10,Detroit Pistons,Washington Wizards,122.0,111.0
+401909955,2026-11-10,Toronto Raptors,Memphis Grizzlies,102.0,118.0
+401909956,2026-11-10,Dallas Mavericks,Indiana Pacers,125.0,122.0
+401909957,2026-11-10,Houston Rockets,Denver Nuggets,110.0,100.0
+401909958,2026-11-10,Phoenix Suns,San Antonio Spurs,96.0,122.0
+401909959,2026-11-10,Golden State Warriors,New Orleans Pelicans,138.0,87.0
+401909960,2026-11-11,New York Knicks,Milwaukee Bucks,117.0,85.0
+401909961,2026-11-11,Philadelphia 76ers,Boston Celtics,101.0,123.0
+401909962,2026-11-11,Phoenix Suns,LA Clippers,133.0,110.0
+401909963,2026-11-11,Utah Jazz,Miami Heat,109.0,115.0
+401909964,2026-11-11,Sacramento Kings,Orlando Magic,100.0,107.0
+401909965,2026-11-11,Portland Trail Blazers,Oklahoma City Thunder,123.0,103.0
+401909966,2026-11-12,Indiana Pacers,Washington Wizards,114.0,101.0
+401909967,2026-11-12,New York Knicks,Cleveland Cavaliers,107.0,115.0
+401909968,2026-11-12,Toronto Raptors,Boston Celtics,93.0,98.0
+401909969,2026-11-12,Chicago Bulls,San Antonio Spurs,119.0,124.0
+401909970,2026-11-12,Memphis Grizzlies,Denver Nuggets,118.0,123.0
+401909971,2026-11-12,Milwaukee Bucks,Los Angeles Lakers,112.0,123.0
+401909972,2026-11-12,New Orleans Pelicans,Brooklyn Nets,111.0,145.0
+401909973,2026-11-12,Utah Jazz,Orlando Magic,108.0,123.0
+401909974,2026-11-12,Houston Rockets,Golden State Warriors,115.0,108.0
+401909975,2026-11-12,Portland Trail Blazers,Oklahoma City Thunder,118.0,108.0
+401909976,2026-11-13,Philadelphia 76ers,Toronto Raptors,123.0,112.0
+401909977,2026-11-13,Washington Wizards,Detroit Pistons,140.0,144.0
+401909978,2026-11-13,Minnesota Timberwolves,Dallas Mavericks,133.0,94.0
+401909979,2026-11-13,Phoenix Suns,Charlotte Hornets,101.0,96.0
+401909296,2026-11-14,Indiana Pacers,New York Knicks,106.0,104.0
+401909297,2026-11-14,Orlando Magic,Milwaukee Bucks,107.0,99.0
+401909298,2026-11-14,Miami Heat,Cleveland Cavaliers,133.0,121.0
+401909299,2026-11-14,Chicago Bulls,Atlanta Hawks,125.0,117.0
+401909300,2026-11-14,New Orleans Pelicans,Memphis Grizzlies,111.0,142.0
+401909301,2026-11-14,Houston Rockets,Utah Jazz,125.0,118.0
+401909302,2026-11-14,San Antonio Spurs,Golden State Warriors,123.0,85.0
+401909303,2026-11-14,Sacramento Kings,Portland Trail Blazers,107.0,120.0
+401909304,2026-11-14,LA Clippers,Oklahoma City Thunder,113.0,112.0
+401909980,2026-11-15,New Orleans Pelicans,Denver Nuggets,108.0,116.0
+401909981,2026-11-15,Cleveland Cavaliers,Dallas Mavericks,127.0,117.0
+401909982,2026-11-15,Miami Heat,Detroit Pistons,137.0,117.0
+401909983,2026-11-15,Memphis Grizzlies,Brooklyn Nets,129.0,110.0
+401909984,2026-11-15,Minnesota Timberwolves,Chicago Bulls,106.0,117.0
+401909985,2026-11-16,Philadelphia 76ers,Indiana Pacers,131.0,124.0
+401909986,2026-11-16,Phoenix Suns,Los Angeles Lakers,123.0,131.0
+401909987,2026-11-16,LA Clippers,Charlotte Hornets,113.0,105.0
+401909988,2026-11-16,Utah Jazz,San Antonio Spurs,102.0,110.0
+401909989,2026-11-16,Boston Celtics,Dallas Mavericks,131.0,94.0
+401909990,2026-11-16,Toronto Raptors,New York Knicks,108.0,112.0
+401909991,2026-11-16,Washington Wizards,Houston Rockets,119.0,147.0
+401909992,2026-11-16,Milwaukee Bucks,Atlanta Hawks,106.0,113.0
+401909993,2026-11-16,Sacramento Kings,Oklahoma City Thunder,103.0,125.0
+401909994,2026-11-17,Boston Celtics,Orlando Magic,105.0,115.0
+401909995,2026-11-17,Cleveland Cavaliers,Chicago Bulls,126.0,115.0
+401909996,2026-11-17,Washington Wizards,Memphis Grizzlies,120.0,136.0
+401909997,2026-11-17,Brooklyn Nets,Philadelphia 76ers,123.0,135.0
+401909998,2026-11-17,Miami Heat,Houston Rockets,128.0,110.0
+401909999,2026-11-17,Minnesota Timberwolves,Portland Trail Blazers,106.0,98.0
+401910000,2026-11-17,New Orleans Pelicans,Golden State Warriors,115.0,94.0
+401910001,2026-11-17,Denver Nuggets,Phoenix Suns,105.0,117.0
+401910002,2026-11-18,Toronto Raptors,New York Knicks,102.0,111.0
+401910003,2026-11-18,Minnesota Timberwolves,Portland Trail Blazers,106.0,105.0
+401910004,2026-11-18,San Antonio Spurs,Detroit Pistons,93.0,105.0
+401910006,2026-11-18,LA Clippers,Utah Jazz,107.0,132.0
+401910005,2026-11-18,Los Angeles Lakers,Charlotte Hornets,118.0,114.0
+401910007,2026-11-19,Cleveland Cavaliers,Memphis Grizzlies,121.0,124.0
+401910008,2026-11-19,Indiana Pacers,Houston Rockets,104.0,119.0
+401910009,2026-11-19,Miami Heat,Milwaukee Bucks,137.0,130.0
+401910010,2026-11-19,Orlando Magic,Philadelphia 76ers,116.0,121.0
+401910011,2026-11-19,Brooklyn Nets,Chicago Bulls,107.0,137.0
+401910012,2026-11-19,Toronto Raptors,Washington Wizards,99.0,103.0
+401910013,2026-11-19,New Orleans Pelicans,Detroit Pistons,109.0,122.0
+401910014,2026-11-19,Oklahoma City Thunder,Atlanta Hawks,112.0,117.0
+401910016,2026-11-19,Dallas Mavericks,Golden State Warriors,116.0,94.0
+401910015,2026-11-19,Denver Nuggets,Boston Celtics,105.0,101.0
+401910017,2026-11-19,Los Angeles Lakers,Utah Jazz,97.0,109.0
+401910018,2026-11-19,Sacramento Kings,Phoenix Suns,107.0,128.0
+401910019,2026-11-20,Memphis Grizzlies,Golden State Warriors,126.0,98.0
+401910020,2026-11-20,Milwaukee Bucks,Portland Trail Blazers,114.0,124.0
+401910021,2026-11-20,Minnesota Timberwolves,New York Knicks,99.0,102.0
+401910022,2026-11-20,San Antonio Spurs,LA Clippers,124.0,112.0
+401909305,2026-11-21,Atlanta Hawks,Charlotte Hornets,111.0,97.0
+401909306,2026-11-21,Brooklyn Nets,Orlando Magic,111.0,113.0
+401909307,2026-11-21,Cleveland Cavaliers,Indiana Pacers,128.0,119.0
+401909308,2026-11-21,Detroit Pistons,Toronto Raptors,102.0,105.0
+401909309,2026-11-21,Chicago Bulls,Washington Wizards,94.0,98.0
+401909310,2026-11-21,Oklahoma City Thunder,New Orleans Pelicans,126.0,120.0
+401909311,2026-11-21,Utah Jazz,Phoenix Suns,101.0,111.0
+401909312,2026-11-21,Denver Nuggets,Houston Rockets,133.0,124.0
+401909313,2026-11-21,Los Angeles Lakers,Sacramento Kings,106.0,104.0
+401910023,2026-11-22,Philadelphia 76ers,Milwaukee Bucks,132.0,129.0
+401910024,2026-11-22,New York Knicks,Portland Trail Blazers,97.0,96.0
+401910025,2026-11-22,Dallas Mavericks,LA Clippers,110.0,100.0
+401910026,2026-11-22,Minnesota Timberwolves,Memphis Grizzlies,104.0,95.0
+401910027,2026-11-22,San Antonio Spurs,New Orleans Pelicans,114.0,91.0
+401910028,2026-11-22,Sacramento Kings,Boston Celtics,97.0,96.0
+401910029,2026-11-23,Atlanta Hawks,Detroit Pistons,107.0,97.0
+401910030,2026-11-23,Miami Heat,Oklahoma City Thunder,123.0,113.0
+401910031,2026-11-23,Washington Wizards,Orlando Magic,116.0,96.0
+401910032,2026-11-23,Chicago Bulls,Denver Nuggets,145.0,151.0
+401910033,2026-11-23,Utah Jazz,Dallas Mavericks,114.0,116.0
+401910034,2026-11-23,New York Knicks,Indiana Pacers,113.0,106.0
+401910035,2026-11-23,Golden State Warriors,Boston Celtics,88.0,87.0
+401910036,2026-11-24,Charlotte Hornets,Memphis Grizzlies,111.0,117.0
+401910037,2026-11-24,Philadelphia 76ers,Portland Trail Blazers,111.0,128.0
+401910038,2026-11-24,Indiana Pacers,Oklahoma City Thunder,125.0,120.0
+401910039,2026-11-24,Toronto Raptors,Milwaukee Bucks,111.0,116.0
+401910040,2026-11-24,Minnesota Timberwolves,Brooklyn Nets,142.0,116.0
+401910041,2026-11-24,Chicago Bulls,Cleveland Cavaliers,122.0,108.0
+401910042,2026-11-24,New Orleans Pelicans,Phoenix Suns,119.0,123.0
+401910043,2026-11-24,Houston Rockets,LA Clippers,116.0,104.0
+401910044,2026-11-24,Los Angeles Lakers,Utah Jazz,109.0,94.0
+401910045,2026-11-24,Sacramento Kings,San Antonio Spurs,107.0,123.0
+401909314,2026-11-25,Orlando Magic,Detroit Pistons,86.0,104.0
+401909315,2026-11-25,Washington Wizards,Boston Celtics,116.0,131.0
+401909316,2026-11-25,Denver Nuggets,Dallas Mavericks,101.0,120.0
+401909317,2026-11-26,Philadelphia 76ers,Miami Heat,111.0,104.0
+401909318,2026-11-26,Charlotte Hornets,Chicago Bulls,105.0,107.0
+401909319,2026-11-26,New York Knicks,Cleveland Cavaliers,121.0,102.0
+401909320,2026-11-26,Oklahoma City Thunder,Minnesota Timberwolves,106.0,113.0
+401909321,2026-11-26,Memphis Grizzlies,LA Clippers,115.0,97.0
+401909322,2026-11-26,Milwaukee Bucks,Brooklyn Nets,97.0,104.0
+401909323,2026-11-26,Houston Rockets,Phoenix Suns,116.0,104.0
+401909324,2026-11-26,Golden State Warriors,Sacramento Kings,129.0,110.0
+401909325,2026-11-26,Portland Trail Blazers,San Antonio Spurs,116.0,111.0
+401909326,2026-11-28,New York Knicks,Miami Heat,105.0,108.0
+401909327,2026-11-28,Detroit Pistons,Milwaukee Bucks,113.0,98.0
+401909328,2026-11-28,Indiana Pacers,Philadelphia 76ers,87.0,111.0
+401909329,2026-11-28,Toronto Raptors,Brooklyn Nets,124.0,100.0
+401909330,2026-11-28,Boston Celtics,Atlanta Hawks,86.0,87.0
+401909331,2026-11-28,Minnesota Timberwolves,Memphis Grizzlies,109.0,114.0
+401909332,2026-11-28,Phoenix Suns,Dallas Mavericks,109.0,113.0
+401909333,2026-11-28,San Antonio Spurs,Los Angeles Lakers,99.0,96.0
+401909334,2026-11-28,Utah Jazz,Denver Nuggets,107.0,120.0
+401909335,2026-11-28,LA Clippers,New Orleans Pelicans,104.0,105.0
+401909336,2026-11-28,Portland Trail Blazers,Golden State Warriors,116.0,94.0
+401910046,2026-11-29,Washington Wizards,Orlando Magic,91.0,116.0
+401910047,2026-11-29,Charlotte Hornets,Brooklyn Nets,116.0,118.0
+401910048,2026-11-29,Chicago Bulls,Indiana Pacers,108.0,107.0
+401910049,2026-11-29,Milwaukee Bucks,Oklahoma City Thunder,119.0,111.0
+401910050,2026-11-29,Houston Rockets,Philadelphia 76ers,131.0,93.0
+401910054,2026-11-30,Cleveland Cavaliers,Miami Heat,119.0,124.0
+401910051,2026-11-30,Memphis Grizzlies,Los Angeles Lakers,95.0,103.0
+401910052,2026-11-30,San Antonio Spurs,Boston Celtics,126.0,105.0
+401910053,2026-11-30,Utah Jazz,Phoenix Suns,112.0,105.0
+401910055,2026-11-30,Detroit Pistons,Orlando Magic,101.0,108.0
+401910056,2026-11-30,New York Knicks,Atlanta Hawks,108.0,132.0
+401910057,2026-11-30,Toronto Raptors,Denver Nuggets,118.0,105.0
+401910058,2026-11-30,Portland Trail Blazers,New Orleans Pelicans,112.0,109.0
+401910059,2026-11-30,Golden State Warriors,LA Clippers,105.0,103.0
+401910060,2026-11-30,Sacramento Kings,Minnesota Timberwolves,98.0,116.0
+401910061,2026-12-01,Charlotte Hornets,Washington Wizards,115.0,103.0
+401910062,2026-12-01,Detroit Pistons,Denver Nuggets,112.0,99.0
+401910063,2026-12-01,Brooklyn Nets,Oklahoma City Thunder,101.0,109.0
+401910064,2026-12-01,Houston Rockets,Los Angeles Lakers,110.0,105.0
+401910065,2026-12-01,Dallas Mavericks,Boston Celtics,101.0,125.0
+401910066,2026-12-01,Milwaukee Bucks,San Antonio Spurs,132.0,125.0
+401910067,2026-12-01,Sacramento Kings,New Orleans Pelicans,105.0,113.0
