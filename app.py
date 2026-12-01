@@ -71,6 +71,21 @@ button[data-baseweb="tab"][aria-selected="true"] {color:white; border-bottom:3px
 .matchup-pos .positive {color:#FF7897 !important;}
 .matchup-pos .negative {color:#61D6AA !important;}
 @media(max-width:700px){.block-container{padding:5rem .8rem 3rem}.sixers-hero{padding:18px}.sixers-game-name{font-size:.96rem}}
+
+/* Match native Streamlit controls and overlays to the dashboard palette. */
+[data-testid="stPopoverBody"] {background:#14233B !important; color:#F8FAFC !important; border:1px solid #365273 !important;}
+[data-testid="stPopoverBody"] p, [data-testid="stPopoverBody"] label {color:#E2E8F0 !important;}
+[data-testid="stPopoverButton"], [data-testid="stPopover"] > button, [data-testid="stDownloadButton"] button {background:#192C48 !important; color:#F8FAFC !important; border:1px solid #365273 !important;}
+[data-testid="stPopoverButton"] p, [data-testid="stPopoverButton"] svg {color:#F8FAFC !important;}
+[data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="base-input"], [data-baseweb="textarea"] {background:#192C48 !important; color:#F8FAFC !important; border-color:#365273 !important;}
+[data-baseweb="select"] input, [data-baseweb="input"] input, [data-baseweb="textarea"] textarea {color:#F8FAFC !important;}
+[data-baseweb="select"] svg {color:#F8FAFC !important; fill:#F8FAFC !important;}
+[data-baseweb="menu"], [role="listbox"], [role="option"] {background:#14233B !important; color:#F8FAFC !important;}
+[role="option"]:hover, [role="option"][aria-selected="true"] {background:#29496E !important;}
+[data-testid="stExpander"] summary {background:#14233B !important; color:#F8FAFC !important;}
+[data-testid="stAlert"] p, [data-testid="stAlert"] li {color:inherit !important;}
+[data-testid="stHeader"] {background:#0B1426 !important;}
+
 </style>
 """, unsafe_allow_html=True)
 
