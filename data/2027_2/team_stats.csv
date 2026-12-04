@@ -643,3 +643,9 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401910084,2026-12-03,16,Minnesota Timberwolves,12,LA Clippers,False,124.0,122.0
 401910088,2026-12-03,24,San Antonio Spurs,28,Toronto Raptors,True,120.0,109.0
 401910088,2026-12-03,28,Toronto Raptors,24,San Antonio Spurs,False,109.0,120.0
+401910086,2026-12-04,14,Miami Heat,27,Washington Wizards,True,125.0,121.0
+401910086,2026-12-04,27,Washington Wizards,14,Miami Heat,False,121.0,125.0
+401910087,2026-12-04,4,Chicago Bulls,5,Cleveland Cavaliers,True,104.0,116.0
+401910087,2026-12-04,5,Cleveland Cavaliers,4,Chicago Bulls,False,116.0,104.0
+401910089,2026-12-04,22,Portland Trail Blazers,26,Utah Jazz,True,118.0,109.0
+401910089,2026-12-04,26,Utah Jazz,22,Portland Trail Blazers,False,109.0,118.0

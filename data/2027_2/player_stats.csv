@@ -7119,3 +7119,68 @@ game_id,date,team_id,team,opponent_id,opponent,player_id,player,position,espn_po
 401910088,2026-12-03,24,San Antonio Spurs,28,Toronto Raptors,5061568,Carter Bryant,,F,False,True,5.0,7.0,2.0,0.0,0.0,0.0,1.0,4.0,1.0,4.0,2.0,2.0,26.0
 401910088,2026-12-03,24,San Antonio Spurs,28,Toronto Raptors,3064560,Luke Kornet,C,C,False,True,4.0,3.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,2.0,2.0,2.0,13.0
 401910088,2026-12-03,24,San Antonio Spurs,28,Toronto Raptors,3134916,Jordan McLaughlin,,G,False,True,4.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,2.0,2.0,12.0
+401910086,2026-12-04,27,Washington Wizards,14,Miami Heat,6583,Anthony Davis,,F,True,False,19.0,14.0,4.0,1.0,3.0,2.0,0.0,1.0,8.0,18.0,3.0,4.0,37.0
+401910086,2026-12-04,27,Washington Wizards,14,Miami Heat,5142718,AJ Dybantsa,,F,True,False,25.0,14.0,3.0,1.0,0.0,3.0,1.0,3.0,12.0,20.0,0.0,0.0,35.0
+401910086,2026-12-04,27,Washington Wizards,14,Miami Heat,5174563,Kyshawn George,,F,True,False,28.0,6.0,7.0,0.0,0.0,4.0,5.0,10.0,11.0,20.0,1.0,1.0,30.0
+401910086,2026-12-04,27,Washington Wizards,14,Miami Heat,5160992,Alex Sarr,C,C,True,False,4.0,6.0,2.0,1.0,0.0,0.0,1.0,1.0,1.0,3.0,1.0,2.0,29.0
+401910086,2026-12-04,27,Washington Wizards,14,Miami Heat,4277905,Trae Young,,G,True,False,12.0,2.0,10.0,0.0,0.0,1.0,3.0,6.0,4.0,9.0,1.0,1.0,30.0
+401910086,2026-12-04,27,Washington Wizards,14,Miami Heat,6609,Khris Middleton,,F,False,False,0.0,1.0,1.0,0.0,0.0,1.0,0.0,2.0,0.0,2.0,0.0,0.0,3.0
+401910086,2026-12-04,27,Washington Wizards,14,Miami Heat,4278129,Deandre Ayton,C,C,False,False,4.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,3.0,0.0,2.0,10.0
+401910086,2026-12-04,27,Washington Wizards,14,Miami Heat,4432819,Tre Mann,,G,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0
+401910086,2026-12-04,27,Washington Wizards,14,Miami Heat,5104155,Bilal Coulibaly,,G,False,False,0.0,1.0,2.0,0.0,1.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,19.0
+401910086,2026-12-04,27,Washington Wizards,14,Miami Heat,5144126,Will Riley,,G,False,False,7.0,2.0,2.0,0.0,0.0,1.0,1.0,4.0,2.0,6.0,2.0,2.0,21.0
+401910086,2026-12-04,27,Washington Wizards,14,Miami Heat,5238230,Tre Johnson,,G,False,False,22.0,1.0,1.0,1.0,0.0,1.0,6.0,13.0,8.0,16.0,0.0,0.0,24.0
+401910086,2026-12-04,14,Miami Heat,27,Washington Wizards,3032977,Giannis Antetokounmpo,,F,True,True,29.0,13.0,3.0,0.0,2.0,4.0,1.0,1.0,13.0,20.0,2.0,6.0,34.0
+401910086,2026-12-04,14,Miami Heat,27,Washington Wizards,4066261,Bam Adebayo,C,C,True,True,23.0,13.0,9.0,1.0,0.0,0.0,2.0,5.0,8.0,17.0,5.0,12.0,35.0
+401910086,2026-12-04,14,Miami Heat,27,Washington Wizards,6475,Klay Thompson,,G,True,True,18.0,4.0,1.0,0.0,0.0,1.0,3.0,11.0,5.0,13.0,5.0,7.0,29.0
+401910086,2026-12-04,14,Miami Heat,27,Washington Wizards,4278053,Davion Mitchell,,G,True,True,16.0,2.0,12.0,2.0,1.0,2.0,2.0,3.0,7.0,9.0,0.0,1.0,37.0
+401910086,2026-12-04,14,Miami Heat,27,Washington Wizards,4601025,Pelle Larsson,,G,True,True,0.0,1.0,2.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,17.0
+401910086,2026-12-04,14,Miami Heat,27,Washington Wizards,3059319,Andrew Wiggins,,F,False,True,8.0,1.0,0.0,1.0,2.0,0.0,1.0,4.0,2.0,7.0,3.0,4.0,18.0
+401910086,2026-12-04,14,Miami Heat,27,Washington Wizards,3064482,Bobby Portis,,F,False,True,8.0,8.0,1.0,1.0,0.0,1.0,2.0,5.0,3.0,8.0,0.0,0.0,14.0
+401910086,2026-12-04,14,Miami Heat,27,Washington Wizards,4431772,Myron Gardner,,F,False,True,10.0,0.0,0.0,1.0,0.0,0.0,2.0,4.0,4.0,6.0,0.0,0.0,15.0
+401910086,2026-12-04,14,Miami Heat,27,Washington Wizards,4997528,Nikola Jovic,,F,False,True,0.0,1.0,3.0,1.0,1.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,13.0
+401910086,2026-12-04,14,Miami Heat,27,Washington Wizards,5107157,Ryan Conwell,,G,False,True,13.0,2.0,3.0,1.0,1.0,1.0,3.0,3.0,3.0,5.0,4.0,5.0,27.0
+401910087,2026-12-04,5,Cleveland Cavaliers,4,Chicago Bulls,4066328,Jarrett Allen,C,C,True,False,22.0,12.0,1.0,0.0,2.0,0.0,0.0,0.0,7.0,9.0,8.0,12.0,32.0
+401910087,2026-12-04,5,Cleveland Cavaliers,4,Chicago Bulls,3992,James Harden,,G,True,False,19.0,5.0,9.0,1.0,0.0,5.0,4.0,7.0,5.0,10.0,5.0,7.0,32.0
+401910087,2026-12-04,5,Cleveland Cavaliers,4,Chicago Bulls,3908809,Donovan Mitchell,,G,True,False,22.0,6.0,4.0,3.0,1.0,2.0,2.0,6.0,9.0,21.0,2.0,2.0,36.0
+401910087,2026-12-04,5,Cleveland Cavaliers,4,Chicago Bulls,4576087,Peyton Watson,,G,True,False,18.0,4.0,2.0,1.0,2.0,0.0,1.0,6.0,7.0,15.0,3.0,3.0,28.0
+401910087,2026-12-04,5,Cleveland Cavaliers,4,Chicago Bulls,4683747,Jaylon Tyson,,G,True,False,4.0,5.0,3.0,0.0,1.0,0.0,0.0,5.0,1.0,10.0,2.0,2.0,28.0
+401910087,2026-12-04,5,Cleveland Cavaliers,4,Chicago Bulls,3934723,Thomas Bryant,C,C,False,False,7.0,6.0,0.0,0.0,1.0,0.0,1.0,4.0,2.0,6.0,2.0,2.0,16.0
+401910087,2026-12-04,5,Cleveland Cavaliers,4,Chicago Bulls,4997530,Khalifa Diop,C,C,False,False,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,3.0
+401910087,2026-12-04,5,Cleveland Cavaliers,4,Chicago Bulls,4066757,Sam Merrill,,G,False,False,14.0,3.0,2.0,4.0,0.0,1.0,2.0,4.0,5.0,9.0,2.0,2.0,23.0
+401910087,2026-12-04,5,Cleveland Cavaliers,4,Chicago Bulls,4701233,Craig Porter Jr.,,G,False,False,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0
+401910087,2026-12-04,5,Cleveland Cavaliers,4,Chicago Bulls,4702099,Zack Austin,,G,False,False,3.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,1.0,2.0,0.0,0.0,3.0
+401910087,2026-12-04,5,Cleveland Cavaliers,4,Chicago Bulls,5023693,Tyrese Proctor,,G,False,False,2.0,1.0,2.0,0.0,0.0,2.0,0.0,1.0,1.0,5.0,0.0,0.0,21.0
+401910087,2026-12-04,5,Cleveland Cavaliers,4,Chicago Bulls,5041951,Meleek Thomas,,G,False,False,5.0,2.0,0.0,1.0,1.0,1.0,1.0,2.0,2.0,6.0,0.0,0.0,16.0
+401910087,2026-12-04,4,Chicago Bulls,5,Cleveland Cavaliers,4397189,Jalen Smith,,F,True,True,13.0,10.0,4.0,1.0,1.0,4.0,2.0,5.0,5.0,9.0,1.0,2.0,26.0
+401910087,2026-12-04,4,Chicago Bulls,5,Cleveland Cavaliers,4432822,Isaac Okoro,,F,True,True,5.0,0.0,3.0,1.0,0.0,1.0,1.0,3.0,2.0,5.0,0.0,0.0,18.0
+401910087,2026-12-04,4,Chicago Bulls,5,Cleveland Cavaliers,4711294,Matas Buzelis,,F,True,True,16.0,4.0,3.0,0.0,2.0,1.0,1.0,5.0,4.0,15.0,7.0,7.0,30.0
+401910087,2026-12-04,4,Chicago Bulls,5,Cleveland Cavaliers,2990984,Buddy Hield,,G,True,True,17.0,8.0,1.0,1.0,0.0,2.0,5.0,6.0,5.0,7.0,2.0,3.0,30.0
+401910087,2026-12-04,4,Chicago Bulls,5,Cleveland Cavaliers,4871145,Josh Giddey,,G,True,True,12.0,7.0,5.0,0.0,2.0,4.0,2.0,5.0,5.0,10.0,0.0,0.0,26.0
+401910087,2026-12-04,4,Chicago Bulls,5,Cleveland Cavaliers,4066650,Zach Collins,,F,False,True,5.0,1.0,1.0,0.0,0.0,0.0,1.0,1.0,1.0,2.0,2.0,2.0,3.0
+401910087,2026-12-04,4,Chicago Bulls,5,Cleveland Cavaliers,4431687,Patrick Williams,,F,False,True,6.0,1.0,0.0,1.0,0.0,3.0,2.0,3.0,2.0,4.0,0.0,0.0,14.0
+401910087,2026-12-04,4,Chicago Bulls,5,Cleveland Cavaliers,5044385,Leonard Miller,,F,False,True,4.0,4.0,2.0,0.0,0.0,0.0,1.0,2.0,1.0,4.0,1.0,2.0,9.0
+401910087,2026-12-04,4,Chicago Bulls,5,Cleveland Cavaliers,5242496,Noa Essengue,,F,False,True,9.0,4.0,0.0,2.0,1.0,2.0,1.0,4.0,4.0,8.0,0.0,0.0,25.0
+401910087,2026-12-04,4,Chicago Bulls,5,Cleveland Cavaliers,4278067,Nic Claxton,C,C,False,True,4.0,5.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,4.0,4.0,6.0,17.0
+401910087,2026-12-04,4,Chicago Bulls,5,Cleveland Cavaliers,4395626,Tre Jones,,G,False,True,13.0,4.0,1.0,1.0,0.0,0.0,0.0,4.0,5.0,11.0,3.0,4.0,19.0
+401910087,2026-12-04,4,Chicago Bulls,5,Cleveland Cavaliers,4683750,Jordan Hawkins,,G,False,True,0.0,1.0,2.0,0.0,0.0,1.0,0.0,5.0,0.0,6.0,0.0,0.0,21.0
+401910087,2026-12-04,4,Chicago Bulls,5,Cleveland Cavaliers,4848625,Dailyn Swain,,G,False,True,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0
+401910089,2026-12-04,26,Utah Jazz,22,Portland Trail Blazers,5105839,Brice Sensabaugh,,F,True,False,12.0,0.0,3.0,3.0,1.0,1.0,2.0,4.0,4.0,10.0,2.0,2.0,28.0
+401910089,2026-12-04,26,Utah Jazz,22,Portland Trail Blazers,3102530,Jusuf Nurkic,C,C,True,False,5.0,4.0,2.0,1.0,0.0,3.0,0.0,2.0,1.0,5.0,3.0,5.0,22.0
+401910089,2026-12-04,26,Utah Jazz,22,Portland Trail Blazers,4433627,Keyonte George,,G,True,False,19.0,3.0,3.0,0.0,0.0,3.0,1.0,4.0,5.0,13.0,8.0,8.0,40.0
+401910089,2026-12-04,26,Utah Jazz,22,Portland Trail Blazers,4873138,Ace Bailey,,G,True,False,13.0,8.0,4.0,3.0,1.0,2.0,1.0,4.0,5.0,12.0,2.0,2.0,38.0
+401910089,2026-12-04,26,Utah Jazz,22,Portland Trail Blazers,5041955,Darryn Peterson,,G,True,False,22.0,2.0,3.0,1.0,6.0,2.0,1.0,6.0,7.0,16.0,7.0,9.0,37.0
+401910089,2026-12-04,26,Utah Jazz,22,Portland Trail Blazers,4684793,Kyle Filipowski,,F,False,False,0.0,4.0,0.0,1.0,0.0,2.0,0.0,1.0,0.0,2.0,0.0,0.0,13.0
+401910089,2026-12-04,26,Utah Jazz,22,Portland Trail Blazers,4397077,Jaxson Hayes,C,C,False,False,16.0,10.0,3.0,2.0,1.0,0.0,0.0,0.0,5.0,5.0,6.0,8.0,25.0
+401910089,2026-12-04,26,Utah Jazz,22,Portland Trail Blazers,4065663,Josh Okogie,,G,False,False,5.0,3.0,1.0,2.0,0.0,2.0,1.0,5.0,2.0,7.0,0.0,0.0,17.0
+401910089,2026-12-04,26,Utah Jazz,22,Portland Trail Blazers,4432174,Cam Thomas,,G,False,False,17.0,0.0,2.0,1.0,0.0,1.0,2.0,3.0,6.0,11.0,3.0,3.0,19.0
+401910089,2026-12-04,22,Portland Trail Blazers,26,Utah Jazz,4431736,Toumani Camara,,F,True,True,18.0,8.0,1.0,4.0,1.0,3.0,4.0,7.0,7.0,12.0,0.0,0.0,34.0
+401910089,2026-12-04,22,Portland Trail Blazers,26,Utah Jazz,4683021,Deni Avdija,,F,True,True,27.0,8.0,10.0,0.0,1.0,5.0,3.0,6.0,6.0,11.0,12.0,14.0,33.0
+401910089,2026-12-04,22,Portland Trail Blazers,26,Utah Jazz,5105565,Donovan Clingan,C,C,True,True,13.0,14.0,1.0,0.0,2.0,2.0,0.0,3.0,6.0,11.0,1.0,2.0,31.0
+401910089,2026-12-04,22,Portland Trail Blazers,26,Utah Jazz,4279888,Ja Morant,,G,True,True,14.0,1.0,4.0,0.0,0.0,2.0,2.0,6.0,6.0,16.0,0.0,0.0,26.0
+401910089,2026-12-04,22,Portland Trail Blazers,26,Utah Jazz,5081727,Sidy Cissoko,,G,True,True,2.0,4.0,2.0,1.0,0.0,0.0,0.0,4.0,0.0,5.0,2.0,2.0,28.0
+401910089,2026-12-04,22,Portland Trail Blazers,26,Utah Jazz,4066399,Micah Potter,C,C,False,True,3.0,5.0,3.0,0.0,1.0,1.0,0.0,1.0,1.0,5.0,1.0,1.0,16.0
+401910089,2026-12-04,22,Portland Trail Blazers,26,Utah Jazz,3995,Jrue Holiday,,G,False,True,12.0,5.0,3.0,0.0,0.0,4.0,2.0,5.0,4.0,12.0,2.0,2.0,27.0
+401910089,2026-12-04,22,Portland Trail Blazers,26,Utah Jazz,4683678,Scoot Henderson,,G,False,True,26.0,3.0,2.0,1.0,0.0,3.0,4.0,7.0,9.0,15.0,4.0,4.0,33.0
+401910089,2026-12-04,22,Portland Trail Blazers,26,Utah Jazz,4703889,Jayson Kent,,G,False,True,3.0,2.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0,6.0
+401910089,2026-12-04,22,Portland Trail Blazers,26,Utah Jazz,4706557,Chris Youngblood,,G,False,True,0.0,2.0,0.0,0.0,0.0,1.0,0.0,2.0,0.0,2.0,0.0,0.0,8.0
