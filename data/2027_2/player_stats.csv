@@ -7184,3 +7184,41 @@ game_id,date,team_id,team,opponent_id,opponent,player_id,player,position,espn_po
 401910089,2026-12-04,22,Portland Trail Blazers,26,Utah Jazz,4683678,Scoot Henderson,,G,False,True,26.0,3.0,2.0,1.0,0.0,3.0,4.0,7.0,9.0,15.0,4.0,4.0,33.0
 401910089,2026-12-04,22,Portland Trail Blazers,26,Utah Jazz,4703889,Jayson Kent,,G,False,True,3.0,2.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0,6.0
 401910089,2026-12-04,22,Portland Trail Blazers,26,Utah Jazz,4706557,Chris Youngblood,,G,False,True,0.0,2.0,0.0,0.0,0.0,1.0,0.0,2.0,0.0,2.0,0.0,0.0,8.0
+401909450,2026-12-05,20,Philadelphia 76ers,1,Atlanta Hawks,1966,LeBron James,,F,True,False,28.0,4.0,4.0,1.0,0.0,1.0,5.0,7.0,10.0,16.0,3.0,3.0,36.0
+401909450,2026-12-05,20,Philadelphia 76ers,1,Atlanta Hawks,4870562,Dominick Barlow,,F,True,False,8.0,5.0,0.0,0.0,2.0,0.0,0.0,0.0,4.0,6.0,0.0,0.0,25.0
+401909450,2026-12-05,20,Philadelphia 76ers,1,Atlanta Hawks,3059318,Joel Embiid,C,C,True,False,24.0,7.0,9.0,3.0,2.0,4.0,2.0,4.0,7.0,14.0,8.0,10.0,35.0
+401909450,2026-12-05,20,Philadelphia 76ers,1,Atlanta Hawks,4431678,Tyrese Maxey,,G,True,False,15.0,4.0,4.0,3.0,0.0,0.0,0.0,6.0,5.0,21.0,5.0,5.0,40.0
+401909450,2026-12-05,20,Philadelphia 76ers,1,Atlanta Hawks,5124612,VJ Edgecombe,,G,True,False,15.0,6.0,6.0,1.0,0.0,0.0,2.0,7.0,6.0,16.0,1.0,2.0,36.0
+401909450,2026-12-05,20,Philadelphia 76ers,1,Atlanta Hawks,4432446,Jabari Walker,,F,False,False,4.0,4.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,4.0,4.0,12.0
+401909450,2026-12-05,20,Philadelphia 76ers,1,Atlanta Hawks,5105637,Adem Bona,C,C,False,False,0.0,2.0,0.0,0.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,13.0
+401909450,2026-12-05,20,Philadelphia 76ers,1,Atlanta Hawks,2581018,Kentavious Caldwell-Pope,,G,False,False,4.0,0.0,0.0,1.0,0.0,3.0,1.0,4.0,1.0,7.0,1.0,1.0,24.0
+401909450,2026-12-05,20,Philadelphia 76ers,1,Atlanta Hawks,4351851,Anfernee Simons,,G,False,False,0.0,0.0,2.0,1.0,0.0,0.0,0.0,4.0,0.0,4.0,0.0,0.0,20.0
+401909450,2026-12-05,1,Atlanta Hawks,20,Philadelphia 76ers,4431680,Onyeka Okongwu,,F,True,True,10.0,4.0,2.0,0.0,2.0,2.0,0.0,4.0,4.0,10.0,2.0,2.0,28.0
+401909450,2026-12-05,1,Atlanta Hawks,20,Philadelphia 76ers,4701230,Jalen Johnson,,F,True,True,23.0,9.0,6.0,0.0,0.0,3.0,0.0,2.0,8.0,13.0,7.0,8.0,34.0
+401909450,2026-12-05,1,Atlanta Hawks,20,Philadelphia 76ers,4278039,Nickeil Alexander-Walker,,G,True,True,21.0,3.0,2.0,0.0,1.0,2.0,3.0,6.0,7.0,11.0,4.0,4.0,31.0
+401909450,2026-12-05,1,Atlanta Hawks,20,Philadelphia 76ers,4869342,Dyson Daniels,,G,True,True,17.0,10.0,3.0,0.0,0.0,3.0,1.0,3.0,8.0,10.0,0.0,0.0,38.0
+401909450,2026-12-05,1,Atlanta Hawks,20,Philadelphia 76ers,5149077,Kingston Flemings,,G,True,True,4.0,6.0,9.0,1.0,1.0,2.0,0.0,1.0,2.0,7.0,0.0,0.0,31.0
+401909450,2026-12-05,1,Atlanta Hawks,20,Philadelphia 76ers,4280151,Corey Kispert,,F,False,True,7.0,6.0,1.0,0.0,1.0,0.0,1.0,5.0,3.0,8.0,0.0,0.0,19.0
+401909450,2026-12-05,1,Atlanta Hawks,20,Philadelphia 76ers,5106262,Zuby Ejiofor,,F,False,True,2.0,4.0,3.0,0.0,0.0,0.0,0.0,1.0,1.0,4.0,0.0,1.0,20.0
+401909450,2026-12-05,1,Atlanta Hawks,20,Philadelphia 76ers,3146557,Jock Landale,C,C,False,True,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,4.0
+401909450,2026-12-05,1,Atlanta Hawks,20,Philadelphia 76ers,4397020,Luguentz Dort,,G,False,True,3.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0,4.0
+401909450,2026-12-05,1,Atlanta Hawks,20,Philadelphia 76ers,4397183,Aaron Wiggins,,G,False,True,18.0,7.0,3.0,1.0,1.0,2.0,2.0,6.0,7.0,16.0,2.0,4.0,31.0
+401909451,2026-12-05,24,San Antonio Spurs,6,Dallas Mavericks,5104157,Victor Wembanyama,,F,True,False,40.0,6.0,2.0,1.0,2.0,2.0,3.0,7.0,13.0,21.0,11.0,13.0,36.0
+401909451,2026-12-05,24,San Antonio Spurs,6,Dallas Mavericks,4066259,De'Aaron Fox,,G,True,False,19.0,10.0,13.0,0.0,0.0,0.0,1.0,4.0,6.0,11.0,6.0,8.0,34.0
+401909451,2026-12-05,24,San Antonio Spurs,6,Dallas Mavericks,4395630,Devin Vassell,,G,True,False,7.0,2.0,2.0,1.0,0.0,0.0,1.0,7.0,3.0,9.0,0.0,0.0,32.0
+401909451,2026-12-05,24,San Antonio Spurs,6,Dallas Mavericks,4845367,Stephon Castle,,G,True,False,14.0,9.0,4.0,2.0,1.0,2.0,3.0,4.0,4.0,10.0,3.0,6.0,34.0
+401909451,2026-12-05,24,San Antonio Spurs,6,Dallas Mavericks,5037871,Dylan Harper,,G,True,False,31.0,3.0,4.0,0.0,0.0,2.0,2.0,6.0,13.0,22.0,3.0,3.0,36.0
+401909451,2026-12-05,24,San Antonio Spurs,6,Dallas Mavericks,4395723,Keldon Johnson,,F,False,False,8.0,5.0,1.0,0.0,1.0,0.0,0.0,0.0,4.0,5.0,0.0,0.0,21.0
+401909451,2026-12-05,24,San Antonio Spurs,6,Dallas Mavericks,4592479,Julian Champagnie,,F,False,False,6.0,2.0,2.0,3.0,3.0,1.0,2.0,5.0,2.0,5.0,0.0,0.0,21.0
+401909451,2026-12-05,24,San Antonio Spurs,6,Dallas Mavericks,5061568,Carter Bryant,,F,False,False,0.0,0.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,2.0,0.0,0.0,14.0
+401909451,2026-12-05,24,San Antonio Spurs,6,Dallas Mavericks,3064560,Luke Kornet,C,C,False,False,4.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,3.0,0.0,0.0,12.0
+401909451,2026-12-05,6,Dallas Mavericks,24,San Antonio Spurs,4278049,Daniel Gafford,,F,True,True,32.0,11.0,5.0,3.0,1.0,1.0,3.0,3.0,12.0,17.0,5.0,8.0,33.0
+401909451,2026-12-05,6,Dallas Mavericks,24,San Antonio Spurs,4278078,P.J. Washington,,F,True,True,18.0,8.0,2.0,0.0,0.0,2.0,4.0,9.0,7.0,12.0,0.0,0.0,39.0
+401909451,2026-12-05,6,Dallas Mavericks,24,San Antonio Spurs,5041939,Cooper Flagg,,F,True,True,38.0,7.0,8.0,0.0,1.0,4.0,2.0,7.0,13.0,25.0,10.0,10.0,41.0
+401909451,2026-12-05,6,Dallas Mavericks,24,San Antonio Spurs,5211175,Zaccharie Risacher,,F,True,True,6.0,4.0,2.0,1.0,0.0,2.0,0.0,3.0,2.0,5.0,2.0,2.0,23.0
+401909451,2026-12-05,6,Dallas Mavericks,24,San Antonio Spurs,6442,Kyrie Irving,,G,True,True,16.0,4.0,8.0,0.0,0.0,0.0,2.0,10.0,6.0,19.0,2.0,2.0,30.0
+401909451,2026-12-05,6,Dallas Mavericks,24,San Antonio Spurs,4278594,Naji Marshall,,F,False,True,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,5.0
+401909451,2026-12-05,6,Dallas Mavericks,24,San Antonio Spurs,4593125,Santi Aldama,,F,False,True,5.0,11.0,3.0,0.0,0.0,0.0,1.0,1.0,2.0,4.0,0.0,0.0,32.0
+401909451,2026-12-05,6,Dallas Mavericks,24,San Antonio Spurs,4873153,Morez Johnson Jr.,,F,False,True,4.0,2.0,1.0,0.0,0.0,0.0,0.0,1.0,2.0,6.0,0.0,0.0,14.0
+401909451,2026-12-05,6,Dallas Mavericks,24,San Antonio Spurs,4432582,Max Christie,,G,False,True,3.0,2.0,0.0,0.0,0.0,0.0,1.0,7.0,1.0,7.0,0.0,0.0,17.0
+401909451,2026-12-05,6,Dallas Mavericks,24,San Antonio Spurs,4896372,Walter Clayton Jr.,,G,False,True,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,5.0

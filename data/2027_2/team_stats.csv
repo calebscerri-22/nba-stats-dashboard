@@ -649,3 +649,7 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401910087,2026-12-04,5,Cleveland Cavaliers,4,Chicago Bulls,False,116.0,104.0
 401910089,2026-12-04,22,Portland Trail Blazers,26,Utah Jazz,True,118.0,109.0
 401910089,2026-12-04,26,Utah Jazz,22,Portland Trail Blazers,False,109.0,118.0
+401909450,2026-12-05,1,Atlanta Hawks,20,Philadelphia 76ers,True,107.0,98.0
+401909450,2026-12-05,20,Philadelphia 76ers,1,Atlanta Hawks,False,98.0,107.0
+401909451,2026-12-05,6,Dallas Mavericks,24,San Antonio Spurs,True,122.0,129.0
+401909451,2026-12-05,24,San Antonio Spurs,6,Dallas Mavericks,False,129.0,122.0
