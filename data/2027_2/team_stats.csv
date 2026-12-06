@@ -653,3 +653,9 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401909450,2026-12-05,20,Philadelphia 76ers,1,Atlanta Hawks,False,98.0,107.0
 401909451,2026-12-05,6,Dallas Mavericks,24,San Antonio Spurs,True,122.0,129.0
 401909451,2026-12-05,24,San Antonio Spurs,6,Dallas Mavericks,False,129.0,122.0
+401909452,2026-12-06,8,Detroit Pistons,2,Boston Celtics,True,103.0,117.0
+401909452,2026-12-06,2,Boston Celtics,8,Detroit Pistons,False,117.0,103.0
+401909453,2026-12-06,22,Portland Trail Blazers,29,Memphis Grizzlies,True,88.0,102.0
+401909453,2026-12-06,29,Memphis Grizzlies,22,Portland Trail Blazers,False,102.0,88.0
+401937096,2026-12-07,10,Houston Rockets,21,Phoenix Suns,True,121.0,110.0
+401937096,2026-12-07,21,Phoenix Suns,10,Houston Rockets,False,110.0,121.0
