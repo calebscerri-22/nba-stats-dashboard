@@ -659,3 +659,23 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401909453,2026-12-06,29,Memphis Grizzlies,22,Portland Trail Blazers,False,102.0,88.0
 401937096,2026-12-07,10,Houston Rockets,21,Phoenix Suns,True,121.0,110.0
 401937096,2026-12-07,21,Phoenix Suns,10,Houston Rockets,False,110.0,121.0
+401937097,2026-12-07,26,Utah Jazz,15,Milwaukee Bucks,True,136.0,109.0
+401937097,2026-12-07,15,Milwaukee Bucks,26,Utah Jazz,False,109.0,136.0
+401937098,2026-12-07,5,Cleveland Cavaliers,19,Orlando Magic,True,105.0,118.0
+401937098,2026-12-07,19,Orlando Magic,5,Cleveland Cavaliers,False,118.0,105.0
+401937099,2026-12-07,18,New York Knicks,27,Washington Wizards,True,112.0,115.0
+401937099,2026-12-07,27,Washington Wizards,18,New York Knicks,False,115.0,112.0
+401937100,2026-12-07,16,Minnesota Timberwolves,12,LA Clippers,True,105.0,104.0
+401937100,2026-12-07,12,LA Clippers,16,Minnesota Timberwolves,False,104.0,105.0
+401937101,2026-12-07,25,Oklahoma City Thunder,13,Los Angeles Lakers,True,113.0,117.0
+401937101,2026-12-07,13,Los Angeles Lakers,25,Oklahoma City Thunder,False,117.0,113.0
+401937102,2026-12-07,7,Denver Nuggets,23,Sacramento Kings,True,115.0,102.0
+401937102,2026-12-07,23,Sacramento Kings,7,Denver Nuggets,False,102.0,115.0
+401937103,2026-12-08,11,Indiana Pacers,14,Miami Heat,True,138.0,110.0
+401937103,2026-12-08,14,Miami Heat,11,Indiana Pacers,False,110.0,138.0
+401937104,2026-12-08,28,Toronto Raptors,30,Charlotte Hornets,True,117.0,111.0
+401937104,2026-12-08,30,Charlotte Hornets,28,Toronto Raptors,False,111.0,117.0
+401937105,2026-12-08,4,Chicago Bulls,17,Brooklyn Nets,True,91.0,118.0
+401937105,2026-12-08,17,Brooklyn Nets,4,Chicago Bulls,False,118.0,91.0
+401937106,2026-12-08,3,New Orleans Pelicans,9,Golden State Warriors,True,119.0,120.0
+401937106,2026-12-08,9,Golden State Warriors,3,New Orleans Pelicans,False,120.0,119.0
