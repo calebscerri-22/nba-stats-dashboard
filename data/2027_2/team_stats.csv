@@ -679,3 +679,7 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401937105,2026-12-08,17,Brooklyn Nets,4,Chicago Bulls,False,118.0,91.0
 401937106,2026-12-08,3,New Orleans Pelicans,9,Golden State Warriors,True,119.0,120.0
 401937106,2026-12-08,9,Golden State Warriors,3,New Orleans Pelicans,False,120.0,119.0
+401937079,2026-12-09,1,Atlanta Hawks,2,Boston Celtics,True,97.0,111.0
+401937079,2026-12-09,2,Boston Celtics,1,Atlanta Hawks,False,111.0,97.0
+401937080,2026-12-09,29,Memphis Grizzlies,24,San Antonio Spurs,True,91.0,109.0
+401937080,2026-12-09,24,San Antonio Spurs,29,Memphis Grizzlies,False,109.0,91.0
