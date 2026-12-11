@@ -683,3 +683,29 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401937079,2026-12-09,2,Boston Celtics,1,Atlanta Hawks,False,111.0,97.0
 401937080,2026-12-09,29,Memphis Grizzlies,24,San Antonio Spurs,True,91.0,109.0
 401937080,2026-12-09,24,San Antonio Spurs,29,Memphis Grizzlies,False,109.0,91.0
+401937107,2026-12-11,30,Charlotte Hornets,18,New York Knicks,True,103.0,114.0
+401937107,2026-12-11,18,New York Knicks,30,Charlotte Hornets,False,114.0,103.0
+401937108,2026-12-11,19,Orlando Magic,4,Chicago Bulls,True,101.0,106.0
+401937108,2026-12-11,4,Chicago Bulls,19,Orlando Magic,False,106.0,101.0
+401937109,2026-12-11,27,Washington Wizards,11,Indiana Pacers,True,106.0,105.0
+401937109,2026-12-11,11,Indiana Pacers,27,Washington Wizards,False,105.0,106.0
+401937110,2026-12-11,17,Brooklyn Nets,3,New Orleans Pelicans,True,121.0,116.0
+401937110,2026-12-11,3,New Orleans Pelicans,17,Brooklyn Nets,False,116.0,121.0
+401937111,2026-12-11,14,Miami Heat,5,Cleveland Cavaliers,True,139.0,89.0
+401937111,2026-12-11,5,Cleveland Cavaliers,14,Miami Heat,False,89.0,139.0
+401937112,2026-12-11,15,Milwaukee Bucks,28,Toronto Raptors,True,119.0,130.0
+401937112,2026-12-11,28,Toronto Raptors,15,Milwaukee Bucks,False,130.0,119.0
+401937113,2026-12-11,21,Phoenix Suns,25,Oklahoma City Thunder,True,104.0,123.0
+401937113,2026-12-11,25,Oklahoma City Thunder,21,Phoenix Suns,False,123.0,104.0
+401937114,2026-12-11,9,Golden State Warriors,7,Denver Nuggets,True,142.0,117.0
+401937114,2026-12-11,7,Denver Nuggets,9,Golden State Warriors,False,117.0,142.0
+401937115,2026-12-11,13,Los Angeles Lakers,26,Utah Jazz,True,119.0,120.0
+401937115,2026-12-11,26,Utah Jazz,13,Los Angeles Lakers,False,120.0,119.0
+401937116,2026-12-11,23,Sacramento Kings,16,Minnesota Timberwolves,True,109.0,106.0
+401937116,2026-12-11,16,Minnesota Timberwolves,23,Sacramento Kings,False,106.0,109.0
+401937117,2026-12-11,12,LA Clippers,10,Houston Rockets,True,113.0,127.0
+401937117,2026-12-11,10,Houston Rockets,12,LA Clippers,False,127.0,113.0
+401938680,2026-12-11,20,Philadelphia 76ers,8,Detroit Pistons,True,93.0,110.0
+401938680,2026-12-11,8,Detroit Pistons,20,Philadelphia 76ers,False,110.0,93.0
+401938765,2026-12-11,6,Dallas Mavericks,22,Portland Trail Blazers,True,129.0,95.0
+401938765,2026-12-11,22,Portland Trail Blazers,6,Dallas Mavericks,False,95.0,129.0
