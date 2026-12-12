@@ -709,3 +709,5 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401938680,2026-12-11,8,Detroit Pistons,20,Philadelphia 76ers,False,110.0,93.0
 401938765,2026-12-11,6,Dallas Mavericks,22,Portland Trail Blazers,True,129.0,95.0
 401938765,2026-12-11,22,Portland Trail Blazers,6,Dallas Mavericks,False,95.0,129.0
+401909456,2026-12-12,2,Boston Celtics,24,San Antonio Spurs,True,94.0,84.0
+401909456,2026-12-12,24,San Antonio Spurs,2,Boston Celtics,False,84.0,94.0
