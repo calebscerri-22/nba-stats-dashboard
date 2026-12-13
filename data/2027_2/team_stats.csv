@@ -711,3 +711,19 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401938765,2026-12-11,22,Portland Trail Blazers,6,Dallas Mavericks,False,95.0,129.0
 401909456,2026-12-12,2,Boston Celtics,24,San Antonio Spurs,True,94.0,84.0
 401909456,2026-12-12,24,San Antonio Spurs,2,Boston Celtics,False,84.0,94.0
+401910090,2026-12-13,29,Memphis Grizzlies,15,Milwaukee Bucks,True,136.0,103.0
+401910090,2026-12-13,15,Milwaukee Bucks,29,Memphis Grizzlies,False,103.0,136.0
+401910091,2026-12-13,27,Washington Wizards,30,Charlotte Hornets,True,90.0,96.0
+401910091,2026-12-13,30,Charlotte Hornets,27,Washington Wizards,False,96.0,90.0
+401910092,2026-12-13,20,Philadelphia 76ers,19,Orlando Magic,True,100.0,118.0
+401910092,2026-12-13,19,Orlando Magic,20,Philadelphia 76ers,False,118.0,100.0
+401910093,2026-12-13,5,Cleveland Cavaliers,9,Golden State Warriors,True,106.0,116.0
+401910093,2026-12-13,9,Golden State Warriors,5,Cleveland Cavaliers,False,116.0,106.0
+401910094,2026-12-13,14,Miami Heat,18,New York Knicks,True,104.0,98.0
+401910094,2026-12-13,18,New York Knicks,14,Miami Heat,False,98.0,104.0
+401910095,2026-12-13,21,Phoenix Suns,16,Minnesota Timberwolves,True,119.0,131.0
+401910095,2026-12-13,16,Minnesota Timberwolves,21,Phoenix Suns,False,131.0,119.0
+401910096,2026-12-13,26,Utah Jazz,7,Denver Nuggets,True,123.0,137.0
+401910096,2026-12-13,7,Denver Nuggets,26,Utah Jazz,False,137.0,123.0
+401910097,2026-12-13,22,Portland Trail Blazers,1,Atlanta Hawks,True,114.0,121.0
+401910097,2026-12-13,1,Atlanta Hawks,22,Portland Trail Blazers,False,121.0,114.0
