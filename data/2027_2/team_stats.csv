@@ -727,3 +727,15 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401910096,2026-12-13,7,Denver Nuggets,26,Utah Jazz,False,137.0,123.0
 401910097,2026-12-13,22,Portland Trail Blazers,1,Atlanta Hawks,True,114.0,121.0
 401910097,2026-12-13,1,Atlanta Hawks,22,Portland Trail Blazers,False,121.0,114.0
+401910098,2026-12-14,17,Brooklyn Nets,2,Boston Celtics,True,105.0,115.0
+401910098,2026-12-14,2,Boston Celtics,17,Brooklyn Nets,False,115.0,105.0
+401910099,2026-12-14,25,Oklahoma City Thunder,28,Toronto Raptors,True,116.0,110.0
+401910099,2026-12-14,28,Toronto Raptors,25,Oklahoma City Thunder,False,110.0,116.0
+401910100,2026-12-14,11,Indiana Pacers,8,Detroit Pistons,True,122.0,108.0
+401910100,2026-12-14,8,Detroit Pistons,11,Indiana Pacers,False,108.0,122.0
+401910101,2026-12-14,4,Chicago Bulls,10,Houston Rockets,True,115.0,107.0
+401910101,2026-12-14,10,Houston Rockets,4,Chicago Bulls,False,107.0,115.0
+401910102,2026-12-14,24,San Antonio Spurs,12,LA Clippers,True,111.0,106.0
+401910102,2026-12-14,12,LA Clippers,24,San Antonio Spurs,False,106.0,111.0
+401910103,2026-12-14,23,Sacramento Kings,3,New Orleans Pelicans,True,110.0,122.0
+401910103,2026-12-14,3,New Orleans Pelicans,23,Sacramento Kings,False,122.0,110.0
