@@ -8418,3 +8418,45 @@ game_id,date,team_id,team,opponent_id,opponent,player_id,player,position,espn_po
 401910114,2026-12-15,13,Los Angeles Lakers,3,New Orleans Pelicans,4433137,Ziaire Williams,,F,False,True,4.0,3.0,3.0,2.0,0.0,1.0,0.0,2.0,2.0,6.0,0.0,0.0,17.0
 401910114,2026-12-15,13,Los Angeles Lakers,3,New Orleans Pelicans,5060631,Adou Thiero,,F,False,True,3.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,1.0,1.0,2.0,11.0
 401910114,2026-12-15,13,Los Angeles Lakers,3,New Orleans Pelicans,4277811,Collin Sexton,,G,False,True,9.0,1.0,4.0,1.0,0.0,5.0,3.0,5.0,3.0,5.0,0.0,0.0,18.0
+401910115,2026-12-16,24,San Antonio Spurs,5,Cleveland Cavaliers,4592479,Julian Champagnie,,F,True,False,6.0,4.0,2.0,0.0,0.0,0.0,1.0,5.0,1.0,6.0,3.0,3.0,32.0
+401910115,2026-12-16,24,San Antonio Spurs,5,Cleveland Cavaliers,5061568,Carter Bryant,,F,True,False,5.0,3.0,3.0,0.0,0.0,0.0,1.0,4.0,2.0,6.0,0.0,0.0,26.0
+401910115,2026-12-16,24,San Antonio Spurs,5,Cleveland Cavaliers,5104157,Victor Wembanyama,,F,True,False,39.0,12.0,1.0,2.0,0.0,1.0,2.0,5.0,14.0,27.0,9.0,10.0,31.0
+401910115,2026-12-16,24,San Antonio Spurs,5,Cleveland Cavaliers,4395630,Devin Vassell,,G,True,False,16.0,2.0,0.0,0.0,1.0,0.0,2.0,5.0,6.0,11.0,2.0,4.0,36.0
+401910115,2026-12-16,24,San Antonio Spurs,5,Cleveland Cavaliers,4845367,Stephon Castle,,G,True,False,23.0,6.0,14.0,2.0,0.0,5.0,3.0,7.0,8.0,18.0,4.0,8.0,36.0
+401910115,2026-12-16,24,San Antonio Spurs,5,Cleveland Cavaliers,6440,Tobias Harris,,F,False,False,11.0,6.0,2.0,2.0,0.0,1.0,1.0,3.0,4.0,9.0,2.0,2.0,22.0
+401910115,2026-12-16,24,San Antonio Spurs,5,Cleveland Cavaliers,6578,Harrison Barnes,,F,False,False,4.0,2.0,1.0,0.0,0.0,0.0,1.0,2.0,1.0,4.0,1.0,2.0,13.0
+401910115,2026-12-16,24,San Antonio Spurs,5,Cleveland Cavaliers,5105809,Tarris Reed Jr.,C,C,False,False,8.0,4.0,0.0,1.0,1.0,0.0,0.0,0.0,3.0,4.0,2.0,2.0,18.0
+401910115,2026-12-16,24,San Antonio Spurs,5,Cleveland Cavaliers,3134916,Jordan McLaughlin,,G,False,False,5.0,1.0,4.0,3.0,0.0,1.0,1.0,1.0,2.0,3.0,0.0,0.0,15.0
+401910115,2026-12-16,24,San Antonio Spurs,5,Cleveland Cavaliers,5107968,Ja'Kobi Gillespie,,G,False,False,0.0,1.0,2.0,0.0,0.0,0.0,0.0,1.0,0.0,2.0,0.0,0.0,11.0
+401910115,2026-12-16,5,Cleveland Cavaliers,24,San Antonio Spurs,4066328,Jarrett Allen,C,C,True,True,15.0,12.0,2.0,0.0,1.0,2.0,0.0,0.0,7.0,10.0,1.0,3.0,32.0
+401910115,2026-12-16,5,Cleveland Cavaliers,24,San Antonio Spurs,4432158,Evan Mobley,C,C,True,True,12.0,8.0,4.0,0.0,1.0,3.0,2.0,2.0,3.0,4.0,4.0,6.0,35.0
+401910115,2026-12-16,5,Cleveland Cavaliers,24,San Antonio Spurs,3992,James Harden,,G,True,True,24.0,5.0,9.0,0.0,0.0,2.0,3.0,8.0,5.0,12.0,11.0,12.0,36.0
+401910115,2026-12-16,5,Cleveland Cavaliers,24,San Antonio Spurs,3908809,Donovan Mitchell,,G,True,True,23.0,6.0,7.0,4.0,0.0,4.0,2.0,7.0,8.0,20.0,5.0,6.0,36.0
+401910115,2026-12-16,5,Cleveland Cavaliers,24,San Antonio Spurs,4066757,Sam Merrill,,G,True,True,12.0,2.0,2.0,0.0,0.0,0.0,4.0,6.0,4.0,7.0,0.0,0.0,30.0
+401910115,2026-12-16,5,Cleveland Cavaliers,24,San Antonio Spurs,4702134,Norchad Omier,C,C,False,True,4.0,5.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,3.0,2.0,2.0,15.0
+401910115,2026-12-16,5,Cleveland Cavaliers,24,San Antonio Spurs,4576087,Peyton Watson,,G,False,True,10.0,2.0,0.0,0.0,1.0,3.0,0.0,3.0,3.0,8.0,4.0,4.0,21.0
+401910115,2026-12-16,5,Cleveland Cavaliers,24,San Antonio Spurs,4683747,Jaylon Tyson,,G,False,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,3.0,0.0,0.0,13.0
+401910115,2026-12-16,5,Cleveland Cavaliers,24,San Antonio Spurs,5023693,Tyrese Proctor,,G,False,True,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,5.0
+401910115,2026-12-16,5,Cleveland Cavaliers,24,San Antonio Spurs,5041951,Meleek Thomas,,G,False,True,13.0,2.0,1.0,0.0,0.0,0.0,2.0,4.0,5.0,9.0,1.0,1.0,17.0
+401910116,2026-12-16,7,Denver Nuggets,22,Portland Trail Blazers,3064290,Aaron Gordon,,F,True,False,8.0,8.0,2.0,2.0,0.0,0.0,0.0,1.0,2.0,6.0,4.0,4.0,27.0
+401910116,2026-12-16,7,Denver Nuggets,22,Portland Trail Blazers,3138196,Cameron Johnson,,F,True,False,9.0,3.0,2.0,2.0,0.0,0.0,1.0,3.0,3.0,5.0,2.0,2.0,26.0
+401910116,2026-12-16,7,Denver Nuggets,22,Portland Trail Blazers,3112335,Nikola Jokic,C,C,True,False,30.0,5.0,6.0,1.0,0.0,2.0,1.0,3.0,9.0,20.0,11.0,16.0,34.0
+401910116,2026-12-16,7,Denver Nuggets,22,Portland Trail Blazers,3936299,Jamal Murray,,G,True,False,20.0,2.0,2.0,1.0,1.0,3.0,2.0,5.0,5.0,11.0,8.0,8.0,33.0
+401910116,2026-12-16,7,Denver Nuggets,22,Portland Trail Blazers,4431767,Christian Braun,,G,True,False,9.0,7.0,1.0,2.0,0.0,3.0,1.0,4.0,3.0,6.0,2.0,4.0,32.0
+401910116,2026-12-16,7,Denver Nuggets,22,Portland Trail Blazers,4277848,Marvin Bagley III,,F,False,False,10.0,1.0,2.0,1.0,1.0,0.0,2.0,2.0,4.0,4.0,0.0,0.0,14.0
+401910116,2026-12-16,7,Denver Nuggets,22,Portland Trail Blazers,4698719,Trevon Brazile,,F,False,False,2.0,5.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,2.0,2.0,2.0,21.0
+401910116,2026-12-16,7,Denver Nuggets,22,Portland Trail Blazers,3978,DeMar DeRozan,,G,False,False,17.0,4.0,1.0,1.0,0.0,3.0,1.0,1.0,5.0,8.0,6.0,6.0,22.0
+401910116,2026-12-16,7,Denver Nuggets,22,Portland Trail Blazers,4432181,Julian Strawther,,G,False,False,10.0,1.0,4.0,2.0,0.0,3.0,0.0,2.0,5.0,8.0,0.0,0.0,16.0
+401910116,2026-12-16,7,Denver Nuggets,22,Portland Trail Blazers,4433629,Ryan Nembhard,,G,False,False,5.0,2.0,3.0,1.0,0.0,1.0,1.0,2.0,2.0,5.0,0.0,0.0,15.0
+401910116,2026-12-16,22,Portland Trail Blazers,7,Denver Nuggets,4431736,Toumani Camara,,F,True,True,13.0,4.0,2.0,0.0,0.0,2.0,3.0,10.0,4.0,14.0,2.0,2.0,35.0
+401910116,2026-12-16,22,Portland Trail Blazers,7,Denver Nuggets,4683021,Deni Avdija,,F,True,True,25.0,3.0,6.0,1.0,2.0,5.0,1.0,4.0,5.0,11.0,14.0,19.0,37.0
+401910116,2026-12-16,22,Portland Trail Blazers,7,Denver Nuggets,5105565,Donovan Clingan,C,C,True,True,13.0,8.0,3.0,0.0,0.0,0.0,0.0,1.0,6.0,7.0,1.0,1.0,27.0
+401910116,2026-12-16,22,Portland Trail Blazers,7,Denver Nuggets,4279888,Ja Morant,,G,True,True,21.0,7.0,4.0,2.0,0.0,4.0,1.0,5.0,9.0,18.0,2.0,2.0,34.0
+401910116,2026-12-16,22,Portland Trail Blazers,7,Denver Nuggets,4703889,Jayson Kent,,G,True,True,10.0,5.0,1.0,1.0,0.0,1.0,2.0,7.0,4.0,9.0,0.0,0.0,26.0
+401910116,2026-12-16,22,Portland Trail Blazers,7,Denver Nuggets,4593043,John Tonje,,F,False,True,3.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0,1.0
+401910116,2026-12-16,22,Portland Trail Blazers,7,Denver Nuggets,4066211,Robert Williams III,C,C,False,True,0.0,7.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,4.0,0.0,0.0,15.0
+401910116,2026-12-16,22,Portland Trail Blazers,7,Denver Nuggets,4066399,Micah Potter,C,C,False,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+401910116,2026-12-16,22,Portland Trail Blazers,7,Denver Nuggets,4592435,Branden Carlson,C,C,False,True,3.0,1.0,1.0,0.0,0.0,0.0,1.0,2.0,1.0,3.0,0.0,0.0,8.0
+401910116,2026-12-16,22,Portland Trail Blazers,7,Denver Nuggets,4683678,Scoot Henderson,,G,False,True,11.0,4.0,2.0,2.0,0.0,3.0,2.0,7.0,3.0,11.0,3.0,4.0,29.0
+401910116,2026-12-16,22,Portland Trail Blazers,7,Denver Nuggets,4706557,Chris Youngblood,,G,False,True,3.0,0.0,1.0,0.0,0.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0,1.0
+401910116,2026-12-16,22,Portland Trail Blazers,7,Denver Nuggets,5081727,Sidy Cissoko,,G,False,True,9.0,5.0,0.0,2.0,0.0,1.0,1.0,3.0,1.0,4.0,6.0,6.0,24.0

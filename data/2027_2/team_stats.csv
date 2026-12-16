@@ -761,3 +761,7 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401910113,2026-12-15,16,Minnesota Timberwolves,26,Utah Jazz,False,119.0,115.0
 401910114,2026-12-15,13,Los Angeles Lakers,3,New Orleans Pelicans,True,111.0,103.0
 401910114,2026-12-15,3,New Orleans Pelicans,13,Los Angeles Lakers,False,103.0,111.0
+401910115,2026-12-16,5,Cleveland Cavaliers,24,San Antonio Spurs,True,113.0,117.0
+401910115,2026-12-16,24,San Antonio Spurs,5,Cleveland Cavaliers,False,117.0,113.0
+401910116,2026-12-16,22,Portland Trail Blazers,7,Denver Nuggets,True,111.0,120.0
+401910116,2026-12-16,7,Denver Nuggets,22,Portland Trail Blazers,False,120.0,111.0
