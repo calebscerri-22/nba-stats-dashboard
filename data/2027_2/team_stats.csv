@@ -765,3 +765,29 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401910115,2026-12-16,24,San Antonio Spurs,5,Cleveland Cavaliers,False,117.0,113.0
 401910116,2026-12-16,22,Portland Trail Blazers,7,Denver Nuggets,True,111.0,120.0
 401910116,2026-12-16,7,Denver Nuggets,22,Portland Trail Blazers,False,120.0,111.0
+401910117,2026-12-17,2,Boston Celtics,27,Washington Wizards,True,119.0,114.0
+401910117,2026-12-17,27,Washington Wizards,2,Boston Celtics,False,114.0,119.0
+401910118,2026-12-17,30,Charlotte Hornets,12,LA Clippers,True,109.0,86.0
+401910118,2026-12-17,12,LA Clippers,30,Charlotte Hornets,False,86.0,109.0
+401910119,2026-12-17,8,Detroit Pistons,21,Phoenix Suns,True,108.0,120.0
+401910119,2026-12-17,21,Phoenix Suns,8,Detroit Pistons,False,120.0,108.0
+401910120,2026-12-17,11,Indiana Pacers,9,Golden State Warriors,True,129.0,106.0
+401910120,2026-12-17,9,Golden State Warriors,11,Indiana Pacers,False,106.0,129.0
+401910121,2026-12-17,19,Orlando Magic,5,Cleveland Cavaliers,True,112.0,130.0
+401910121,2026-12-17,5,Cleveland Cavaliers,19,Orlando Magic,False,130.0,112.0
+401910122,2026-12-17,17,Brooklyn Nets,6,Dallas Mavericks,True,118.0,124.0
+401910122,2026-12-17,6,Dallas Mavericks,17,Brooklyn Nets,False,124.0,118.0
+401910123,2026-12-17,28,Toronto Raptors,24,San Antonio Spurs,True,93.0,106.0
+401910123,2026-12-17,24,San Antonio Spurs,28,Toronto Raptors,False,106.0,93.0
+401910124,2026-12-17,4,Chicago Bulls,26,Utah Jazz,True,131.0,96.0
+401910124,2026-12-17,26,Utah Jazz,4,Chicago Bulls,False,96.0,131.0
+401910125,2026-12-17,29,Memphis Grizzlies,14,Miami Heat,True,113.0,106.0
+401910125,2026-12-17,14,Miami Heat,29,Memphis Grizzlies,False,106.0,113.0
+401910126,2026-12-17,3,New Orleans Pelicans,18,New York Knicks,True,113.0,114.0
+401910126,2026-12-17,18,New York Knicks,3,New Orleans Pelicans,False,114.0,113.0
+401910127,2026-12-17,25,Oklahoma City Thunder,23,Sacramento Kings,True,113.0,102.0
+401910127,2026-12-17,23,Sacramento Kings,25,Oklahoma City Thunder,False,102.0,113.0
+401910128,2026-12-17,10,Houston Rockets,15,Milwaukee Bucks,True,122.0,111.0
+401910128,2026-12-17,15,Milwaukee Bucks,10,Houston Rockets,False,111.0,122.0
+401910129,2026-12-17,16,Minnesota Timberwolves,13,Los Angeles Lakers,True,118.0,121.0
+401910129,2026-12-17,13,Los Angeles Lakers,16,Minnesota Timberwolves,False,121.0,118.0
