@@ -791,3 +791,9 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401910128,2026-12-17,15,Milwaukee Bucks,10,Houston Rockets,False,111.0,122.0
 401910129,2026-12-17,16,Minnesota Timberwolves,13,Los Angeles Lakers,True,118.0,121.0
 401910129,2026-12-17,13,Los Angeles Lakers,16,Minnesota Timberwolves,False,121.0,118.0
+401910130,2026-12-18,11,Indiana Pacers,22,Portland Trail Blazers,True,100.0,108.0
+401910130,2026-12-18,22,Portland Trail Blazers,11,Indiana Pacers,False,108.0,100.0
+401910131,2026-12-18,20,Philadelphia 76ers,6,Dallas Mavericks,True,111.0,108.0
+401910131,2026-12-18,6,Dallas Mavericks,20,Philadelphia 76ers,False,108.0,111.0
+401910132,2026-12-18,7,Denver Nuggets,1,Atlanta Hawks,True,115.0,122.0
+401910132,2026-12-18,1,Atlanta Hawks,7,Denver Nuggets,False,122.0,115.0
