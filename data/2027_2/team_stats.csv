@@ -797,3 +797,27 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401910131,2026-12-18,6,Dallas Mavericks,20,Philadelphia 76ers,False,108.0,111.0
 401910132,2026-12-18,7,Denver Nuggets,1,Atlanta Hawks,True,115.0,122.0
 401910132,2026-12-18,1,Atlanta Hawks,7,Denver Nuggets,False,122.0,115.0
+401910133,2026-12-19,30,Charlotte Hornets,25,Oklahoma City Thunder,True,121.0,109.0
+401910133,2026-12-19,25,Oklahoma City Thunder,30,Charlotte Hornets,False,109.0,121.0
+401910134,2026-12-19,14,Miami Heat,12,LA Clippers,True,117.0,106.0
+401910134,2026-12-19,12,LA Clippers,14,Miami Heat,False,106.0,117.0
+401910135,2026-12-19,27,Washington Wizards,18,New York Knicks,True,108.0,105.0
+401910135,2026-12-19,18,New York Knicks,27,Washington Wizards,False,105.0,108.0
+401910136,2026-12-19,2,Boston Celtics,26,Utah Jazz,True,144.0,129.0
+401910136,2026-12-19,26,Utah Jazz,2,Boston Celtics,False,129.0,144.0
+401910137,2026-12-19,17,Brooklyn Nets,19,Orlando Magic,True,97.0,101.0
+401910137,2026-12-19,19,Orlando Magic,17,Brooklyn Nets,False,101.0,97.0
+401910138,2026-12-19,8,Detroit Pistons,5,Cleveland Cavaliers,True,118.0,109.0
+401910138,2026-12-19,5,Cleveland Cavaliers,8,Detroit Pistons,False,109.0,118.0
+401910139,2026-12-19,28,Toronto Raptors,9,Golden State Warriors,True,115.0,112.0
+401910139,2026-12-19,9,Golden State Warriors,28,Toronto Raptors,False,112.0,115.0
+401910140,2026-12-19,29,Memphis Grizzlies,10,Houston Rockets,True,104.0,131.0
+401910140,2026-12-19,10,Houston Rockets,29,Memphis Grizzlies,False,131.0,104.0
+401910141,2026-12-19,15,Milwaukee Bucks,21,Phoenix Suns,True,113.0,119.0
+401910141,2026-12-19,21,Phoenix Suns,15,Milwaukee Bucks,False,119.0,113.0
+401910142,2026-12-19,16,Minnesota Timberwolves,13,Los Angeles Lakers,True,116.0,131.0
+401910142,2026-12-19,13,Los Angeles Lakers,16,Minnesota Timberwolves,False,131.0,116.0
+401910143,2026-12-19,3,New Orleans Pelicans,23,Sacramento Kings,True,112.0,123.0
+401910143,2026-12-19,23,Sacramento Kings,3,New Orleans Pelicans,False,123.0,112.0
+401910144,2026-12-19,24,San Antonio Spurs,4,Chicago Bulls,True,107.0,111.0
+401910144,2026-12-19,4,Chicago Bulls,24,San Antonio Spurs,False,111.0,107.0
