@@ -9151,3 +9151,208 @@ game_id,date,team_id,team,opponent_id,opponent,player_id,player,position,espn_po
 401910148,2026-12-20,7,Denver Nuggets,13,Los Angeles Lakers,3978,DeMar DeRozan,,G,False,True,4.0,4.0,1.0,2.0,0.0,0.0,0.0,0.0,1.0,5.0,2.0,2.0,13.0
 401910148,2026-12-20,7,Denver Nuggets,13,Los Angeles Lakers,2991139,Kris Dunn,,G,False,True,5.0,1.0,2.0,1.0,0.0,1.0,1.0,4.0,2.0,5.0,0.0,0.0,16.0
 401910148,2026-12-20,7,Denver Nuggets,13,Los Angeles Lakers,4432181,Julian Strawther,,G,False,True,0.0,2.0,1.0,0.0,0.0,2.0,0.0,2.0,0.0,2.0,0.0,0.0,9.0
+401910149,2026-12-21,27,Washington Wizards,17,Brooklyn Nets,6583,Anthony Davis,,F,True,False,23.0,9.0,3.0,3.0,3.0,1.0,0.0,1.0,8.0,15.0,7.0,8.0,35.0
+401910149,2026-12-21,27,Washington Wizards,17,Brooklyn Nets,5142718,AJ Dybantsa,,F,True,False,10.0,9.0,6.0,3.0,1.0,4.0,0.0,1.0,2.0,8.0,6.0,9.0,37.0
+401910149,2026-12-21,27,Washington Wizards,17,Brooklyn Nets,5174563,Kyshawn George,,F,True,False,18.0,3.0,1.0,0.0,1.0,4.0,3.0,6.0,6.0,13.0,3.0,4.0,33.0
+401910149,2026-12-21,27,Washington Wizards,17,Brooklyn Nets,5160992,Alex Sarr,C,C,True,False,11.0,9.0,2.0,1.0,2.0,1.0,2.0,5.0,4.0,10.0,1.0,2.0,28.0
+401910149,2026-12-21,27,Washington Wizards,17,Brooklyn Nets,4277905,Trae Young,,G,True,False,21.0,3.0,9.0,0.0,0.0,5.0,5.0,12.0,6.0,15.0,4.0,5.0,37.0
+401910149,2026-12-21,27,Washington Wizards,17,Brooklyn Nets,6609,Khris Middleton,,F,False,False,2.0,3.0,0.0,2.0,0.0,3.0,0.0,2.0,1.0,3.0,0.0,0.0,13.0
+401910149,2026-12-21,27,Washington Wizards,17,Brooklyn Nets,4432819,Tre Mann,,G,False,False,3.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0,3.0
+401910149,2026-12-21,27,Washington Wizards,17,Brooklyn Nets,4845374,Bub Carrington,,G,False,False,8.0,2.0,0.0,1.0,0.0,0.0,2.0,4.0,3.0,6.0,0.0,0.0,15.0
+401910149,2026-12-21,27,Washington Wizards,17,Brooklyn Nets,5104155,Bilal Coulibaly,,G,False,False,2.0,2.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,17.0
+401910149,2026-12-21,27,Washington Wizards,17,Brooklyn Nets,5144126,Will Riley,,G,False,False,4.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,4.0,0.0,0.0,22.0
+401910149,2026-12-21,17,Brooklyn Nets,27,Washington Wizards,3064514,Julius Randle,,F,True,True,15.0,8.0,8.0,0.0,0.0,3.0,2.0,6.0,6.0,16.0,1.0,4.0,38.0
+401910149,2026-12-21,17,Brooklyn Nets,27,Washington Wizards,4397688,Trey Murphy III,,F,True,True,22.0,0.0,2.0,2.0,0.0,1.0,5.0,8.0,6.0,9.0,5.0,6.0,33.0
+401910149,2026-12-21,17,Brooklyn Nets,27,Washington Wizards,5107173,Danny Wolf,,F,True,True,5.0,3.0,1.0,3.0,0.0,0.0,1.0,3.0,2.0,8.0,0.0,0.0,21.0
+401910149,2026-12-21,17,Brooklyn Nets,27,Washington Wizards,4432194,Day'Ron Sharpe,C,C,True,True,11.0,6.0,2.0,0.0,0.0,2.0,1.0,1.0,5.0,7.0,0.0,0.0,27.0
+401910149,2026-12-21,17,Brooklyn Nets,27,Washington Wizards,5101761,Mikel Brown Jr.,,G,True,True,20.0,8.0,4.0,1.0,0.0,3.0,4.0,7.0,7.0,14.0,2.0,2.0,32.0
+401910149,2026-12-21,17,Brooklyn Nets,27,Washington Wizards,4702670,Grant Nelson,,F,False,True,4.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,2.0,2.0,0.0,0.0,9.0
+401910149,2026-12-21,17,Brooklyn Nets,27,Washington Wizards,4712896,Noah Clowney,,F,False,True,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,3.0,0.0,0.0,9.0
+401910149,2026-12-21,17,Brooklyn Nets,27,Washington Wizards,3150844,Moritz Wagner,C,C,False,True,5.0,6.0,4.0,1.0,1.0,0.0,0.0,1.0,2.0,7.0,1.0,2.0,13.0
+401910149,2026-12-21,17,Brooklyn Nets,27,Washington Wizards,4277956,Jordan Poole,,G,False,True,3.0,1.0,1.0,0.0,1.0,4.0,1.0,2.0,1.0,4.0,0.0,0.0,16.0
+401910149,2026-12-21,17,Brooklyn Nets,27,Washington Wizards,4702177,Keon Ellis,,G,False,True,3.0,0.0,0.0,2.0,0.0,2.0,0.0,1.0,1.0,2.0,1.0,2.0,18.0
+401910149,2026-12-21,17,Brooklyn Nets,27,Washington Wizards,5175643,Egor Demin,,G,False,True,17.0,6.0,4.0,2.0,1.0,1.0,5.0,8.0,6.0,13.0,0.0,0.0,25.0
+401910150,2026-12-21,10,Houston Rockets,28,Toronto Raptors,3202,Kevin Durant,,F,True,False,21.0,1.0,2.0,1.0,1.0,3.0,1.0,5.0,8.0,15.0,4.0,4.0,35.0
+401910150,2026-12-21,10,Houston Rockets,28,Toronto Raptors,4432639,Jabari Smith Jr.,,F,True,False,6.0,4.0,1.0,0.0,0.0,0.0,0.0,1.0,2.0,4.0,2.0,3.0,12.0
+401910150,2026-12-21,10,Houston Rockets,28,Toronto Raptors,4871144,Alperen Sengun,C,C,True,False,26.0,10.0,7.0,2.0,1.0,2.0,2.0,2.0,8.0,14.0,8.0,10.0,36.0
+401910150,2026-12-21,10,Houston Rockets,28,Toronto Raptors,2991230,Fred VanVleet,,G,True,False,22.0,3.0,3.0,2.0,0.0,2.0,6.0,15.0,8.0,20.0,0.0,0.0,34.0
+401910150,2026-12-21,10,Houston Rockets,28,Toronto Raptors,4684740,Amen Thompson,,G,True,False,4.0,8.0,1.0,0.0,0.0,3.0,1.0,2.0,1.0,6.0,1.0,2.0,31.0
+401910150,2026-12-21,10,Houston Rockets,28,Toronto Raptors,3136777,Jae'Sean Tate,,F,False,False,0.0,5.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,0.0,0.0,6.0
+401910150,2026-12-21,10,Houston Rockets,28,Toronto Raptors,4433192,Tari Eason,,F,False,False,13.0,3.0,2.0,2.0,2.0,3.0,3.0,6.0,5.0,10.0,0.0,0.0,28.0
+401910150,2026-12-21,10,Houston Rockets,28,Toronto Raptors,3102529,Clint Capela,C,C,False,False,4.0,9.0,0.0,0.0,1.0,1.0,0.0,0.0,2.0,3.0,0.0,0.0,10.0
+401910150,2026-12-21,10,Houston Rockets,28,Toronto Raptors,2990992,Marcus Smart,,G,False,False,4.0,6.0,2.0,1.0,1.0,2.0,0.0,4.0,2.0,9.0,0.0,0.0,21.0
+401910150,2026-12-21,10,Houston Rockets,28,Toronto Raptors,3037789,Bogdan Bogdanovic,,G,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.0
+401910150,2026-12-21,10,Houston Rockets,28,Toronto Raptors,4711272,Reed Sheppard,,G,False,False,6.0,2.0,3.0,2.0,0.0,2.0,2.0,3.0,2.0,5.0,0.0,0.0,20.0
+401910150,2026-12-21,28,Toronto Raptors,10,Houston Rockets,4395625,RJ Barrett,,F,True,True,16.0,9.0,4.0,3.0,0.0,5.0,0.0,5.0,6.0,15.0,4.0,6.0,36.0
+401910150,2026-12-21,28,Toronto Raptors,10,Houston Rockets,5093267,Collin Murray-Boyles,,F,True,True,20.0,8.0,6.0,3.0,5.0,2.0,0.0,2.0,7.0,15.0,6.0,7.0,31.0
+401910150,2026-12-21,28,Toronto Raptors,10,Houston Rockets,5149115,Allen Graves,,F,True,True,4.0,6.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,3.0,2.0,2.0,30.0
+401910150,2026-12-21,28,Toronto Raptors,10,Houston Rockets,4395724,Immanuel Quickley,,G,True,True,18.0,1.0,7.0,2.0,0.0,3.0,4.0,8.0,5.0,10.0,4.0,4.0,29.0
+401910150,2026-12-21,28,Toronto Raptors,10,Houston Rockets,4432241,Jamal Shead,,G,True,True,11.0,0.0,5.0,1.0,0.0,1.0,1.0,5.0,5.0,13.0,0.0,0.0,27.0
+401910150,2026-12-21,28,Toronto Raptors,10,Houston Rockets,4431893,Jamison Battle,,F,False,True,10.0,6.0,1.0,0.0,0.0,1.0,2.0,7.0,3.0,9.0,2.0,2.0,22.0
+401910150,2026-12-21,28,Toronto Raptors,10,Houston Rockets,4432586,Nate Bittle,C,C,False,True,6.0,4.0,1.0,1.0,2.0,0.0,0.0,3.0,3.0,7.0,0.0,0.0,12.0
+401910150,2026-12-21,28,Toronto Raptors,10,Houston Rockets,4397784,Malachi Smith,,G,False,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.0
+401910150,2026-12-21,28,Toronto Raptors,10,Houston Rockets,4684272,Ja'Kobe Walter,,G,False,True,17.0,3.0,2.0,2.0,0.0,0.0,3.0,8.0,6.0,12.0,2.0,2.0,32.0
+401910150,2026-12-21,28,Toronto Raptors,10,Houston Rockets,4702656,Alijah Martin,,G,False,True,6.0,5.0,1.0,1.0,0.0,1.0,1.0,2.0,2.0,5.0,1.0,2.0,15.0
+401910151,2026-12-21,21,Phoenix Suns,29,Memphis Grizzlies,4066383,Miles Bridges,,F,True,False,19.0,6.0,1.0,2.0,0.0,1.0,2.0,5.0,7.0,13.0,3.0,4.0,38.0
+401910151,2026-12-21,21,Phoenix Suns,29,Memphis Grizzlies,4888725,Ryan Dunn,,F,True,False,2.0,6.0,2.0,2.0,0.0,2.0,0.0,0.0,1.0,1.0,0.0,0.0,20.0
+401910151,2026-12-21,21,Phoenix Suns,29,Memphis Grizzlies,5203685,Khaman Maluach,C,C,True,False,4.0,6.0,1.0,1.0,1.0,2.0,0.0,1.0,2.0,7.0,0.0,0.0,22.0
+401910151,2026-12-21,21,Phoenix Suns,29,Memphis Grizzlies,3136193,Devin Booker,,G,True,False,35.0,9.0,5.0,2.0,0.0,0.0,1.0,4.0,11.0,24.0,12.0,14.0,39.0
+401910151,2026-12-21,21,Phoenix Suns,29,Memphis Grizzlies,3907497,Dejounte Murray,,G,True,False,15.0,3.0,5.0,1.0,0.0,1.0,1.0,6.0,7.0,15.0,0.0,0.0,32.0
+401910151,2026-12-21,21,Phoenix Suns,29,Memphis Grizzlies,4601023,Oso Ighodaro,,F,False,False,6.0,7.0,2.0,0.0,1.0,2.0,0.0,0.0,3.0,5.0,0.0,0.0,25.0
+401910151,2026-12-21,21,Phoenix Suns,29,Memphis Grizzlies,5105977,Rasheer Fleming,,F,False,False,5.0,4.0,0.0,0.0,0.0,0.0,1.0,2.0,2.0,4.0,0.0,1.0,14.0
+401910151,2026-12-21,21,Phoenix Suns,29,Memphis Grizzlies,3913174,Luke Kennard,,G,False,False,2.0,2.0,0.0,1.0,0.0,1.0,0.0,3.0,1.0,5.0,0.0,0.0,14.0
+401910151,2026-12-21,21,Phoenix Suns,29,Memphis Grizzlies,4278402,Jordan Goodwin,,G,False,False,12.0,2.0,2.0,2.0,1.0,0.0,4.0,6.0,4.0,7.0,0.0,0.0,20.0
+401910151,2026-12-21,21,Phoenix Suns,29,Memphis Grizzlies,4280245,Jamaree Bouyea,,G,False,False,5.0,0.0,0.0,1.0,0.0,0.0,1.0,2.0,2.0,8.0,0.0,0.0,16.0
+401910151,2026-12-21,29,Memphis Grizzlies,21,Phoenix Suns,4594326,Kris Murray,,F,True,True,8.0,6.0,1.0,1.0,1.0,2.0,2.0,3.0,3.0,4.0,0.0,0.0,31.0
+401910151,2026-12-21,29,Memphis Grizzlies,21,Phoenix Suns,4903027,Cedric Coward,,F,True,True,31.0,6.0,3.0,1.0,1.0,6.0,7.0,14.0,11.0,25.0,2.0,2.0,36.0
+401910151,2026-12-21,29,Memphis Grizzlies,21,Phoenix Suns,5112087,Jaylen Wells,,F,True,True,6.0,5.0,0.0,1.0,0.0,0.0,1.0,5.0,1.0,5.0,3.0,4.0,23.0
+401910151,2026-12-21,29,Memphis Grizzlies,21,Phoenix Suns,4600663,Zach Edey,C,C,True,True,6.0,8.0,3.0,0.0,4.0,1.0,0.0,0.0,3.0,6.0,0.0,0.0,25.0
+401910151,2026-12-21,29,Memphis Grizzlies,21,Phoenix Suns,4433083,Cam Spencer,,G,True,True,11.0,6.0,7.0,1.0,0.0,2.0,1.0,6.0,4.0,16.0,2.0,2.0,36.0
+401910151,2026-12-21,29,Memphis Grizzlies,21,Phoenix Suns,2991070,Jerami Grant,,F,False,True,9.0,2.0,0.0,1.0,1.0,0.0,1.0,3.0,2.0,6.0,4.0,4.0,20.0
+401910151,2026-12-21,29,Memphis Grizzlies,21,Phoenix Suns,4684806,Taylor Hendricks,,F,False,True,2.0,1.0,0.0,0.0,0.0,1.0,0.0,2.0,1.0,4.0,0.0,0.0,11.0
+401910151,2026-12-21,29,Memphis Grizzlies,21,Phoenix Suns,4432810,Isaiah Stewart,C,C,False,True,14.0,5.0,0.0,0.0,1.0,1.0,0.0,1.0,5.0,9.0,4.0,4.0,22.0
+401910151,2026-12-21,29,Memphis Grizzlies,21,Phoenix Suns,4431785,Scotty Pippen Jr.,,G,False,True,5.0,2.0,0.0,0.0,0.0,3.0,1.0,2.0,2.0,4.0,0.0,0.0,15.0
+401910151,2026-12-21,29,Memphis Grizzlies,21,Phoenix Suns,4683934,Jahmai Mashack,,G,False,True,0.0,1.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,11.0
+401910151,2026-12-21,29,Memphis Grizzlies,21,Phoenix Suns,4781746,Javon Small,,G,False,True,4.0,2.0,1.0,0.0,0.0,2.0,0.0,1.0,2.0,6.0,0.0,0.0,12.0
+401910152,2026-12-21,26,Utah Jazz,5,Cleveland Cavaliers,4066336,Lauri Markkanen,,F,True,False,20.0,9.0,2.0,0.0,1.0,1.0,3.0,11.0,6.0,15.0,5.0,6.0,35.0
+401910152,2026-12-21,26,Utah Jazz,5,Cleveland Cavaliers,4277961,Jaren Jackson Jr.,,F,True,False,10.0,7.0,2.0,2.0,0.0,0.0,0.0,2.0,3.0,11.0,4.0,6.0,21.0
+401910152,2026-12-21,26,Utah Jazz,5,Cleveland Cavaliers,3102530,Jusuf Nurkic,C,C,True,False,4.0,8.0,6.0,1.0,0.0,2.0,0.0,0.0,2.0,5.0,0.0,0.0,20.0
+401910152,2026-12-21,26,Utah Jazz,5,Cleveland Cavaliers,4433627,Keyonte George,,G,True,False,21.0,6.0,12.0,3.0,0.0,5.0,2.0,8.0,8.0,19.0,3.0,4.0,36.0
+401910152,2026-12-21,26,Utah Jazz,5,Cleveland Cavaliers,4873138,Ace Bailey,,G,True,False,24.0,4.0,0.0,0.0,1.0,1.0,5.0,8.0,9.0,13.0,1.0,2.0,34.0
+401910152,2026-12-21,26,Utah Jazz,5,Cleveland Cavaliers,5105839,Brice Sensabaugh,,F,False,False,9.0,2.0,0.0,2.0,0.0,1.0,1.0,5.0,4.0,9.0,0.0,1.0,19.0
+401910152,2026-12-21,26,Utah Jazz,5,Cleveland Cavaliers,4397077,Jaxson Hayes,C,C,False,False,19.0,7.0,5.0,0.0,1.0,2.0,0.0,0.0,8.0,9.0,3.0,5.0,28.0
+401910152,2026-12-21,26,Utah Jazz,5,Cleveland Cavaliers,3133602,Svi Mykhailiuk,,G,False,False,3.0,3.0,3.0,0.0,1.0,0.0,1.0,2.0,1.0,3.0,0.0,0.0,22.0
+401910152,2026-12-21,26,Utah Jazz,5,Cleveland Cavaliers,4065663,Josh Okogie,,G,False,False,0.0,4.0,0.0,1.0,1.0,0.0,0.0,3.0,0.0,4.0,0.0,0.0,14.0
+401910152,2026-12-21,26,Utah Jazz,5,Cleveland Cavaliers,4432174,Cam Thomas,,G,False,False,5.0,1.0,0.0,0.0,0.0,3.0,1.0,2.0,1.0,5.0,2.0,2.0,12.0
+401910152,2026-12-21,5,Cleveland Cavaliers,26,Utah Jazz,4066328,Jarrett Allen,C,C,True,True,11.0,5.0,0.0,1.0,3.0,0.0,0.0,0.0,4.0,7.0,3.0,5.0,27.0
+401910152,2026-12-21,5,Cleveland Cavaliers,26,Utah Jazz,4432158,Evan Mobley,C,C,True,True,13.0,9.0,1.0,0.0,1.0,2.0,2.0,10.0,4.0,13.0,3.0,6.0,36.0
+401910152,2026-12-21,5,Cleveland Cavaliers,26,Utah Jazz,3992,James Harden,,G,True,True,22.0,4.0,8.0,0.0,0.0,1.0,2.0,4.0,7.0,13.0,6.0,6.0,34.0
+401910152,2026-12-21,5,Cleveland Cavaliers,26,Utah Jazz,3908809,Donovan Mitchell,,G,True,True,28.0,2.0,4.0,3.0,0.0,4.0,5.0,10.0,8.0,17.0,7.0,7.0,37.0
+401910152,2026-12-21,5,Cleveland Cavaliers,26,Utah Jazz,4066757,Sam Merrill,,G,True,True,6.0,3.0,4.0,0.0,0.0,1.0,2.0,2.0,2.0,3.0,0.0,0.0,22.0
+401910152,2026-12-21,5,Cleveland Cavaliers,26,Utah Jazz,3934723,Thomas Bryant,C,C,False,True,12.0,3.0,2.0,0.0,0.0,0.0,4.0,5.0,4.0,7.0,0.0,0.0,12.0
+401910152,2026-12-21,5,Cleveland Cavaliers,26,Utah Jazz,4576087,Peyton Watson,,G,False,True,16.0,3.0,1.0,0.0,1.0,2.0,0.0,0.0,7.0,10.0,2.0,2.0,26.0
+401910152,2026-12-21,5,Cleveland Cavaliers,26,Utah Jazz,4701233,Craig Porter Jr.,,G,False,True,6.0,7.0,8.0,2.0,1.0,2.0,1.0,1.0,1.0,2.0,3.0,4.0,26.0
+401910152,2026-12-21,5,Cleveland Cavaliers,26,Utah Jazz,5041951,Meleek Thomas,,G,False,True,5.0,2.0,0.0,1.0,0.0,1.0,1.0,4.0,2.0,7.0,0.0,0.0,20.0
+401910153,2026-12-21,23,Sacramento Kings,14,Miami Heat,3155942,Domantas Sabonis,,F,True,False,20.0,15.0,3.0,1.0,0.0,2.0,0.0,0.0,9.0,14.0,2.0,3.0,36.0
+401910153,2026-12-21,23,Sacramento Kings,14,Miami Heat,4065732,De'Andre Hunter,,F,True,False,18.0,4.0,3.0,1.0,0.0,2.0,3.0,4.0,6.0,11.0,3.0,3.0,38.0
+401910153,2026-12-21,23,Sacramento Kings,14,Miami Heat,4431679,Precious Achiuwa,,F,True,False,8.0,5.0,1.0,0.0,0.0,0.0,0.0,0.0,3.0,10.0,2.0,2.0,34.0
+401910153,2026-12-21,23,Sacramento Kings,14,Miami Heat,3064440,Zach LaVine,,G,True,False,19.0,4.0,3.0,2.0,2.0,2.0,3.0,7.0,7.0,16.0,2.0,3.0,34.0
+401910153,2026-12-21,23,Sacramento Kings,14,Miami Heat,5142620,Darius Acuff Jr.,,G,True,False,25.0,3.0,13.0,1.0,0.0,2.0,2.0,6.0,10.0,22.0,3.0,4.0,33.0
+401910153,2026-12-21,23,Sacramento Kings,14,Miami Heat,4395650,Leaky Black,,F,False,False,0.0,3.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,2.0,0.0,0.0,12.0
+401910153,2026-12-21,23,Sacramento Kings,14,Miami Heat,4433174,Dylan Cardwell,C,C,False,False,0.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,5.0
+401910153,2026-12-21,23,Sacramento Kings,14,Miami Heat,4898371,Maxime Raynaud,C,C,False,False,4.0,4.0,1.0,0.0,0.0,1.0,0.0,0.0,2.0,4.0,0.0,0.0,12.0
+401910153,2026-12-21,23,Sacramento Kings,14,Miami Heat,3137259,Gabe Vincent,,G,False,False,5.0,2.0,1.0,0.0,0.0,0.0,1.0,4.0,2.0,6.0,0.0,0.0,13.0
+401910153,2026-12-21,23,Sacramento Kings,14,Miami Heat,4066262,Malik Monk,,G,False,False,6.0,0.0,0.0,1.0,0.0,1.0,2.0,3.0,2.0,3.0,0.0,0.0,10.0
+401910153,2026-12-21,23,Sacramento Kings,14,Miami Heat,4279318,Daeqwon Plowden,,G,False,False,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,2.0
+401910153,2026-12-21,23,Sacramento Kings,14,Miami Heat,5106058,Emanuel Sharp,,G,False,False,2.0,2.0,2.0,1.0,1.0,0.0,0.0,2.0,1.0,5.0,0.0,0.0,13.0
+401910153,2026-12-21,14,Miami Heat,23,Sacramento Kings,3032977,Giannis Antetokounmpo,,F,True,True,33.0,10.0,6.0,3.0,6.0,3.0,1.0,4.0,10.0,18.0,12.0,14.0,33.0
+401910153,2026-12-21,14,Miami Heat,23,Sacramento Kings,4066261,Bam Adebayo,C,C,True,True,30.0,15.0,2.0,3.0,1.0,3.0,2.0,5.0,9.0,18.0,10.0,14.0,34.0
+401910153,2026-12-21,14,Miami Heat,23,Sacramento Kings,6475,Klay Thompson,,G,True,True,11.0,2.0,1.0,1.0,0.0,0.0,3.0,6.0,4.0,8.0,0.0,0.0,27.0
+401910153,2026-12-21,14,Miami Heat,23,Sacramento Kings,4278053,Davion Mitchell,,G,True,True,9.0,3.0,9.0,1.0,0.0,2.0,0.0,5.0,4.0,11.0,1.0,1.0,32.0
+401910153,2026-12-21,14,Miami Heat,23,Sacramento Kings,4601025,Pelle Larsson,,G,True,True,8.0,4.0,0.0,0.0,0.0,1.0,1.0,2.0,2.0,4.0,3.0,4.0,30.0
+401910153,2026-12-21,14,Miami Heat,23,Sacramento Kings,3064482,Bobby Portis,,F,False,True,6.0,9.0,1.0,0.0,0.0,0.0,1.0,5.0,2.0,7.0,1.0,1.0,19.0
+401910153,2026-12-21,14,Miami Heat,23,Sacramento Kings,4997528,Nikola Jovic,,F,False,True,15.0,4.0,5.0,0.0,0.0,1.0,3.0,4.0,6.0,8.0,0.0,1.0,25.0
+401910153,2026-12-21,14,Miami Heat,23,Sacramento Kings,2528210,Tim Hardaway Jr.,,G,False,True,4.0,2.0,1.0,1.0,0.0,0.0,0.0,4.0,1.0,7.0,2.0,2.0,16.0
+401910153,2026-12-21,14,Miami Heat,23,Sacramento Kings,5107157,Ryan Conwell,,G,False,True,3.0,0.0,0.0,0.0,0.0,1.0,1.0,7.0,1.0,9.0,0.0,0.0,24.0
+401910154,2026-12-21,25,Oklahoma City Thunder,1,Atlanta Hawks,4222252,Isaiah Hartenstein,C,C,True,False,10.0,16.0,3.0,1.0,1.0,3.0,0.0,0.0,5.0,7.0,0.0,0.0,30.0
+401910154,2026-12-21,25,Oklahoma City Thunder,1,Atlanta Hawks,3133626,Kenrich Williams,,G,True,False,14.0,2.0,2.0,1.0,1.0,1.0,2.0,3.0,5.0,8.0,2.0,2.0,28.0
+401910154,2026-12-21,25,Oklahoma City Thunder,1,Atlanta Hawks,4278073,Shai Gilgeous-Alexander,,G,True,False,34.0,6.0,6.0,2.0,1.0,1.0,0.0,2.0,12.0,25.0,10.0,10.0,38.0
+401910154,2026-12-21,25,Oklahoma City Thunder,1,Atlanta Hawks,4683778,Jared McCain,,G,True,False,25.0,2.0,1.0,0.0,0.0,2.0,5.0,8.0,8.0,12.0,4.0,6.0,30.0
+401910154,2026-12-21,25,Oklahoma City Thunder,1,Atlanta Hawks,5241364,Bennett Stirtz,,G,True,False,13.0,2.0,5.0,1.0,0.0,1.0,3.0,4.0,3.0,5.0,4.0,4.0,29.0
+401910154,2026-12-21,25,Oklahoma City Thunder,1,Atlanta Hawks,4684208,Brooks Barnhizer,,F,False,False,0.0,3.0,1.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,6.0
+401910154,2026-12-21,25,Oklahoma City Thunder,1,Atlanta Hawks,5174983,Aday Mara,C,C,False,False,12.0,7.0,2.0,3.0,1.0,2.0,0.0,0.0,6.0,13.0,0.0,0.0,25.0
+401910154,2026-12-21,25,Oklahoma City Thunder,1,Atlanta Hawks,4702384,Nique Clifford,,G,False,False,9.0,3.0,0.0,1.0,0.0,1.0,1.0,1.0,2.0,3.0,4.0,4.0,24.0
+401910154,2026-12-21,25,Oklahoma City Thunder,1,Atlanta Hawks,5105800,Josh Dix,,G,False,False,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,14.0
+401910154,2026-12-21,25,Oklahoma City Thunder,1,Atlanta Hawks,5159925,Nikola Topic,,G,False,False,3.0,2.0,3.0,0.0,0.0,3.0,0.0,1.0,1.0,7.0,1.0,2.0,18.0
+401910154,2026-12-21,1,Atlanta Hawks,25,Oklahoma City Thunder,4431680,Onyeka Okongwu,,F,True,True,28.0,10.0,5.0,2.0,1.0,3.0,6.0,12.0,9.0,17.0,4.0,4.0,36.0
+401910154,2026-12-21,1,Atlanta Hawks,25,Oklahoma City Thunder,4278039,Nickeil Alexander-Walker,,G,True,True,22.0,3.0,2.0,0.0,1.0,5.0,3.0,8.0,8.0,19.0,3.0,4.0,36.0
+401910154,2026-12-21,1,Atlanta Hawks,25,Oklahoma City Thunder,4397020,Luguentz Dort,,G,True,True,15.0,5.0,2.0,1.0,0.0,0.0,3.0,7.0,5.0,12.0,2.0,2.0,33.0
+401910154,2026-12-21,1,Atlanta Hawks,25,Oklahoma City Thunder,4869342,Dyson Daniels,,G,True,True,6.0,6.0,7.0,3.0,0.0,2.0,0.0,2.0,3.0,6.0,0.0,0.0,34.0
+401910154,2026-12-21,1,Atlanta Hawks,25,Oklahoma City Thunder,5149077,Kingston Flemings,,G,True,True,14.0,6.0,8.0,1.0,1.0,3.0,0.0,4.0,7.0,14.0,0.0,0.0,36.0
+401910154,2026-12-21,1,Atlanta Hawks,25,Oklahoma City Thunder,2578185,Dorian Finney-Smith,,F,False,True,2.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,4.0
+401910154,2026-12-21,1,Atlanta Hawks,25,Oklahoma City Thunder,4280151,Corey Kispert,,F,False,True,9.0,2.0,2.0,2.0,0.0,0.0,1.0,6.0,4.0,10.0,0.0,0.0,21.0
+401910154,2026-12-21,1,Atlanta Hawks,25,Oklahoma City Thunder,5106262,Zuby Ejiofor,,F,False,True,12.0,1.0,0.0,0.0,1.0,0.0,2.0,4.0,4.0,7.0,2.0,2.0,18.0
+401910154,2026-12-21,1,Atlanta Hawks,25,Oklahoma City Thunder,3146557,Jock Landale,C,C,False,True,0.0,3.0,2.0,0.0,1.0,1.0,0.0,2.0,0.0,2.0,0.0,2.0,12.0
+401910154,2026-12-21,1,Atlanta Hawks,25,Oklahoma City Thunder,4431941,RayJ Dennis,,G,False,True,2.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,5.0,2.0,2.0,11.0
+401910155,2026-12-21,24,San Antonio Spurs,3,New Orleans Pelicans,4592479,Julian Champagnie,,F,True,False,24.0,9.0,1.0,1.0,0.0,1.0,4.0,10.0,6.0,12.0,8.0,9.0,33.0
+401910155,2026-12-21,24,San Antonio Spurs,3,New Orleans Pelicans,5104157,Victor Wembanyama,,F,True,False,27.0,12.0,1.0,0.0,4.0,3.0,0.0,3.0,8.0,17.0,11.0,12.0,35.0
+401910155,2026-12-21,24,San Antonio Spurs,3,New Orleans Pelicans,4395630,Devin Vassell,,G,True,False,21.0,6.0,5.0,2.0,0.0,0.0,3.0,7.0,8.0,15.0,2.0,2.0,31.0
+401910155,2026-12-21,24,San Antonio Spurs,3,New Orleans Pelicans,4845367,Stephon Castle,,G,True,False,16.0,4.0,9.0,2.0,1.0,3.0,2.0,4.0,7.0,17.0,0.0,0.0,32.0
+401910155,2026-12-21,24,San Antonio Spurs,3,New Orleans Pelicans,5037871,Dylan Harper,,G,True,False,13.0,7.0,7.0,0.0,0.0,3.0,0.0,4.0,5.0,13.0,3.0,4.0,34.0
+401910155,2026-12-21,24,San Antonio Spurs,3,New Orleans Pelicans,6578,Harrison Barnes,,F,False,False,3.0,1.0,1.0,2.0,0.0,0.0,1.0,4.0,1.0,4.0,0.0,0.0,20.0
+401910155,2026-12-21,24,San Antonio Spurs,3,New Orleans Pelicans,4713010,David Jones Garcia,,F,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+401910155,2026-12-21,24,San Antonio Spurs,3,New Orleans Pelicans,5061568,Carter Bryant,,F,False,False,5.0,7.0,2.0,3.0,1.0,1.0,1.0,7.0,2.0,9.0,0.0,0.0,30.0
+401910155,2026-12-21,24,San Antonio Spurs,3,New Orleans Pelicans,3064560,Luke Kornet,C,C,False,False,0.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,13.0
+401910155,2026-12-21,24,San Antonio Spurs,3,New Orleans Pelicans,5105809,Tarris Reed Jr.,C,C,False,False,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+401910155,2026-12-21,24,San Antonio Spurs,3,New Orleans Pelicans,3134916,Jordan McLaughlin,,G,False,False,0.0,3.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,3.0,0.0,0.0,8.0
+401910155,2026-12-21,24,San Antonio Spurs,3,New Orleans Pelicans,5107968,Ja'Kobi Gillespie,,G,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0
+401910155,2026-12-21,3,New Orleans Pelicans,24,San Antonio Spurs,4278104,Michael Porter Jr.,,F,True,True,12.0,11.0,3.0,1.0,0.0,2.0,0.0,4.0,4.0,10.0,4.0,4.0,30.0
+401910155,2026-12-21,3,New Orleans Pelicans,24,San Antonio Spurs,4395628,Zion Williamson,,F,True,True,17.0,4.0,3.0,1.0,2.0,2.0,1.0,1.0,7.0,16.0,2.0,4.0,40.0
+401910155,2026-12-21,3,New Orleans Pelicans,24,San Antonio Spurs,5061589,Yves Missi,C,C,True,True,9.0,9.0,1.0,0.0,1.0,1.0,0.0,0.0,4.0,8.0,1.0,2.0,19.0
+401910155,2026-12-21,3,New Orleans Pelicans,24,San Antonio Spurs,4437244,Jalen Green,,G,True,True,15.0,5.0,5.0,2.0,0.0,1.0,3.0,9.0,5.0,17.0,2.0,2.0,32.0
+401910155,2026-12-21,3,New Orleans Pelicans,24,San Antonio Spurs,5144091,Jeremiah Fears,,G,True,True,12.0,3.0,2.0,0.0,0.0,3.0,2.0,4.0,5.0,16.0,0.0,0.0,37.0
+401910155,2026-12-21,3,New Orleans Pelicans,24,San Antonio Spurs,4277813,Herbert Jones,,F,False,True,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,9.0
+401910155,2026-12-21,3,New Orleans Pelicans,24,San Antonio Spurs,4397136,Saddiq Bey,,F,False,True,8.0,2.0,0.0,0.0,0.0,0.0,1.0,3.0,3.0,7.0,1.0,1.0,17.0
+401910155,2026-12-21,3,New Orleans Pelicans,24,San Antonio Spurs,4869780,Derik Queen,C,C,False,True,8.0,10.0,1.0,0.0,1.0,1.0,0.0,2.0,3.0,8.0,2.0,6.0,24.0
+401910155,2026-12-21,3,New Orleans Pelicans,24,San Antonio Spurs,3907823,Terance Mann,,G,False,True,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,10.0
+401910155,2026-12-21,3,New Orleans Pelicans,24,San Antonio Spurs,4576086,Bryce McGowens,,G,False,True,13.0,3.0,3.0,0.0,0.0,2.0,1.0,1.0,4.0,7.0,4.0,5.0,23.0
+401910156,2026-12-21,8,Detroit Pistons,2,Boston Celtics,3157465,Duncan Robinson,,F,True,False,15.0,3.0,6.0,1.0,0.0,0.0,5.0,8.0,5.0,10.0,0.0,0.0,34.0
+401910156,2026-12-21,8,Detroit Pistons,2,Boston Celtics,3908845,John Collins,,F,True,False,16.0,10.0,4.0,0.0,0.0,1.0,3.0,7.0,5.0,14.0,3.0,4.0,30.0
+401910156,2026-12-21,8,Detroit Pistons,2,Boston Celtics,4395702,Isaiah Joe,,G,True,False,6.0,4.0,1.0,0.0,0.0,1.0,0.0,3.0,1.0,6.0,4.0,4.0,27.0
+401910156,2026-12-21,8,Detroit Pistons,2,Boston Celtics,4684742,Ausar Thompson,,G,True,False,12.0,8.0,7.0,2.0,0.0,2.0,0.0,0.0,5.0,12.0,2.0,4.0,30.0
+401910156,2026-12-21,8,Detroit Pistons,2,Boston Celtics,5107199,Daniss Jenkins,,G,True,False,23.0,1.0,4.0,1.0,0.0,4.0,4.0,8.0,8.0,12.0,3.0,3.0,31.0
+401910156,2026-12-21,8,Detroit Pistons,2,Boston Celtics,4278562,Paul Reed,,F,False,False,4.0,5.0,1.0,1.0,1.0,0.0,0.0,3.0,2.0,7.0,0.0,0.0,18.0
+401910156,2026-12-21,8,Detroit Pistons,2,Boston Celtics,4683771,Ronald Holland II,,F,False,False,7.0,4.0,2.0,0.0,0.0,1.0,1.0,3.0,3.0,8.0,0.0,0.0,18.0
+401910156,2026-12-21,8,Detroit Pistons,2,Boston Celtics,2596112,Javonte Green,,G,False,False,3.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,1.0,5.0,1.0,1.0,7.0
+401910156,2026-12-21,8,Detroit Pistons,2,Boston Celtics,4066372,Kevin Huerter,,G,False,False,15.0,2.0,6.0,2.0,1.0,1.0,3.0,5.0,6.0,9.0,0.0,0.0,29.0
+401910156,2026-12-21,8,Detroit Pistons,2,Boston Celtics,5258459,Ebuka Okorie,,G,False,False,14.0,0.0,1.0,1.0,0.0,1.0,2.0,3.0,5.0,9.0,2.0,4.0,16.0
+401910156,2026-12-21,2,Boston Celtics,8,Detroit Pistons,4251,Paul George,,F,True,True,30.0,4.0,2.0,1.0,0.0,4.0,6.0,11.0,12.0,18.0,0.0,0.0,32.0
+401910156,2026-12-21,2,Boston Celtics,8,Detroit Pistons,4065648,Jayson Tatum,,F,True,True,35.0,9.0,4.0,1.0,1.0,4.0,4.0,10.0,11.0,26.0,9.0,11.0,36.0
+401910156,2026-12-21,2,Boston Celtics,8,Detroit Pistons,4277951,Luka Garza,C,C,True,True,6.0,3.0,0.0,1.0,1.0,0.0,2.0,2.0,2.0,2.0,0.0,0.0,20.0
+401910156,2026-12-21,2,Boston Celtics,8,Detroit Pistons,3078576,Derrick White,,G,True,True,16.0,5.0,7.0,0.0,1.0,2.0,3.0,9.0,6.0,16.0,1.0,1.0,36.0
+401910156,2026-12-21,2,Boston Celtics,8,Detroit Pistons,4683689,Jordan Walsh,,G,True,True,2.0,4.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,2.0,2.0,19.0
+401910156,2026-12-21,2,Boston Celtics,8,Detroit Pistons,4065804,Sam Hauser,,F,False,True,3.0,0.0,4.0,0.0,0.0,1.0,1.0,3.0,1.0,4.0,0.0,0.0,13.0
+401910156,2026-12-21,2,Boston Celtics,8,Detroit Pistons,4351852,Mitchell Robinson,C,C,False,True,12.0,11.0,4.0,0.0,5.0,1.0,0.0,0.0,4.0,4.0,4.0,6.0,26.0
+401910156,2026-12-21,2,Boston Celtics,8,Detroit Pistons,4066354,Payton Pritchard,,G,False,True,12.0,2.0,4.0,1.0,0.0,0.0,2.0,6.0,4.0,12.0,2.0,4.0,31.0
+401910156,2026-12-21,2,Boston Celtics,8,Detroit Pistons,4593841,Baylor Scheierman,,G,False,True,2.0,9.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0,2.0,0.0,0.0,18.0
+401910156,2026-12-21,2,Boston Celtics,8,Detroit Pistons,5175647,Hugo Gonzalez,,G,False,True,0.0,5.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,4.0,0.0,0.0,9.0
+401910157,2026-12-21,9,Golden State Warriors,15,Milwaukee Bucks,4997536,Gui Santos,,F,True,False,2.0,5.0,3.0,1.0,0.0,2.0,0.0,2.0,1.0,4.0,0.0,0.0,24.0
+401910157,2026-12-21,9,Golden State Warriors,15,Milwaukee Bucks,5175737,Yaxel Lendeborg,,F,True,False,26.0,6.0,4.0,0.0,2.0,1.0,2.0,5.0,10.0,16.0,4.0,6.0,34.0
+401910157,2026-12-21,9,Golden State Warriors,15,Milwaukee Bucks,4397886,Charles Bassey,C,C,True,False,13.0,13.0,3.0,1.0,0.0,1.0,0.0,0.0,6.0,10.0,1.0,2.0,29.0
+401910157,2026-12-21,9,Golden State Warriors,15,Milwaukee Bucks,3975,Stephen Curry,,G,True,False,31.0,2.0,6.0,1.0,0.0,4.0,6.0,11.0,9.0,16.0,7.0,9.0,31.0
+401910157,2026-12-21,9,Golden State Warriors,15,Milwaukee Bucks,4709138,Brandin Podziemski,,G,True,False,15.0,5.0,3.0,1.0,0.0,3.0,3.0,9.0,6.0,12.0,0.0,0.0,34.0
+401910157,2026-12-21,9,Golden State Warriors,15,Milwaukee Bucks,2990969,Georges Niang,,F,False,False,2.0,1.0,3.0,0.0,0.0,0.0,0.0,3.0,1.0,4.0,0.0,0.0,17.0
+401910157,2026-12-21,9,Golden State Warriors,15,Milwaukee Bucks,3213,Al Horford,C,C,False,False,2.0,3.0,1.0,0.0,1.0,0.0,0.0,5.0,1.0,6.0,0.0,0.0,18.0
+401910157,2026-12-21,9,Golden State Warriors,15,Milwaukee Bucks,3134903,Gary Payton II,,G,False,False,11.0,7.0,5.0,0.0,0.0,0.0,1.0,4.0,5.0,10.0,0.0,0.0,19.0
+401910157,2026-12-21,9,Golden State Warriors,15,Milwaukee Bucks,4397040,Brandon Williams,,G,False,False,11.0,3.0,2.0,1.0,0.0,2.0,0.0,4.0,1.0,5.0,9.0,10.0,19.0
+401910157,2026-12-21,9,Golden State Warriors,15,Milwaukee Bucks,4897262,Will Richard,,G,False,False,3.0,6.0,0.0,0.0,1.0,1.0,1.0,3.0,1.0,4.0,0.0,0.0,16.0
+401910157,2026-12-21,15,Milwaukee Bucks,9,Golden State Warriors,3134907,Kyle Kuzma,,F,True,True,7.0,4.0,4.0,1.0,0.0,1.0,1.0,4.0,2.0,10.0,2.0,6.0,26.0
+401910157,2026-12-21,15,Milwaukee Bucks,9,Golden State Warriors,5105623,Kel'el Ware,C,C,True,True,20.0,6.0,2.0,0.0,1.0,1.0,2.0,5.0,9.0,16.0,0.0,0.0,32.0
+401910157,2026-12-21,15,Milwaukee Bucks,9,Golden State Warriors,4397475,AJ Green,,G,True,True,1.0,4.0,1.0,1.0,0.0,1.0,0.0,5.0,0.0,6.0,1.0,1.0,19.0
+401910157,2026-12-21,15,Milwaukee Bucks,9,Golden State Warriors,4591725,Ryan Rollins,,G,True,True,24.0,7.0,5.0,2.0,0.0,1.0,4.0,4.0,9.0,14.0,2.0,2.0,29.0
+401910157,2026-12-21,15,Milwaukee Bucks,9,Golden State Warriors,5082206,Brayden Burries,,G,True,True,4.0,6.0,4.0,3.0,0.0,2.0,0.0,5.0,1.0,8.0,2.0,2.0,33.0
+401910157,2026-12-21,15,Milwaukee Bucks,9,Golden State Warriors,4397233,Pete Nance,,F,False,True,4.0,1.0,1.0,0.0,0.0,0.0,0.0,1.0,2.0,5.0,0.0,0.0,20.0
+401910157,2026-12-21,15,Milwaukee Bucks,9,Golden State Warriors,4997526,Ousmane Dieng,,F,False,True,9.0,7.0,7.0,2.0,1.0,3.0,1.0,2.0,4.0,9.0,0.0,0.0,24.0
+401910157,2026-12-21,15,Milwaukee Bucks,9,Golden State Warriors,4277843,Gary Trent Jr.,,G,False,True,26.0,1.0,0.0,0.0,0.0,1.0,6.0,10.0,8.0,15.0,4.0,4.0,28.0
+401910157,2026-12-21,15,Milwaukee Bucks,9,Golden State Warriors,4397114,Cormac Ryan,,G,False,True,5.0,2.0,1.0,1.0,0.0,0.0,1.0,3.0,2.0,6.0,0.0,0.0,14.0
+401910157,2026-12-21,15,Milwaukee Bucks,9,Golden State Warriors,5214640,Kasparas Jakucionis,,G,False,True,1.0,4.0,1.0,0.0,0.0,1.0,0.0,2.0,0.0,5.0,1.0,2.0,14.0
+401910158,2026-12-21,11,Indiana Pacers,12,LA Clippers,3149673,Pascal Siakam,,F,True,False,24.0,5.0,3.0,0.0,0.0,1.0,2.0,7.0,9.0,19.0,4.0,4.0,36.0
+401910158,2026-12-21,11,Indiana Pacers,12,LA Clippers,4398207,Jalen Slawson,,F,True,False,0.0,2.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,13.0
+401910158,2026-12-21,11,Indiana Pacers,12,LA Clippers,4017837,Ivica Zubac,C,C,True,False,16.0,13.0,1.0,1.0,0.0,0.0,0.0,0.0,7.0,10.0,2.0,4.0,29.0
+401910158,2026-12-21,11,Indiana Pacers,12,LA Clippers,4395712,Andrew Nembhard,,G,True,False,21.0,5.0,10.0,0.0,0.0,4.0,3.0,6.0,8.0,17.0,2.0,2.0,33.0
+401910158,2026-12-21,11,Indiana Pacers,12,LA Clippers,4396909,Aaron Nesmith,,G,True,False,16.0,4.0,2.0,0.0,0.0,0.0,3.0,7.0,6.0,14.0,1.0,3.0,31.0
+401910158,2026-12-21,11,Indiana Pacers,12,LA Clippers,2580365,Larry Nance Jr.,,F,False,False,7.0,3.0,2.0,2.0,1.0,1.0,1.0,2.0,3.0,5.0,0.0,0.0,16.0
+401910158,2026-12-21,11,Indiana Pacers,12,LA Clippers,4278355,Obi Toppin,,F,False,False,16.0,7.0,2.0,0.0,0.0,0.0,4.0,6.0,6.0,10.0,0.0,0.0,17.0
+401910158,2026-12-21,11,Indiana Pacers,12,LA Clippers,2530530,T.J. McConnell,,G,False,False,13.0,2.0,6.0,1.0,0.0,1.0,0.0,0.0,5.0,7.0,3.0,4.0,16.0
+401910158,2026-12-21,11,Indiana Pacers,12,LA Clippers,3133603,Kelly Oubre Jr.,,G,False,False,12.0,1.0,2.0,1.0,2.0,0.0,1.0,4.0,4.0,8.0,3.0,4.0,26.0
+401910158,2026-12-21,11,Indiana Pacers,12,LA Clippers,4683935,Blake Wesley,,G,False,False,7.0,1.0,1.0,0.0,1.0,0.0,1.0,3.0,1.0,4.0,4.0,4.0,16.0
+401910158,2026-12-21,11,Indiana Pacers,12,LA Clippers,5157066,Johnny Furphy,,G,False,False,0.0,3.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,7.0
+401910158,2026-12-21,12,LA Clippers,11,Indiana Pacers,3913176,Brandon Ingram,,F,True,True,22.0,3.0,2.0,2.0,1.0,3.0,3.0,5.0,8.0,14.0,3.0,3.0,30.0
+401910158,2026-12-21,12,LA Clippers,11,Indiana Pacers,5075626,Baba Miller,,F,True,True,15.0,9.0,3.0,0.0,0.0,0.0,0.0,3.0,6.0,9.0,3.0,4.0,26.0
+401910158,2026-12-21,12,LA Clippers,11,Indiana Pacers,3448,Brook Lopez,C,C,True,True,21.0,8.0,1.0,0.0,1.0,0.0,3.0,5.0,7.0,11.0,4.0,5.0,28.0
+401910158,2026-12-21,12,LA Clippers,11,Indiana Pacers,4396907,Darius Garland,,G,True,True,18.0,3.0,13.0,0.0,0.0,4.0,1.0,7.0,8.0,21.0,1.0,1.0,37.0
+401910158,2026-12-21,12,LA Clippers,11,Indiana Pacers,4702352,Kobe Sanders,,G,True,True,9.0,0.0,2.0,0.0,0.0,0.0,1.0,3.0,3.0,7.0,2.0,4.0,29.0
+401910158,2026-12-21,12,LA Clippers,11,Indiana Pacers,4432170,Isaiah Jackson,,F,False,True,0.0,3.0,0.0,2.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,8.0
+401910158,2026-12-21,12,LA Clippers,11,Indiana Pacers,4065778,Max Strus,,G,False,True,25.0,5.0,2.0,0.0,0.0,1.0,7.0,11.0,9.0,14.0,0.0,0.0,36.0
+401910158,2026-12-21,12,LA Clippers,11,Indiana Pacers,5106258,Gradey Dick,,G,False,True,5.0,6.0,2.0,0.0,0.0,0.0,1.0,3.0,2.0,9.0,0.0,0.0,17.0
+401910158,2026-12-21,12,LA Clippers,11,Indiana Pacers,5254165,Keaton Wagler,,G,False,True,9.0,3.0,2.0,2.0,0.0,0.0,1.0,3.0,4.0,10.0,0.0,0.0,28.0
