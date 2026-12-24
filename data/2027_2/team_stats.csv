@@ -875,3 +875,33 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401910170,2026-12-23,8,Detroit Pistons,25,Oklahoma City Thunder,False,127.0,117.0
 401910171,2026-12-23,9,Golden State Warriors,6,Dallas Mavericks,True,118.0,128.0
 401910171,2026-12-23,6,Dallas Mavericks,9,Golden State Warriors,False,128.0,118.0
+401910172,2026-12-24,1,Atlanta Hawks,8,Detroit Pistons,True,129.0,102.0
+401910172,2026-12-24,8,Detroit Pistons,1,Atlanta Hawks,False,102.0,129.0
+401910173,2026-12-24,19,Orlando Magic,30,Charlotte Hornets,True,114.0,129.0
+401910173,2026-12-24,30,Charlotte Hornets,19,Orlando Magic,False,129.0,114.0
+401910174,2026-12-24,27,Washington Wizards,5,Cleveland Cavaliers,True,112.0,125.0
+401910174,2026-12-24,5,Cleveland Cavaliers,27,Washington Wizards,False,125.0,112.0
+401910175,2026-12-24,2,Boston Celtics,22,Portland Trail Blazers,True,107.0,104.0
+401910175,2026-12-24,22,Portland Trail Blazers,2,Boston Celtics,False,104.0,107.0
+401910176,2026-12-24,17,Brooklyn Nets,24,San Antonio Spurs,True,90.0,94.0
+401910176,2026-12-24,24,San Antonio Spurs,17,Brooklyn Nets,False,94.0,90.0
+401910177,2026-12-24,14,Miami Heat,4,Chicago Bulls,True,110.0,143.0
+401910177,2026-12-24,4,Chicago Bulls,14,Miami Heat,False,143.0,110.0
+401910178,2026-12-24,18,New York Knicks,26,Utah Jazz,True,114.0,127.0
+401910178,2026-12-24,26,Utah Jazz,18,New York Knicks,False,127.0,114.0
+401910179,2026-12-24,20,Philadelphia 76ers,10,Houston Rockets,True,97.0,124.0
+401910179,2026-12-24,10,Houston Rockets,20,Philadelphia 76ers,False,124.0,97.0
+401910180,2026-12-24,29,Memphis Grizzlies,28,Toronto Raptors,True,141.0,104.0
+401910180,2026-12-24,28,Toronto Raptors,29,Memphis Grizzlies,False,104.0,141.0
+401910181,2026-12-24,15,Milwaukee Bucks,16,Minnesota Timberwolves,True,96.0,104.0
+401910181,2026-12-24,16,Minnesota Timberwolves,15,Milwaukee Bucks,False,104.0,96.0
+401910182,2026-12-24,3,New Orleans Pelicans,25,Oklahoma City Thunder,True,98.0,108.0
+401910182,2026-12-24,25,Oklahoma City Thunder,3,New Orleans Pelicans,False,108.0,98.0
+401910183,2026-12-24,21,Phoenix Suns,11,Indiana Pacers,True,82.0,111.0
+401910183,2026-12-24,11,Indiana Pacers,21,Phoenix Suns,False,111.0,82.0
+401910184,2026-12-24,13,Los Angeles Lakers,7,Denver Nuggets,True,110.0,132.0
+401910184,2026-12-24,7,Denver Nuggets,13,Los Angeles Lakers,False,132.0,110.0
+401910185,2026-12-24,23,Sacramento Kings,6,Dallas Mavericks,True,111.0,117.0
+401910185,2026-12-24,6,Dallas Mavericks,23,Sacramento Kings,False,117.0,111.0
+401910186,2026-12-24,12,LA Clippers,9,Golden State Warriors,True,114.0,109.0
+401910186,2026-12-24,9,Golden State Warriors,12,LA Clippers,False,109.0,114.0
