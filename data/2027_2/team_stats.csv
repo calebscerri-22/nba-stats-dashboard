@@ -917,3 +917,17 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401909101,2026-12-26,7,Denver Nuggets,9,Golden State Warriors,False,116.0,108.0
 401910187,2026-12-27,27,Washington Wizards,22,Portland Trail Blazers,True,123.0,113.0
 401910187,2026-12-27,22,Portland Trail Blazers,27,Washington Wizards,False,113.0,123.0
+401910188,2026-12-27,1,Atlanta Hawks,30,Charlotte Hornets,True,107.0,111.0
+401910188,2026-12-27,30,Charlotte Hornets,1,Atlanta Hawks,False,111.0,107.0
+401910189,2026-12-27,26,Utah Jazz,11,Indiana Pacers,True,114.0,118.0
+401910189,2026-12-27,11,Indiana Pacers,26,Utah Jazz,False,118.0,114.0
+401910190,2026-12-27,17,Brooklyn Nets,3,New Orleans Pelicans,True,113.0,110.0
+401910190,2026-12-27,3,New Orleans Pelicans,17,Brooklyn Nets,False,110.0,113.0
+401910191,2026-12-27,19,Orlando Magic,28,Toronto Raptors,True,94.0,84.0
+401910191,2026-12-27,28,Toronto Raptors,19,Orlando Magic,False,84.0,94.0
+401910192,2026-12-27,4,Chicago Bulls,8,Detroit Pistons,True,106.0,115.0
+401910192,2026-12-27,8,Detroit Pistons,4,Chicago Bulls,False,115.0,106.0
+401910193,2026-12-27,6,Dallas Mavericks,21,Phoenix Suns,True,117.0,109.0
+401910193,2026-12-27,21,Phoenix Suns,6,Dallas Mavericks,False,109.0,117.0
+401910194,2026-12-27,12,LA Clippers,29,Memphis Grizzlies,True,100.0,122.0
+401910194,2026-12-27,29,Memphis Grizzlies,12,LA Clippers,False,122.0,100.0
