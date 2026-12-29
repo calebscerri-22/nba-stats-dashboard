@@ -955,3 +955,11 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401910205,2026-12-28,20,Philadelphia 76ers,12,LA Clippers,False,119.0,117.0
 401910206,2026-12-28,13,Los Angeles Lakers,29,Memphis Grizzlies,True,110.0,98.0
 401910206,2026-12-28,29,Memphis Grizzlies,13,Los Angeles Lakers,False,98.0,110.0
+401910207,2026-12-29,28,Toronto Raptors,3,New Orleans Pelicans,True,108.0,95.0
+401910207,2026-12-29,3,New Orleans Pelicans,28,Toronto Raptors,False,95.0,108.0
+401910208,2026-12-29,2,Boston Celtics,5,Cleveland Cavaliers,True,134.0,120.0
+401910208,2026-12-29,5,Cleveland Cavaliers,2,Boston Celtics,False,120.0,134.0
+401910209,2026-12-29,21,Phoenix Suns,9,Golden State Warriors,True,110.0,107.0
+401910209,2026-12-29,9,Golden State Warriors,21,Phoenix Suns,False,107.0,110.0
+401910210,2026-12-29,7,Denver Nuggets,16,Minnesota Timberwolves,True,101.0,113.0
+401910210,2026-12-29,16,Minnesota Timberwolves,7,Denver Nuggets,False,113.0,101.0
