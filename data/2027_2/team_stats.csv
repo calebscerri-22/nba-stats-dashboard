@@ -981,3 +981,23 @@ game_id,date,team_id,team,opponent_id,opponent,home,points,opp_points
 401910218,2026-12-30,20,Philadelphia 76ers,23,Sacramento Kings,False,128.0,85.0
 401910219,2026-12-30,13,Los Angeles Lakers,10,Houston Rockets,True,131.0,113.0
 401910219,2026-12-30,10,Houston Rockets,13,Los Angeles Lakers,False,113.0,131.0
+401910220,2026-12-31,8,Detroit Pistons,3,New Orleans Pelicans,True,115.0,97.0
+401910220,2026-12-31,3,New Orleans Pelicans,8,Detroit Pistons,False,97.0,115.0
+401910221,2026-12-31,28,Toronto Raptors,27,Washington Wizards,True,113.0,100.0
+401910221,2026-12-31,27,Washington Wizards,28,Toronto Raptors,False,100.0,113.0
+401910222,2026-12-31,4,Chicago Bulls,2,Boston Celtics,True,100.0,115.0
+401910222,2026-12-31,2,Boston Celtics,4,Chicago Bulls,False,115.0,100.0
+401910223,2026-12-31,21,Phoenix Suns,20,Philadelphia 76ers,True,123.0,117.0
+401910223,2026-12-31,20,Philadelphia 76ers,21,Phoenix Suns,False,117.0,123.0
+401910224,2026-12-31,26,Utah Jazz,18,New York Knicks,True,111.0,115.0
+401910224,2026-12-31,18,New York Knicks,26,Utah Jazz,False,115.0,111.0
+401910225,2026-12-31,9,Golden State Warriors,10,Houston Rockets,True,106.0,105.0
+401910225,2026-12-31,10,Houston Rockets,9,Golden State Warriors,False,105.0,106.0
+401910226,2027-01-01,30,Charlotte Hornets,24,San Antonio Spurs,True,93.0,115.0
+401910226,2027-01-01,24,San Antonio Spurs,30,Charlotte Hornets,False,115.0,93.0
+401910227,2027-01-01,1,Atlanta Hawks,15,Milwaukee Bucks,True,128.0,111.0
+401910227,2027-01-01,15,Milwaukee Bucks,1,Atlanta Hawks,False,111.0,128.0
+401910228,2027-01-01,5,Cleveland Cavaliers,12,LA Clippers,True,135.0,123.0
+401910228,2027-01-01,12,LA Clippers,5,Cleveland Cavaliers,False,123.0,135.0
+401910229,2027-01-01,11,Indiana Pacers,19,Orlando Magic,True,110.0,135.0
+401910229,2027-01-01,19,Orlando Magic,11,Indiana Pacers,False,135.0,110.0
